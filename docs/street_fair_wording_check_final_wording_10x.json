@@ -1,0 +1,2158 @@
+{
+ "when": "2026-12-05T19:47:12",
+ "repeats": 10,
+ "wall_s": 665.7,
+ "actual_downtown_sales_on_fair_days": {
+  "2026-06-16": {
+   "commuter_ebike": 12,
+   "gravel_road": 0,
+   "service_bay": 15
+  },
+  "2026-06-17": {
+   "commuter_ebike": 8,
+   "gravel_road": 0,
+   "service_bay": 6
+  },
+  "2026-06-18": {
+   "commuter_ebike": 7,
+   "gravel_road": 0,
+   "service_bay": 10
+  }
+ },
+ "wordings": {
+  "half of usual, in words": "Street fair closes our main parking lot next Tuesday through Thursday. On past street-fair days we did about half our usual business. Back to normal on Friday."
+ },
+ "trials": [
+  {
+   "wording": "half of usual, in words",
+   "repeat": 1,
+   "event_dates": [
+    "2026-06-16",
+    "2026-06-18"
+   ],
+   "event_detected": true,
+   "statements": 2,
+   "episodes": [
+    "[[1, 3]]"
+   ],
+   "types": [
+    "level_shift"
+   ],
+   "heights": {
+    "commuter_ebike": "37",
+    "gravel_road": "0.08"
+   },
+   "translate_ms": 11974,
+   "attempts": 1,
+   "steered": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      1.0,
+      7.0,
+      15.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      29.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      2.0,
+      8.0,
+      16.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      15.0,
+      23.0,
+      29.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      2.0,
+      8.0,
+      17.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      15.0,
+      22.0,
+      29.0
+     ]
+    }
+   },
+   "baseline": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      7.0,
+      13.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      29.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      7.0,
+      14.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      28.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      6.0,
+      13.0,
+      21.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      22.0,
+      28.0
+     ]
+    }
+   },
+   "would_alert": [
+    {
+     "date": "2026-06-17",
+     "category": "service_bay",
+     "actual": 6,
+     "steered": [
+      15.0,
+      23.0,
+      29.0
+     ],
+     "side": "below"
+    },
+    {
+     "date": "2026-06-18",
+     "category": "service_bay",
+     "actual": 10,
+     "steered": [
+      15.0,
+      22.0,
+      29.0
+     ],
+     "side": "below"
+    }
+   ],
+   "three_days_only": true,
+   "sentences": [
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range."
+   ],
+   "statements_full": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      2.8200000000000003
+     ],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "direction_vs_baseline": {
+    "commuter_ebike": [
+     -6.0,
+     -6.0,
+     -5.0
+    ],
+    "gravel_road": [
+     -1.0,
+     -1.0,
+     -1.0
+    ],
+    "service_bay": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "clean": false
+  },
+  {
+   "wording": "half of usual, in words",
+   "repeat": 2,
+   "event_dates": [
+    "2026-06-16",
+    "2026-06-18"
+   ],
+   "event_detected": true,
+   "statements": 3,
+   "episodes": [
+    "[[1, 3]]"
+   ],
+   "types": [
+    "level_shift"
+   ],
+   "heights": {
+    "commuter_ebike": "37",
+    "gravel_road": "0.08",
+    "service_bay": "37"
+   },
+   "translate_ms": 28738,
+   "attempts": 1,
+   "steered": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      1.0,
+      7.0,
+      15.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      5.0,
+      13.0,
+      22.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      1.0,
+      7.0,
+      15.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      5.0,
+      14.0,
+      22.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      2.0,
+      8.0,
+      17.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      5.0,
+      14.0,
+      23.0
+     ]
+    }
+   },
+   "baseline": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      7.0,
+      13.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      29.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      7.0,
+      14.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      28.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      6.0,
+      13.0,
+      21.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      22.0,
+      28.0
+     ]
+    }
+   },
+   "would_alert": [],
+   "three_days_only": true,
+   "sentences": [
+    "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+    "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+    "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level."
+   ],
+   "statements_full": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      2.8200000000000003
+     ],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      1.6750000000000007
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "direction_vs_baseline": {
+    "commuter_ebike": [
+     -6.0,
+     -7.0,
+     -5.0
+    ],
+    "gravel_road": [
+     -1.0,
+     -1.0,
+     -1.0
+    ],
+    "service_bay": [
+     -10.0,
+     -9.0,
+     -8.0
+    ]
+   },
+   "clean": true
+  },
+  {
+   "wording": "half of usual, in words",
+   "repeat": 3,
+   "event_dates": [
+    "2026-06-16",
+    "2026-06-18"
+   ],
+   "event_detected": true,
+   "statements": 3,
+   "episodes": [
+    "[[1, 3]]"
+   ],
+   "types": [
+    "level_shift"
+   ],
+   "heights": {
+    "commuter_ebike": "37",
+    "gravel_road": "0.08",
+    "service_bay": "13"
+   },
+   "translate_ms": 29017,
+   "attempts": 1,
+   "steered": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      1.0,
+      8.0,
+      16.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      12.0,
+      19.0,
+      27.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      1.0,
+      8.0,
+      16.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      12.0,
+      20.0,
+      27.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      2.0,
+      9.0,
+      17.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      12.0,
+      19.0,
+      26.0
+     ]
+    }
+   },
+   "baseline": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      7.0,
+      13.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      29.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      7.0,
+      14.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      28.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      6.0,
+      13.0,
+      21.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      22.0,
+      28.0
+     ]
+    }
+   },
+   "would_alert": [
+    {
+     "date": "2026-06-17",
+     "category": "service_bay",
+     "actual": 6,
+     "steered": [
+      12.0,
+      20.0,
+      27.0
+     ],
+     "side": "below"
+    },
+    {
+     "date": "2026-06-18",
+     "category": "service_bay",
+     "actual": 10,
+     "steered": [
+      12.0,
+      19.0,
+      26.0
+     ],
+     "side": "below"
+    }
+   ],
+   "three_days_only": true,
+   "sentences": [
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 13% of its recent level."
+   ],
+   "statements_full": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      2.8200000000000003
+     ],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 13% of its recent level.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      7.074999999999999
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "direction_vs_baseline": {
+    "commuter_ebike": [
+     -5.0,
+     -6.0,
+     -4.0
+    ],
+    "gravel_road": [
+     -1.0,
+     -1.0,
+     -1.0
+    ],
+    "service_bay": [
+     -4.0,
+     -3.0,
+     -3.0
+    ]
+   },
+   "clean": false
+  },
+  {
+   "wording": "half of usual, in words",
+   "repeat": 4,
+   "event_dates": [
+    "2026-06-16",
+    "2026-06-18"
+   ],
+   "event_detected": true,
+   "statements": 3,
+   "episodes": [
+    "[[1, 3]]"
+   ],
+   "types": [
+    "level_shift"
+   ],
+   "heights": {
+    "commuter_ebike": "37",
+    "gravel_road": "0.08",
+    "service_bay": "37"
+   },
+   "translate_ms": 13583,
+   "attempts": 1,
+   "steered": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      1.0,
+      7.0,
+      15.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      6.0,
+      14.0,
+      22.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      1.0,
+      7.0,
+      15.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      5.0,
+      14.0,
+      22.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      2.0,
+      8.0,
+      17.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      6.0,
+      14.0,
+      23.0
+     ]
+    }
+   },
+   "baseline": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      7.0,
+      13.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      29.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      7.0,
+      14.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      28.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      6.0,
+      13.0,
+      21.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      22.0,
+      28.0
+     ]
+    }
+   },
+   "would_alert": [],
+   "three_days_only": true,
+   "sentences": [
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level."
+   ],
+   "statements_full": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      2.8200000000000003
+     ],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      1.6750000000000007
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "direction_vs_baseline": {
+    "commuter_ebike": [
+     -6.0,
+     -7.0,
+     -5.0
+    ],
+    "gravel_road": [
+     -1.0,
+     -1.0,
+     -1.0
+    ],
+    "service_bay": [
+     -9.0,
+     -9.0,
+     -8.0
+    ]
+   },
+   "clean": true
+  },
+  {
+   "wording": "half of usual, in words",
+   "repeat": 5,
+   "event_dates": [
+    "2026-06-16",
+    "2026-06-18"
+   ],
+   "event_detected": true,
+   "statements": 3,
+   "episodes": [
+    "[[1, 3]]"
+   ],
+   "types": [
+    "level_shift"
+   ],
+   "heights": {
+    "commuter_ebike": "37",
+    "gravel_road": "0.08",
+    "service_bay": "37"
+   },
+   "translate_ms": 28558,
+   "attempts": 1,
+   "steered": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      1.0,
+      7.0,
+      15.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      6.0,
+      14.0,
+      22.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      1.0,
+      7.0,
+      15.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      5.0,
+      14.0,
+      22.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      2.0,
+      8.0,
+      17.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      6.0,
+      14.0,
+      23.0
+     ]
+    }
+   },
+   "baseline": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      7.0,
+      13.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      29.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      7.0,
+      14.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      28.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      6.0,
+      13.0,
+      21.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      22.0,
+      28.0
+     ]
+    }
+   },
+   "would_alert": [],
+   "three_days_only": true,
+   "sentences": [
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level."
+   ],
+   "statements_full": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      2.8200000000000003
+     ],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      1.6750000000000007
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "direction_vs_baseline": {
+    "commuter_ebike": [
+     -6.0,
+     -7.0,
+     -5.0
+    ],
+    "gravel_road": [
+     -1.0,
+     -1.0,
+     -1.0
+    ],
+    "service_bay": [
+     -9.0,
+     -9.0,
+     -8.0
+    ]
+   },
+   "clean": true
+  },
+  {
+   "wording": "half of usual, in words",
+   "repeat": 6,
+   "event_dates": [
+    "2026-06-16",
+    "2026-06-18"
+   ],
+   "event_detected": true,
+   "statements": 3,
+   "episodes": [
+    "[[1, 3]]"
+   ],
+   "types": [
+    "level_shift"
+   ],
+   "heights": {
+    "commuter_ebike": "37",
+    "gravel_road": "0.08",
+    "service_bay": "37"
+   },
+   "translate_ms": 13159,
+   "attempts": 1,
+   "steered": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      1.0,
+      7.0,
+      15.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      5.0,
+      13.0,
+      22.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      1.0,
+      7.0,
+      15.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      5.0,
+      14.0,
+      22.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      2.0,
+      8.0,
+      17.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      5.0,
+      14.0,
+      23.0
+     ]
+    }
+   },
+   "baseline": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      7.0,
+      13.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      29.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      7.0,
+      14.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      28.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      6.0,
+      13.0,
+      21.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      22.0,
+      28.0
+     ]
+    }
+   },
+   "would_alert": [],
+   "three_days_only": true,
+   "sentences": [
+    "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+    "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+    "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level."
+   ],
+   "statements_full": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      2.8200000000000003
+     ],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      1.6750000000000007
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "direction_vs_baseline": {
+    "commuter_ebike": [
+     -6.0,
+     -7.0,
+     -5.0
+    ],
+    "gravel_road": [
+     -1.0,
+     -1.0,
+     -1.0
+    ],
+    "service_bay": [
+     -10.0,
+     -9.0,
+     -8.0
+    ]
+   },
+   "clean": true
+  },
+  {
+   "wording": "half of usual, in words",
+   "repeat": 7,
+   "event_dates": [
+    "2026-06-16",
+    "2026-06-18"
+   ],
+   "event_detected": true,
+   "statements": 3,
+   "episodes": [
+    "[[1, 3]]"
+   ],
+   "types": [
+    "level_shift"
+   ],
+   "heights": {
+    "commuter_ebike": "37",
+    "gravel_road": "0.08",
+    "service_bay": "37"
+   },
+   "translate_ms": 10340,
+   "attempts": 1,
+   "steered": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      1.0,
+      7.0,
+      15.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      6.0,
+      14.0,
+      22.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      1.0,
+      7.0,
+      15.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      5.0,
+      14.0,
+      22.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      2.0,
+      8.0,
+      17.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      6.0,
+      14.0,
+      23.0
+     ]
+    }
+   },
+   "baseline": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      7.0,
+      13.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      29.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      7.0,
+      14.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      28.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      6.0,
+      13.0,
+      21.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      22.0,
+      28.0
+     ]
+    }
+   },
+   "would_alert": [],
+   "three_days_only": true,
+   "sentences": [
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level."
+   ],
+   "statements_full": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      2.8200000000000003
+     ],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      1.6750000000000007
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "direction_vs_baseline": {
+    "commuter_ebike": [
+     -6.0,
+     -7.0,
+     -5.0
+    ],
+    "gravel_road": [
+     -1.0,
+     -1.0,
+     -1.0
+    ],
+    "service_bay": [
+     -9.0,
+     -9.0,
+     -8.0
+    ]
+   },
+   "clean": true
+  },
+  {
+   "wording": "half of usual, in words",
+   "repeat": 8,
+   "event_dates": [
+    "2026-06-16",
+    "2026-06-18"
+   ],
+   "event_detected": true,
+   "statements": 3,
+   "episodes": [
+    "[[1, 3]]"
+   ],
+   "types": [
+    "level_shift"
+   ],
+   "heights": {
+    "commuter_ebike": "37",
+    "gravel_road": "41",
+    "service_bay": "37"
+   },
+   "translate_ms": 12932,
+   "attempts": 1,
+   "steered": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      8.0,
+      16.0,
+      25.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      26.0,
+      36.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      8.0,
+      16.0,
+      25.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      15.0,
+      25.0,
+      36.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      8.0,
+      16.0,
+      25.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      15.0,
+      25.0,
+      35.0
+     ]
+    }
+   },
+   "baseline": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      7.0,
+      13.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      29.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      7.0,
+      14.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      28.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      6.0,
+      13.0,
+      21.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      22.0,
+      28.0
+     ]
+    }
+   },
+   "would_alert": [
+    {
+     "date": "2026-06-17",
+     "category": "service_bay",
+     "actual": 6,
+     "steered": [
+      15.0,
+      25.0,
+      36.0
+     ],
+     "side": "below"
+    },
+    {
+     "date": "2026-06-18",
+     "category": "service_bay",
+     "actual": 10,
+     "steered": [
+      15.0,
+      25.0,
+      35.0
+     ],
+     "side": "below"
+    }
+   ],
+   "three_days_only": true,
+   "sentences": [
+    "a temporary positive level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+    "a temporary positive level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 41% of its recent level.",
+    "a temporary positive level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level."
+   ],
+   "statements_full": [
+    {
+     "sentence": "a temporary positive level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      2.8200000000000003
+     ],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary positive level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 41% of its recent level.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      1.59
+     ],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary positive level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      1.6750000000000007
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "direction_vs_baseline": {
+    "commuter_ebike": [
+     3.0,
+     2.0,
+     3.0
+    ],
+    "gravel_road": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "service_bay": [
+     3.0,
+     2.0,
+     3.0
+    ]
+   },
+   "clean": false
+  },
+  {
+   "wording": "half of usual, in words",
+   "repeat": 9,
+   "event_dates": [
+    "2026-06-16",
+    "2026-06-18"
+   ],
+   "event_detected": true,
+   "statements": 3,
+   "episodes": [
+    "[[1, 3]]"
+   ],
+   "types": [
+    "level_shift"
+   ],
+   "heights": {
+    "commuter_ebike": "37",
+    "gravel_road": "0.08",
+    "service_bay": "37"
+   },
+   "translate_ms": 24712,
+   "attempts": 1,
+   "steered": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      1.0,
+      7.0,
+      15.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      6.0,
+      14.0,
+      22.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      1.0,
+      7.0,
+      15.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      5.0,
+      14.0,
+      22.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      2.0,
+      8.0,
+      17.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      6.0,
+      14.0,
+      23.0
+     ]
+    }
+   },
+   "baseline": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      7.0,
+      13.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      29.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      7.0,
+      14.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      28.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      6.0,
+      13.0,
+      21.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      22.0,
+      28.0
+     ]
+    }
+   },
+   "would_alert": [],
+   "three_days_only": true,
+   "sentences": [
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+    "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level."
+   ],
+   "statements_full": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      2.8200000000000003
+     ],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      1.6750000000000007
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "direction_vs_baseline": {
+    "commuter_ebike": [
+     -6.0,
+     -7.0,
+     -5.0
+    ],
+    "gravel_road": [
+     -1.0,
+     -1.0,
+     -1.0
+    ],
+    "service_bay": [
+     -9.0,
+     -9.0,
+     -8.0
+    ]
+   },
+   "clean": true
+  },
+  {
+   "wording": "half of usual, in words",
+   "repeat": 10,
+   "event_dates": [
+    "2026-06-16",
+    "2026-06-18"
+   ],
+   "event_detected": true,
+   "statements": 3,
+   "episodes": [
+    "[[1, 3]]"
+   ],
+   "types": [
+    "level_shift"
+   ],
+   "heights": {
+    "commuter_ebike": "37",
+    "gravel_road": "0.08",
+    "service_bay": "37"
+   },
+   "translate_ms": 13535,
+   "attempts": 1,
+   "steered": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      1.0,
+      7.0,
+      15.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      5.0,
+      13.0,
+      22.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      1.0,
+      7.0,
+      15.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      5.0,
+      14.0,
+      22.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      2.0,
+      8.0,
+      17.0
+     ],
+     "gravel_road": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "service_bay": [
+      5.0,
+      14.0,
+      23.0
+     ]
+    }
+   },
+   "baseline": {
+    "2026-06-16": {
+     "commuter_ebike": [
+      7.0,
+      13.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      29.0
+     ]
+    },
+    "2026-06-17": {
+     "commuter_ebike": [
+      7.0,
+      14.0,
+      22.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      23.0,
+      28.0
+     ]
+    },
+    "2026-06-18": {
+     "commuter_ebike": [
+      6.0,
+      13.0,
+      21.0
+     ],
+     "gravel_road": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "service_bay": [
+      16.0,
+      22.0,
+      28.0
+     ]
+    }
+   },
+   "would_alert": [],
+   "three_days_only": true,
+   "sentences": [
+    "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+    "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+    "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level."
+   ],
+   "statements_full": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      2.8200000000000003
+     ],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.08 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 1 steps into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       1,
+       3
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      1.6750000000000007
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "direction_vs_baseline": {
+    "commuter_ebike": [
+     -6.0,
+     -7.0,
+     -5.0
+    ],
+    "gravel_road": [
+     -1.0,
+     -1.0,
+     -1.0
+    ],
+    "service_bay": [
+     -10.0,
+     -9.0,
+     -8.0
+    ]
+   },
+   "clean": true
+  }
+ ]
+}

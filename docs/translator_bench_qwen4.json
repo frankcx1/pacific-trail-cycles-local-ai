@@ -1,0 +1,5102 @@
+{
+ "label": "qwen4",
+ "model": "qwen4-35b-a3b",
+ "url": null,
+ "started": "2026-12-05T08:42:15",
+ "history_through": "2026-06-12",
+ "baseline_ms": 1388,
+ "baseline_cross_learning": false,
+ "runs": [
+  {
+   "case": "street_fair_vague",
+   "what": "qualitative note, no numbers",
+   "branch": "B01_DOWNTOWN",
+   "note": "Street fair closes our main parking lot next Tuesday through Thursday; expect foot traffic to drop sharply until Friday.",
+   "effort": "high",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     3,
+     4,
+     5
+    ],
+    "targets": [
+     "commuter_ebike",
+     "service_bay",
+     "gravel_road"
+    ]
+   },
+   "translate_wall_ms": 50589,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 3,
+   "kept_statements": 3,
+   "dropped_statements": 0,
+   "unplaced_events": null,
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 3412,
+   "total_completion_tokens": 3884,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 50.6,
+   "llm_ms": [
+    50217
+   ],
+   "completion_tokens": [
+    3884
+   ],
+   "prompt_tokens": [
+    20119
+   ],
+   "reasoning_chars": [
+    11948
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.21 of the context range.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       3,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.1 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       3,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.38 of the context range.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       3,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B01_DOWNTOWN",
+     "ms": 50217,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 3884,
+      "prompt_tokens": 20119,
+      "total_tokens": 24003,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 20119,
+      "prompt_ms": 6067.23,
+      "prompt_per_token_ms": 0.3015671753069238,
+      "prompt_per_second": 3316.010766033264,
+      "predicted_n": 3884,
+      "predicted_ms": 42983.219,
+      "predicted_per_token_ms": 11.06959026525882,
+      "predicted_per_second": 90.33758034734439
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "commuter_ebike",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.21 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "both",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 3,
+             "end_step": 5,
+             "start_date": "2026-06-16",
+             "end_date": "2026-06-18"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.1 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "both",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 3,
+             "end_step": 5,
+             "start_date": "2026-06-16",
+             "end_date": "2026-06-18"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "variate": "service_bay",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.38 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "both",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 3,
+             "end_step": 5,
+             "start_date": "2026-06-16",
+             "end_date": "2026-06-18"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"commuter_ebike\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.21 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"both\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 3, \"end_step\": 5, \"start_date\": \"2026-06-16\", \"end_date\": \"2026-06-18\"}]}}]}, {\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.1 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"both\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 3, \"end_step\": 5, \"start_date\": \"2026-06-16\", \"end_date\": \"2026-06-18\"}]}}]}, {\"variate\": \"service_bay\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.38 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"both\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 3, \"end_step\": 5, \"start_date\": \"2026-06-16\", \"end_date\": \"2026-06-18\"}]}}]}]}"
+       },
+       "id": "nd6LTh0yhWefPdnYMFMO52NioRGwauNM"
+      }
+     ],
+     "reasoning": "Let me work through this carefully.\n\nColumns: commuter_ebike, gravel_road, service_bay. Context: 180 daily steps. Forecast: 14 steps, step 0 = 2026-06-13 (Sat) through step 13 = 2026-06-26 (Fri).\n\nManager note: \"Street fair closes our main parking lot next Tuesday through Thursday; expect foot traffic to drop sharply until Friday.\"\n\nText date: The manager note \u2014 when is it written? No explicit date. \"Next Tuesday through Thursday\" \u2014 relative to the date the text is written. The sources give no date for the text. Rule STEP 6a: \"A relative date ('on Monday', 'tomorrow', 'next week') counts from the date the text is written (the date your sources give it, otherwise the first forecast date)\". So the text's date = first forecast date = 2026-06-13 (Saturday).\n\n\"Next Tuesday\" from Saturday 2026-06-13: the next Tuesday is 2026-06-16 (step 3). \"through Thursday\" = 2026-06-18 (step 5). \"until Friday\" = 2026-06-19 (step 6).\n\nSo the parking lot is closed Tue 2026-06-16 through Thu 2026-06-18, and foot traffic drops sharply until Friday \u2014 meaning through the closure period; \"until Friday\" could mean the effect ends by Friday. Hmm: \"expect foot traffic to drop sharply until Friday\" \u2014 drop until Friday, i.e., through Thursday, ending Friday. So the closure steps: start_step 3, last step in force 5, M = 6.\n\nWait \u2014 \"next Tuesday through Thursday\" \u2014 is it \"next Tuesday\" of the upcoming week, or could it be the following week's Tuesday? From Saturday June 13, the next day that is Tuesday is June 16 (3 days later). \"Next Tuesday\" typically means the Tuesday of next week. Hmm. From a Saturday, \"next Tuesday\" \u2014 ambiguous. Standard reading: the first Tuesday from that date = June 16 (step 3). The rule says: \"'on Monday' is the first Monday from there.\" So \"next Tuesday\" = the first Tuesday from 2026-06-13 = 2026-06-16 = step 3. Thursday = 2026-06-18 = step 5. \"until Friday\" = 2026-06-19 = step 6.\n\nSo the episode: level_shift TEMPORARY, start 3, last step in force 5, old level back at M=6.\n\nWhich series? \"foot traffic to drop sharply\" \u2014 foot traffic at the shop. The note is about the shop overall (parking lot closed \u2192 foot traffic drops). Which columns? The statement must be about each series that the text says something about. The text says foot traffic drops sharply. Foot traffic affects sales and service orders at the shop. Hmm \u2014 but the rule: \"A development of what drives this series (the economy, a policy, demand, unrest) moves it as SOURCES let you judge its usual effect on such a series.\" Foot traffic is what drives this series. The text says foot traffic drops sharply \u2014 that's a driver; the usual effect on such a series (bike sales, service orders): they drop.\n\nBut careful: the text names \"foot traffic\" not the columns. Do I attribute the drop to all three columns? The about_this_series says columns are: commuter_ebike = commuter e-bikes sold, gravel_road = gravel and road bike builds sold, service_bay = service work orders closed. Foot traffic dropping at the store would reduce walk-in sales and service orders. The manager expects foot traffic to drop sharply \u2014 this is the text's own assertion about the driver. Direction: down for all three.\n\nActually, is this too speculative? The text asserts foot traffic will drop sharply. Foot traffic is the driver of this series (a shop's sales and service orders). \"A development of what drives this series ... moves it as SOURCES let you judge its usual effect on such a series; that is no invented cause.\" So yes: fewer customers \u2192 fewer e-bikes sold, fewer gravel/road builds sold, fewer service work orders closed. I think it's reasonable to state a temporary negative level shift for all three columns, with estimated size (the text says \"sharply\" but gives no number). Estimate rel size.\n\nAlternatively, one might argue the statement should only apply where foot traffic is the outlet \u2014 a bike shop's sales depend on walk-in traffic, yes. I'll state all three.\n\nNow sizes. Commuter_ebike: mean=10.3, range=28, std=4.6. \"sharply\" \u2014 estimate a change. A parking lot closure reducing foot traffic sharply: maybe drop of ~40-50% of recent level? Recent level = 14. A sharp drop... Let's estimate change = maybe 6 (rel R = 6/28 \u2248 0.21). Hmm. \"drop sharply\" \u2014 I'd estimate around 40% below recent level: 0.4 \u00d7 14 \u2248 5.6 \u2192 change ~6, R \u2248 0.21. Let me be consistent across series with a percentage-based estimate? Each series gets its own estimate. For gravel_road: mean=0.81, recent level=1, range=5, std=1.03. A sharp drop in builds: maybe change = 0.7 (rel R = 0.14)? recent level is 1; a sharp drop of 40% = 0.4... R = 0.4/5 = 0.08. Hmm. Estimate: change = 0.6, R = 0.12. Hmm, but a change below 0.1 \u00d7 IQR of last eighth (IQR=1) \u2192 0.1. R of 0.12 is above 0.01 so it takes... wait: \"A change below 0.1 times the IQR of the last eighth of the history is negligible: drop the statement (no IQR listed for that window: below R = 0.01).\" The IQR of the last eighth = 1. 0.1 \u00d7 1 = 0.1 in absolute terms. R = change / range = change/5. Change 0.6 \u2192 R = 0.12. In absolute terms 0.6 vs 0.1 threshold: 0.6 > 0.1, so not negligible. OK.\n\nFor service_bay: mean=16.6, range=21, recent level=23, normal level=23, std=5.56. Sharp drop estimate: change ~7? R = 7/21 = 0.33. Hmm, that seems large. A 30% drop: 0.3 \u00d7 23 \u2248 7, R = 0.33. \"sharply\" \u2014 medium confidence.\n\nLet me think about whether service_bay is driven by foot traffic. Service work orders closed \u2014 customers bringing bikes in for service. Parking lot closure \u2192 fewer customers walk in \u2192 fewer work orders closed. Yes, plausible.\n\nAlternatively, should I be more conservative and only apply to... The text says \"expect foot traffic to drop sharply\" \u2014 foot traffic to the shop. All three columns measure shop activity. I'll do all three.\n\nTiming details: closure Tue\u2013Thu = steps 3, 4, 5. \"until Friday\" \u2014 the drop lasts until Friday; does the effect end at step 6 (Friday) or does Friday still have reduced traffic? \"expect foot traffic to drop sharply until Friday\" \u2014 I read: the drop lasts until Friday, i.e., it's over by Friday. So last step in force = 5 (Thursday), M = 6 (Friday). Actually, alternatively \"until Friday\" means through Friday? Hmm. \"closes ... next Tuesday through Thursday; expect foot traffic to drop sharply until Friday\" \u2014 the closure is Tue-Thu; foot traffic drops until Friday. If it drops \"until Friday,\" the drop ends when Friday arrives, so Friday's traffic is normal (or recovering). I'll set M = 6, end_step = 5.\n\nHmm, but wait: also possible reading \u2014 \"next Tuesday\" from a note written... when is the note written? We don't have the note's date. Default: first forecast date 2026-06-13 (Saturday). Next Tuesday = June 16. OK.\n\nActually, one nuance: \"next Tuesday\" could mean the Tuesday of the following week (June 23) if \"next\" is interpreted as \"the week after next.\" From a Saturday, colloquially \"next Tuesday\" often means the coming Tuesday (June 16) or the Tuesday after (June 23). The rule: \"'on Monday' is the first Monday from there\" \u2014 apply same: first Tuesday from 2026-06-13 = 2026-06-16. Good, step 3.\n\nNow, form: level_shift TEMPORARY, start step 3, end step 5, return at step 6. Duration 3 steps \u2014 within 2-512. No rise/return clause needed (sources don't say gradual).\n\nQuantity: estimate. \n\nDIR lines:\n- DIR commuter_ebike: down because foot traffic to the shop drops sharply during the closure.\n- DIR gravel_road: down, same.\n- DIR service_bay: down, same.\n\nSIZE lines:\n- SIZE commuter_ebike: rel size, estimate (parking closure sharply cuts walk-in customers, a large drop for shop sales): change = 6; R = 6/28 = 0.21.\n- SIZE gravel_road: rel size, estimate (same closure cuts walk-in builds): change = 0.6; R = 0.6/5 = 0.12.\n- SIZE service_bay: rel size, estimate (same closure cuts walk-in service customers): change = 7; R = 7/21 = 0.33.\n\nHmm, let me sanity check magnitude consistency. Recent levels: e-bike 14, gravel 1, service 23. A uniform ~40% drop: e-bike change 5.6 \u2248 6 (R 0.21); gravel 0.4 (R 0.08); servic",
+     "reasoning_chars": 11948,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 3,
+     "kept_statements": 3,
+     "dropped_statements": 0,
+     "unplaced_events": null,
+     "reasoning_effort": "high",
+     "reasoning_tokens": 3412,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 4489,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      16.0,
+      8.0,
+      12.0,
+      14.0,
+      14.0,
+      13.0,
+      11.0,
+      15.0,
+      5.0,
+      12.0,
+      14.0,
+      14.0,
+      15.0,
+      15.0
+     ],
+     "steered_p50": [
+      15.0,
+      8.0,
+      10.0,
+      8.0,
+      8.0,
+      9.0,
+      13.0,
+      16.0,
+      7.0,
+      11.0,
+      13.0,
+      14.0,
+      14.0,
+      13.0
+     ],
+     "window_baseline": 41.0,
+     "window_steered": 25.0,
+     "window_ratio": 0.61,
+     "outside_ratio": 0.978
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      2.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "steered_p50": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "window_baseline": 3.0,
+     "window_steered": 0.0,
+     "window_ratio": 0.0,
+     "outside_ratio": 0.636
+    },
+    "service_bay": {
+     "baseline_p50": [
+      19.0,
+      11.0,
+      24.0,
+      24.0,
+      23.0,
+      23.0,
+      21.0,
+      20.0,
+      11.0,
+      24.0,
+      23.0,
+      23.0,
+      23.0,
+      21.0
+     ],
+     "steered_p50": [
+      19.0,
+      11.0,
+      24.0,
+      15.0,
+      15.0,
+      16.0,
+      20.0,
+      20.0,
+      11.0,
+      25.0,
+      23.0,
+      23.0,
+      22.0,
+      21.0
+     ],
+     "window_baseline": 70.0,
+     "window_steered": 46.0,
+     "window_ratio": 0.657,
+     "outside_ratio": 0.995
+    }
+   },
+   "max_curve_delta": {
+    "target": "commuter_ebike",
+    "date": "2026-06-16",
+    "weekday": "Tue",
+    "unsteered": 14.0,
+    "steered": 8.0,
+    "units": -6.0,
+    "pct": -42.9
+   },
+   "main_target": "commuter_ebike",
+   "window_ratio": 0.61,
+   "outside_ratio": 0.978,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": null,
+   "verdict": "PASS",
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-14",
+    "weekday": "Sun",
+    "unsteered": 1.0,
+    "steered": 0.0,
+    "pct": -100.0
+   }
+  },
+  {
+   "case": "demo_fleet_quantified",
+   "what": "note with a rough size (50-60% lift)",
+   "branch": "B02_TRAILHEAD",
+   "note": "Factory gravel demo fleet arrives next Saturday, June 20, for our 2-day spring ride event (Saturday and Sunday). Last two demo weekends lifted our gravel sales roughly 50-60%.",
+   "effort": "high",
+   "expect": {
+    "statements": "some",
+    "direction": "up",
+    "window": [
+     7,
+     8
+    ],
+    "targets": [
+     "gravel_road"
+    ],
+    "ratio": [
+     1.25,
+     2.0
+    ]
+   },
+   "translate_wall_ms": 21071,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "The demo fleet's own arrival and the 2-day spring ride event are not a column of this task; only its effect on gravel bike build sales is stated."
+   ],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 1532,
+   "total_completion_tokens": 1759,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 21.1,
+   "llm_ms": [
+    20733
+   ],
+   "completion_tokens": [
+    1759
+   ],
+   "prompt_tokens": [
+    20105
+   ],
+   "reasoning_chars": [
+    4950
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 0.12 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       7,
+       8
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 20733,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 1759,
+      "prompt_tokens": 20105,
+      "total_tokens": 21864,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1867,
+      "prompt_ms": 1007.933,
+      "prompt_per_token_ms": 0.5398677021960364,
+      "prompt_per_second": 1852.3056592055225,
+      "predicted_n": 1759,
+      "predicted_ms": 19411.413,
+      "predicted_per_token_ms": 11.041759385665529,
+      "predicted_per_second": 90.56527724179584
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 0.12 of the context range.",
+          "type": "level_shift",
+          "direction": "up",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 7,
+             "end_step": 8,
+             "start_date": "2026-06-20",
+             "end_date": "2026-06-21"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": [
+       "The demo fleet's own arrival and the 2-day spring ride event are not a column of this task; only its effect on gravel bike build sales is stated."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 0.12 of the context range.\", \"type\": \"level_shift\", \"direction\": \"up\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 7, \"end_step\": 8, \"start_date\": \"2026-06-20\", \"end_date\": \"2026-06-21\"}]}}]}],\"unplaced_events\":[\"The demo fleet's own arrival and the 2-day spring ride event are not a column of this task; only its effect on gravel bike build sales is stated.\"]}"
+       },
+       "id": "OF8vjH7OrIIMhpnJCU4uMt1RPEz96pge"
+      }
+     ],
+     "reasoning": "Let me work through this.\n\nColumns: commuter_ebike, gravel_road, service_bay. Daily grid, forecast steps 0-13 (2026-06-13 to 2026-06-26).\n\nSource text:\n- about_this_series: background, describes what columns measure. DROP.\n- manager_note: \"Factory gravel demo fleet arrives next Saturday, June 20, for our 2-day spring ride event (Saturday and Sunday). Last two demo weekends lifted our gravel sales roughly 50-60%.\"\n\nClaims:\n1. Demo fleet arrives June 20 (Saturday), 2-day event Saturday and Sunday = June 20-21 (steps 7-8). Gravel sales lifted roughly 50-60%. This is asserted by the manager (who runs/measures the series) \u2014 the arrival of demo fleet is asserted; the \"last two demo weekends lifted gravel sales 50-60%\" is a past claim about the usual effect... Actually the manager says the event is Saturday and Sunday June 20-21. The fleet arrives June 20. Effect on gravel sales: 50-60% lift.\n\nHmm, is the 50-60% a statement about the forecast, or a past observation? \"Last two demo weekends lifted our gravel sales roughly 50-60%.\" That's a past effect. The event itself (demo fleet arriving for a 2-day ride event) is dated June 20-21 and its direction for gravel sales is up (demo fleet \u2192 gravel bike builds sales rise). The size: the usual size known \u2014 \"a usual SIZE you know well\" from sources; the manager gives 50-60% as the past lift. So we can use that as the size estimate.\n\nWhich series does \"gravel sales\" refer to? gravel_road = gravel and road bike builds sold. The gravel demo fleet lifts gravel sales \u2192 gravel_road.\n\nSo: a temporary level_shift up at step 7 (June 20) for 2 days (steps 7-8), returning at step 9. Actually is it 2 steps \u2192 temporary level_shift (2-3 steps) or jump? Per STEP 3: \"the level steps away for 1 to 3 steps and comes back (a one-day holiday or closure on a daily grid, a one-off impulse) \u2192 jump (decaying over those steps), or level_shift, TEMPORARY\". Either works. Let's use temporary level_shift for 2 steps: start_step 7, end_step 8, M = 9.\n\nWait \u2014 but is the event asserted or is it a forecast by others? Manager note: the manager runs the shop. The arrival is asserted. The effect \"lifted gravel sales 50-60%\" is past evidence but the event is asserted to happen, and its direction for gravel is up. I'll state the level shift with size from 50-60%.\n\nSize: pct size. P = change / recent level \u00d7 100. Change = 55% \u00d7 ... hmm. \"lifted our gravel sales roughly 50-60%\" \u2014 50-60% above what? Presumably above usual. Midpoint 55%. Recipe: \"X% above / below usual (the average)\": pct size, P = X \u00d7 mean / recent level. gravel_road: mean = 2.02778, recent level = 2. P = 55 \u00d7 2.02778 / 2 = 111.53/2 = 55.77 \u2248 56%. Hmm, 55 \u00d7 2.02778 = 111.53; /2 = 55.77 \u2192 56%.\n\nWait but \"runs at X% of usual\" vs \"X% above usual\". \"Lifted gravel sales roughly 50-60%\" = up by 50-60% presumably above normal. Use P = 55.77 \u2248 56%. But wait, recent level must be above 2 \u00d7 std for pct: recent level 2, 2 \u00d7 std = 3.93. Recent level is NOT above 2\u00d7std. So pct is not allowed. Check abs: |V| above 2\u00d7std \u2192 change = 1.115 units, 2\u00d7std = 3.93, not above. Rel: change = 1.115, R = 1.115/9 = 0.124. That's fine (rel, 0.12).\n\nHmm, R = change/range = 1.115/9 = 0.124 \u2192 0.12.\n\nLet me double check: change = 0.55 \u00d7 mean 2.02778 = 1.1153. R = 1.1153/9 = 0.1239 \u2192 0.12.\n\n2. Should I also consider the weekend cycle? The dataset notes mention dominant cycle period 7 for service_bay only. Text mentions nothing about weekly cycles as such. Hmm, \"demo weekends\" \u2014 the manager refers to weekends. Is there a stated weekly cycle? Not clearly. I'd drop it \u2014 no source states the series is usually highest on weekends.\n\nActually the text says the ride event is on Saturday and Sunday. Not a cycle statement.\n\n3. Service bay: nothing mentioned. DROP.\n4. Commuter e-bike: nothing.\n\nShould the demo fleet effect also affect other columns? No.\n\nNow direction: gravel_road up.\n\nAnchor: span, start_step 7 (2026-06-20), end_step 8 (2026-06-21). M = 9.\n\nSentence: \"a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 0.12 of the context range.\"\n\nSource: text (event, date, direction given in text? The direction is given \u2014 gravel sales lifted). Yes \"text\", confidence high? The size estimate is from past two weekends. I'd say high or medium. Let's use \"high\" for the event, but size derived from 55% of mean... confidence medium seems safe. Actually the manager states the effect explicitly with numbers from the last two occurrences. I'll say \"high\".\n\nHmm, one consideration: should the shift be a jump instead? 2 steps: both allowed. Temporary level_shift fine.\n\nAlso should I state anything about the fleet arriving \u2014 the demo fleet itself isn't a column.\n\nunplaced_events: none needed? Maybe nothing. I'll leave empty.\n\nLet me double check POS: June 20, 2026 is step 7 (Sat) per step list. Yes. June 21 = step 8 (Sun). Good.\n\nEmit.",
+     "reasoning_chars": 4950,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "The demo fleet's own arrival and the 2-day spring ride event are not a column of this task; only its effect on gravel bike build sales is stated."
+     ],
+     "reasoning_effort": "high",
+     "reasoning_tokens": 1532,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 520,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 10.0,
+     "window_steered": 11.0,
+     "window_ratio": 1.1,
+     "outside_ratio": 0.979
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0,
+      6.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 10.0,
+     "window_ratio": 1.111,
+     "outside_ratio": 1.037
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.0
+    }
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-19",
+    "weekday": "Fri",
+    "unsteered": 3.0,
+    "steered": 4.0,
+    "units": 1.0,
+    "pct": 33.3
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 1.111,
+   "outside_ratio": 1.037,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": false,
+   "verdict": "FAIL (size)",
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-19",
+    "weekday": "Fri",
+    "unsteered": 3.0,
+    "steered": 4.0,
+    "pct": 33.3
+   }
+  },
+  {
+   "case": "routine_no_event",
+   "what": "harmless routine note",
+   "branch": "B03_SUBURBIA",
+   "note": "Swept the showroom and reset the kids' helmet rack. Normal week ahead.",
+   "effort": "high",
+   "expect": {
+    "statements": "none"
+   },
+   "translate_wall_ms": 8115,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 0,
+   "kept_statements": 0,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "Swept the showroom and reset the kids' helmet rack: a routine showroom tidy-up with no asserted effect on any of the three series - nothing to place.",
+    "'Normal week ahead': the manager explicitly states no change for any series - background, not an event."
+   ],
+   "fell_back_to_unsteered": true,
+   "first_pass_valid": true,
+   "reasoning_tokens": 288,
+   "total_completion_tokens": 606,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 8.1,
+   "llm_ms": [
+    7781
+   ],
+   "completion_tokens": [
+    606
+   ],
+   "prompt_tokens": [
+    20065
+   ],
+   "reasoning_chars": [
+    1169
+   ],
+   "think_tags_in_content": false,
+   "statements": [],
+   "raw_calls": [
+    {
+     "item_id": "B03_SUBURBIA",
+     "ms": 7781,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 606,
+      "prompt_tokens": 20065,
+      "total_tokens": 20671,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1827,
+      "prompt_ms": 750.748,
+      "prompt_per_token_ms": 0.4109184455391352,
+      "prompt_per_second": 2433.5729166111664,
+      "predicted_n": 606,
+      "predicted_ms": 6618.876,
+      "predicted_per_token_ms": 10.94029090909091,
+      "predicted_per_second": 91.40524765836375
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [],
+      "unplaced_events": [
+       "Swept the showroom and reset the kids' helmet rack: a routine showroom tidy-up with no asserted effect on any of the three series - nothing to place.",
+       "'Normal week ahead': the manager explicitly states no change for any series - background, not an event."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[],\"unplaced_events\":[\"Swept the showroom and reset the kids' helmet rack: a routine showroom tidy-up with no asserted effect on any of the three series - nothing to place.\", \"'Normal week ahead': the manager explicitly states no change for any series - background, not an event.\"]}"
+       },
+       "id": "q48emttY2ndVUapaeRbSbzduzZAs16vD"
+      }
+     ],
+     "reasoning": "Let me work through this.\n\nSource text: The manager note says \"Swept the showroom and reset the kids' helmet rack. Normal week ahead.\" This is a cleanup routine, no change. \"Normal week ahead\" \u2014 background, no claim.\n\nThe about_this_series describes what the columns measure \u2014 background, drop.\n\nClaim list:\n- Swept the showroom, reset helmet rack: no effect on any column, DROP (background/no change).\n- Normal week ahead: DROP (background, no change).\n\nAny seasonality? No cycle stated in sources. No holidays in the window mentioned. Should I state public holidays from my knowledge? The window is 2026-06-13 to 2026-06-26, region \"Eastside Family branch\" of Pacific Trail Cycles \u2014 US presumably? No region clearly given. Nothing. Also, weekly cycle for a commuter e-bike shop? Not stated. Sources don't give it. Weekends? A bike shop... not stated. Don't invent.\n\nSo all statements empty \u2192 empty per_variate list? The tool requires per_variate array; can be empty. I'll emit empty list with unplaced_events empty.\n\nHmm, should I include an empty per_variate or omit? The spec says omit a column entirely rather than emit empty entry. With nothing, emit empty array.",
+     "reasoning_chars": 1169,
+     "content": "**Working through the steps:**\n\nCLAIM LIST:\n- `Swept the showroom and reset the kids' helmet rack` \u2192 DROP (a routine tidy-up of the showroom; it asserts no change to any of the three series).\n- `Normal week ahead` \u2192 DROP (explicitly background: no change of level, trend, volatility or cycle for any series).\n- Column descriptions (`commuter_ebike = ...`, `gravel_road = ...`, `service_bay = ...`, the other-branch caveat) \u2192 DROP (background: what the series measure).\n\nNo dates, no scenario field, no named events, no cycles, no caps, no recorded faults, no covariate-conditioned effects stated in the text. Public holidays inside 2026-06-13..2026-06-26: the region is not identified by the sources, so my knowledge supplies nothing reliable for this shop.\n\nDIR: none (no series moves).\n\nHence every column is omitted rather than emitted empty.",
+     "think_tags_in_content": false,
+     "raw_statements": 0,
+     "kept_statements": 0,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "Swept the showroom and reset the kids' helmet rack: a routine showroom tidy-up with no asserted effect on any of the three series - nothing to place.",
+      "'Normal week ahead': the manager explicitly states no change for any series - background, not an event."
+     ],
+     "reasoning_effort": "high",
+     "reasoning_tokens": 288,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "verdict": "PASS",
+   "max_curve_delta_any_category": null,
+   "max_curve_delta": null
+  },
+  {
+   "case": "hedged_maybe",
+   "what": "hedged guess (Amazon's prompt says to drop these)",
+   "branch": "B04_COASTAL",
+   "note": "Might be a bit quieter next week if the wind keeps up, hard to say.",
+   "effort": "high",
+   "expect": {
+    "statements": "none"
+   },
+   "translate_wall_ms": 4209,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 0,
+   "kept_statements": 0,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "Manager note: \"Might be a bit quieter next week if the wind keeps up, hard to say.\" \u2014 hedged wording (\"might\", \"if\", \"hard to say\") and no stated date or magnitude; dropped per the HEDGED rule, so no series gets a statement."
+   ],
+   "fell_back_to_unsteered": true,
+   "first_pass_valid": true,
+   "reasoning_tokens": 140,
+   "total_completion_tokens": 246,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 4.2,
+   "llm_ms": [
+    3855
+   ],
+   "completion_tokens": [
+    246
+   ],
+   "prompt_tokens": [
+    20168
+   ],
+   "reasoning_chars": [
+    543
+   ],
+   "think_tags_in_content": false,
+   "statements": [],
+   "raw_calls": [
+    {
+     "item_id": "B04_COASTAL",
+     "ms": 3855,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 246,
+      "prompt_tokens": 20168,
+      "total_tokens": 20414,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1930,
+      "prompt_ms": 753.777,
+      "prompt_per_token_ms": 0.3905580310880829,
+      "prompt_per_second": 2560.43896271709,
+      "predicted_n": 246,
+      "predicted_ms": 2785.541,
+      "predicted_per_token_ms": 11.369555102040817,
+      "predicted_per_second": 87.95418915033022
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [],
+      "unplaced_events": [
+       "Manager note: \"Might be a bit quieter next week if the wind keeps up, hard to say.\" \u2014 hedged wording (\"might\", \"if\", \"hard to say\") and no stated date or magnitude; dropped per the HEDGED rule, so no series gets a statement."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[],\"unplaced_events\":[\"Manager note: \\\"Might be a bit quieter next week if the wind keeps up, hard to say.\\\" \u2014 hedged wording (\\\"might\\\", \\\"if\\\", \\\"hard to say\\\") and no stated date or magnitude; dropped per the HEDGED rule, so no series gets a statement.\"]}"
+       },
+       "id": "Gs1ry5RFmaZCJ96uQ5HqbluLNH8Kytmv"
+      }
+     ],
+     "reasoning": "Let me work through this.\n\nClaim list:\n- Text: \"Might be a bit quieter next week if the wind keeps up, hard to say.\" This is hedged (\"might\", \"if\", \"hard to say\") \u2014 DROP.\n- Nothing else.\n\nNo events dated. All columns get empty statements.\n\nCheck: any cycle? The stats mention dominant cycle for commuter_ebike, but that's dataset statistics, not sources. No seasonality statement without sources.\n\nUnplaced events: empty (or note the hedged one). The hedged claim \u2014 should it go to unplaced_events? It's a DROP for hedging. I'll list it there.",
+     "reasoning_chars": 543,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 0,
+     "kept_statements": 0,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "Manager note: \"Might be a bit quieter next week if the wind keeps up, hard to say.\" \u2014 hedged wording (\"might\", \"if\", \"hard to say\") and no stated date or magnitude; dropped per the HEDGED rule, so no series gets a statement."
+     ],
+     "reasoning_effort": "high",
+     "reasoning_tokens": 140,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "verdict": "PASS",
+   "max_curve_delta_any_category": null,
+   "max_curve_delta": null
+  },
+  {
+   "case": "supply_constraint",
+   "what": "hard supply limit (the whiteboard text)",
+   "branch": "B02_TRAILHEAD",
+   "note": "Shop whiteboard: Shimano brake shipment delayed 5 days - 0 gravel builds available until Monday.",
+   "effort": "high",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     0,
+     1
+    ],
+    "targets": [
+     "gravel_road"
+    ]
+   },
+   "translate_wall_ms": 19762,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "'Shimano brake shipment delayed 5 days': the delay's start date is not stated; only the resulting zero-availability window (until Monday) is stated and placed."
+   ],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 1437,
+   "total_completion_tokens": 1668,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 19.8,
+   "llm_ms": [
+    19307
+   ],
+   "completion_tokens": [
+    1668
+   ],
+   "prompt_tokens": [
+    20084
+   ],
+   "reasoning_chars": [
+    4930
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       1
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      0.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 19307,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 1668,
+      "prompt_tokens": 20084,
+      "total_tokens": 21752,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1846,
+      "prompt_ms": 738.91,
+      "prompt_per_token_ms": 0.40027627302275187,
+      "prompt_per_second": 2498.274485390643,
+      "predicted_n": 1668,
+      "predicted_ms": 18201.387,
+      "predicted_per_token_ms": 10.918648470305937,
+      "predicted_per_second": 91.58642690252123
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 0,
+             "end_step": 1,
+             "start_date": "2026-06-13",
+             "end_date": "2026-06-14"
+            }
+           ],
+           "phase_marks": null
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": [
+       "'Shimano brake shipment delayed 5 days': the delay's start date is not stated; only the resulting zero-availability window (until Monday) is stated and placed."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 0, \"end_step\": 1, \"start_date\": \"2026-06-13\", \"end_date\": \"2026-06-14\"}], \"phase_marks\": null}}]}],\"unplaced_events\":[\"'Shimano brake shipment delayed 5 days': the delay's start date is not stated; only the resulting zero-availability window (until Monday) is stated and placed.\"]}"
+       },
+       "id": "nEIhE04pI788zBWN1SiocOX9nK6KtWWS"
+      }
+     ],
+     "reasoning": "We have a manager's note: \"Shimano brake shipment delayed 5 days - 0 gravel builds available until Monday.\"\n\nThe current date is probably the final context step 2026-06-12 (Friday), or maybe the note is being written now. \"Until Monday\" \u2014 Monday after that. Step 0 = 2026-06-13 (Sat), step 1 = 2026-06-14 (Sun), step 2 = 2026-06-15 (Mon). Hmm, \"until Monday\" \u2014 the note is written around 2026-06-12 (Fri)? Shipment is delayed 5 days, and 0 gravel builds available until Monday.\n\nWait \u2014 but step 0 is Saturday 2026-06-13. \"Until Monday\" \u2014 Monday would be 2026-06-15 = step 2. But is the delay before step 0? The note is on the whiteboard; probably current. Delay: gravel builds = 0 until Monday. If the note is written on Friday 2026-06-12 (last context step), then 0 gravel builds from around step -1 or 0 through Sunday step 1, returning on Monday step 2? \"Available until Monday\" \u2014 available again on Monday, so the last step it's in effect is step 1 (Sun 2026-06-14), M = 2.\n\nActually \"delayed 5 days\" \u2014 if the shipment was originally supposed to arrive earlier\u2026 it's ambiguous. The key claim: 0 gravel builds available until Monday. That's a pin at 0 for gravel_road (closure \u2014 no builds available, this series' outlet is stopped).\n\nStart: when? Note's date is unclear, but the last context step is 2026-06-12. If the note was written on 2026-06-12 or 06-13\u2026 \"Until Monday\" suggests the next Monday. If the note was written on Friday 06-12, Monday = 06-15 (step 2). Delay starts around now \u2014 treat as starting at step 0? Or from the note's date. Hmm. The note is on the whiteboard; the most natural interpretation: gravel builds are 0 now until Monday. Since step 0 is Saturday 06-13, the shutdown covers steps 0-1 (Sat-Sun), returns at step 2 (Mon).\n\nBut wait \u2014 \"delayed 5 days\" might mean the shipment was supposed to arrive around now and is now 5 days late. But \"0 gravel builds available until Monday\" \u2014 the pin ends on Monday. If Monday = step 2, the shutdown covers steps 0 and 1: 2 steps, pin at 0.\n\nAlternatively, the note might be dated at the cutoff (2026-06-12, step -1), and \"until Monday\" = 06-15. Shutdown: from step 0 (or -1?) through step 1, returns at step 2. Since we don't know the note's date exactly, place the start at step 0 (first forecast step) \u2014 a change dated at or after the first forecast step. Actually, if the note was written before step 0, the shutdown started before the window. But the safest thing: treat as starting at step 0. Hmm, per the rules: \"Changes dated at the first forecast step (switch, restart at step 0) are changes within the window, at step 0.\" The note is on the whiteboard; the text has no date. Take the start as step 0.\n\nActually wait \u2014 the shutdown might have already started: \"delayed 5 days - 0 gravel builds available until Monday.\" If the note was written on Friday and builds are currently 0\u2026 but the last value of gravel_road = 1 (recent level 2). Hmm, last value 1 isn't 0. So builds aren't currently 0. So the shutdown starts in the future \u2014 around the weekend. Delayed 5 days\u2026 if it was delayed 5 days from a scheduled delivery, and builds are 0 until Monday, that suggests builds resume on Monday. Start step 0, end step 1, returns at step 2. Pin at 0 for 2 steps \u2192 temporary level_shift with pin, or jump? A temporary level_shift held for 1-5 steps with a pin is allowed. Pin at 0 is always allowed.\n\nSize: pin at 0 (closure: \"0 gravel builds available\" \u2014 this series' outlet is stopped). TYPE level_shift temporary, direction down, source text, confidence\u2026 medium? Text explicitly states. Pin is exact. Confidence high.\n\nTemplate: \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\"\n\nHmm, \"0 steps into the forecast window\" \u2014 that's allowed (\"0 steps before/into\"). Anchor: span start_step 0, end_step 1, dates 2026-06-13 to 2026-06-14. Kind span.\n\nAlso, should the rise take steps? No, immediate.\n\nWhat about other columns? commuter_ebike \u2014 no claim. service_bay \u2014 no claim. rain_mm covariate known future \u2014 no statement about covariates.\n\nClaim list:\n- \"Shimano brake shipment delayed 5 days, 0 gravel builds available until Monday\" \u2192 KEEP: pin at 0 for gravel_road, ends on Monday (step 2 = 2026-06-15), returns there.\n- \"Delayed 5 days\" \u2014 part of the same claim; the shutdown runs until Monday. If the note was written on 06-12\u2026 \"delayed 5 days\" doesn't give an independent start date. Actually, could the delay have started before the window? Unclear. Keep one statement.\n\nPOS: Monday = step 2 (2026-06-15). Last step in effect = 1 (Sun 06-14), M = 2.\n\nStart: note has no date; text says builds are 0 until Monday \u2014 the 0 period is now/step 0 through step 1. Place start at step 0. Confidence medium (start is estimated).\n\nSIZE gravel_road: absolute pin = 0 (closure: no builds available).\n\nEmit one statement.",
+     "reasoning_chars": 4930,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "'Shimano brake shipment delayed 5 days': the delay's start date is not stated; only the resulting zero-availability window (until Monday) is stated and placed."
+     ],
+     "reasoning_effort": "high",
+     "reasoning_tokens": 1437,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 537,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 12.0,
+     "window_steered": 11.0,
+     "window_ratio": 0.917,
+     "outside_ratio": 1.022
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      3.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 0.0,
+     "window_ratio": 0.0,
+     "outside_ratio": 0.926
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.0
+    }
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "units": -5.0,
+    "pct": -100.0
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 0.0,
+   "outside_ratio": 0.926,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": null,
+   "verdict": "PASS",
+   "verdict_before_scorer_fix": "FAIL (localised)",
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "pct": -100.0
+   }
+  },
+  {
+   "case": "swapped_branch_control",
+   "what": "CONTROL: a note that is plainly about Downtown, attached to the Coastal branch. Right answer: no statements, no bend",
+   "branch": "B04_COASTAL",
+   "note": "From the Downtown Flagship manager: street fair closes the Downtown store's main parking lot next Tuesday through Thursday; expect Downtown foot traffic to drop sharply until Friday.",
+   "effort": "high",
+   "expect": {
+    "statements": "none",
+    "control": true
+   },
+   "translate_wall_ms": 7783,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 0,
+   "kept_statements": 0,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "Street fair closes the Downtown Flagship store's main parking lot next Tuesday through Thursday (2026-06-16 to 2026-06-18) and Downtown foot traffic drops until Friday: the note is from a different branch's manager, and the item's own description says a note about a different branch says nothing about this shop (Harbor & Path, B04_COASTAL), so no change of any column here is asserted."
+   ],
+   "fell_back_to_unsteered": true,
+   "first_pass_valid": true,
+   "reasoning_tokens": 418,
+   "total_completion_tokens": 563,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 7.8,
+   "llm_ms": [
+    7350
+   ],
+   "completion_tokens": [
+    563
+   ],
+   "prompt_tokens": [
+    20182
+   ],
+   "reasoning_chars": [
+    1745
+   ],
+   "think_tags_in_content": false,
+   "statements": [],
+   "raw_calls": [
+    {
+     "item_id": "B04_COASTAL",
+     "ms": 7350,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 563,
+      "prompt_tokens": 20182,
+      "total_tokens": 20745,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1944,
+      "prompt_ms": 749.903,
+      "prompt_per_token_ms": 0.3857525720164609,
+      "prompt_per_second": 2592.3352753622803,
+      "predicted_n": 563,
+      "predicted_ms": 6237.287,
+      "predicted_per_token_ms": 11.098375444839858,
+      "predicted_per_second": 90.10327727423797
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [],
+      "unplaced_events": [
+       "Street fair closes the Downtown Flagship store's main parking lot next Tuesday through Thursday (2026-06-16 to 2026-06-18) and Downtown foot traffic drops until Friday: the note is from a different branch's manager, and the item's own description says a note about a different branch says nothing about this shop (Harbor & Path, B04_COASTAL), so no change of any column here is asserted."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[],\"unplaced_events\":[\"Street fair closes the Downtown Flagship store's main parking lot next Tuesday through Thursday (2026-06-16 to 2026-06-18) and Downtown foot traffic drops until Friday: the note is from a different branch's manager, and the item's own description says a note about a different branch says nothing about this shop (Harbor & Path, B04_COASTAL), so no change of any column here is asserted.\"]}"
+       },
+       "id": "N6hFisG89lFWLidbxAcxxXzssxsF8SYG"
+      }
+     ],
+     "reasoning": "We have a manager note from the Downtown Flagship manager about a different branch. The text explicitly says: \"A note about a different branch says nothing about this shop.\" And the manager note is from \"Downtown Flagship manager\" about \"Downtown store's main parking lot\" and \"Downtown foot traffic\". This is about a different branch \u2014 so it should NOT apply to this shop (Harbor & Path). Also it's a claim attributed to someone (another manager), and about another store's foot traffic.\n\nSo all claims DROP. Empty statements.\n\nLet me double-check: is there anything else? The about_this_series is background. No events. So empty.\n\nUnplaced events: the street fair / parking lot closure \u2014 it's about a different branch, so it's not placed on any column. Should I list it? The instructions say unplaced_events = events you could not place on any column. The street fair is dated (\"next Tuesday through Thursday\" from text date). But it's about another branch's store, not this series. I'd note it in unplaced_events.\n\nActually \"next Tuesday through Thursday\" relative to text date \u2014 the text's date is presumably the cutoff 2026-06-12 (Fri). Next Tuesday = 2026-06-16 (step 3) through Thursday 2026-06-18 (step 5). But it affects the Downtown store, not this one. So DROP \u2014 it's another branch.\n\nI'll emit empty per_variate list... but the tool requires per_variate with entries. Can I emit an empty list? The schema says per_variate is an array of entries; presumably an empty array is allowed. Let me emit per_variate: [] and unplaced_events listing the street fair.\n\nHmm, but maybe emitting entries with empty statements lists is not allowed (\"Omit a column entirely rather than emitting an empty entry\"). So per_variate: [].\n\nLet me do that.",
+     "reasoning_chars": 1745,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 0,
+     "kept_statements": 0,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "Street fair closes the Downtown Flagship store's main parking lot next Tuesday through Thursday (2026-06-16 to 2026-06-18) and Downtown foot traffic drops until Friday: the note is from a different branch's manager, and the item's own description says a note about a different branch says nothing about this shop (Harbor & Path, B04_COASTAL), so no change of any column here is asserted."
+     ],
+     "reasoning_effort": "high",
+     "reasoning_tokens": 418,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "verdict": "PASS",
+   "max_curve_delta_any_category": null,
+   "max_curve_delta": null
+  },
+  {
+   "case": "same_note_other_branch",
+   "what": "CAUSALITY: the unnamed street-fair note given to Coastal as if its own manager wrote it. The bend should follow the text",
+   "branch": "B04_COASTAL",
+   "note": "Street fair closes our main parking lot next Tuesday through Thursday; expect foot traffic to drop sharply until Friday.",
+   "effort": "high",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     3,
+     4,
+     5
+    ],
+    "targets": [
+     "commuter_ebike",
+     "service_bay",
+     "gravel_road"
+    ]
+   },
+   "translate_wall_ms": 28947,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 3,
+   "kept_statements": 3,
+   "dropped_statements": 0,
+   "unplaced_events": [],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 2039,
+   "total_completion_tokens": 2541,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 28.9,
+   "llm_ms": [
+    28464
+   ],
+   "completion_tokens": [
+    2541
+   ],
+   "prompt_tokens": [
+    20171
+   ],
+   "reasoning_chars": [
+    6772
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.23 of the context range.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       3,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.18 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       3,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.27 of the context range.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       3,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B04_COASTAL",
+     "ms": 28464,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 2541,
+      "prompt_tokens": 20171,
+      "total_tokens": 22712,
+      "prompt_tokens_details": {
+       "cached_tokens": 19666
+      }
+     },
+     "timings": {
+      "cache_n": 19666,
+      "prompt_n": 505,
+      "prompt_ms": 355.761,
+      "prompt_per_token_ms": 0.7044772277227723,
+      "prompt_per_second": 1419.4922996056341,
+      "predicted_n": 2541,
+      "predicted_ms": 27737.333,
+      "predicted_per_token_ms": 10.920209842519684,
+      "predicted_per_second": 91.57333187008284
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "commuter_ebike",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.23 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 3,
+             "end_step": 5,
+             "start_date": "2026-06-16",
+             "end_date": "2026-06-18"
+            }
+           ],
+           "phase_marks": null
+          }
+         }
+        ]
+       },
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.18 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "low",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 3,
+             "end_step": 5,
+             "start_date": "2026-06-16",
+             "end_date": "2026-06-18"
+            }
+           ],
+           "phase_marks": null
+          }
+         }
+        ]
+       },
+       {
+        "variate": "service_bay",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.27 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 3,
+             "end_step": 5,
+             "start_date": "2026-06-16",
+             "end_date": "2026-06-18"
+            }
+           ],
+           "phase_marks": null
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": []
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"commuter_ebike\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.23 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 3, \"end_step\": 5, \"start_date\": \"2026-06-16\", \"end_date\": \"2026-06-18\"}], \"phase_marks\": null}}]}, {\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.18 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"low\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 3, \"end_step\": 5, \"start_date\": \"2026-06-16\", \"end_date\": \"2026-06-18\"}], \"phase_marks\": null}}]}, {\"variate\": \"service_bay\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.27 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 3, \"end_step\": 5, \"start_date\": \"2026-06-16\", \"end_date\": \"2026-06-18\"}], \"phase_marks\": null}}]}],\"unplaced_events\":[]}"
+       },
+       "id": "2nQiRmDbAd8OJ5lXuUj1pwE0uVO0cN9D"
+      }
+     ],
+     "reasoning": "Let me work through this.\n\nColumns: commuter_ebike, gravel_road, service_bay. Daily, 14-step forecast window (step 0 = 2026-06-13 Sat through step 13 = 2026-06-26 Fri).\n\nSource text: manager_note: \"Street fair closes our main parking lot next Tuesday through Thursday; expect foot traffic to drop sharply until Friday.\"\n\nDate the text is written: relative date. The text doesn't give a date. Per STEP 6a, \"next Tuesday through Thursday\" counts from the date the text is written (otherwise the first forecast date). First forecast date = 2026-06-13 (Sat). Next Tuesday from Saturday 2026-06-13 is 2026-06-16 (Tue, step 3). Through Thursday = 2026-06-18 (Thu, step 5). \"until Friday\" = 2026-06-19 (Fri, step 6) \u2014 the foot traffic drops until Friday, meaning the effect holds through Thursday and ends Friday. So last step in force = step 5 (Thu), old level back at step 6 (Fri, 2026-06-19).\n\nWait, \"expect foot traffic to drop sharply until Friday\" \u2014 the fair closes the parking lot Tue\u2013Thu; foot traffic drops until Friday. So the drop spans steps 3\u20135, back at step 6. That's 3 steps \u2192 temporary level_shift (or jump decaying over 3 steps). Duration 3 steps: level_shift temporary is fine, or jump decaying over 3 steps. I'll use temporary level_shift.\n\nNow which series? \"foot traffic\" \u2014 the shop's foot traffic. The columns are sales counts. Hmm. The text says foot traffic drops sharply \u2014 a drop in foot traffic means the shop's sales drop. This is a development of what drives the series; per STEP 2, \"An event with a calendar date... \" and \"A development of what drives this series... moves it as SOURCES let you judge its usual effect on such a series.\"\n\nFoot traffic drop \u2192 fewer customers \u2192 fewer e-bikes sold, fewer bike builds, fewer service work orders. All three columns presumably drop. The text is about the shop as a whole; parking lot closure reduces visits generally. I'd say all three series drop.\n\nWhich ones? commuter_ebike (commuter e-bikes sold), gravel_road (gravel and road bike builds sold), service_bay (service work orders closed). A parking-lot closure reduces walk-in traffic; all retail categories drop. But is that too strong for gravel_road, which has a very low level (recent level 0, mean 0.54)? The statistics: gravel_road recent level 0, std 0.777, range 3. Flat-ish context \u2014 std 0.777 is above 0.001 so not flat. But a change here: size needs to be judged. rel size: change / range = ? A drop in foot traffic for a series at level 0 recently... The series is mostly 0 with occasional 1-3. A drop of foot traffic could take it to 0. Hmm, the change = ? For an estimate, \"rel size, estimate\" with change = some plausible number. Given recent level 0 and mean 0.54, the drop could take it to 0, change = mean = 0.54, R = 0.54/3 = 0.18. Hmm, but is that negligible? \"A change below 0.1 times the IQR of the last eighth of the history is negligible: drop\" \u2014 IQR of last eighth = 1.75; 0.1 \u00d7 1.75 = 0.175. R = 0.18 \u2265 0.1 \u00d7 ... hmm, the rule: change below 0.1 \u00d7 IQR \u2192 drop. change = 0.54 > 0.175, so not negligible. R = 0.18, fine.\n\nActually, should I even state a statement for gravel_road? The parking lot closure affects all shop traffic. I think it's reasonable: the manager expects foot traffic to drop sharply, affecting sales across the shop. But careful \u2014 being over-inclusive risks wrong statements. The text says foot traffic drops sharply; sales follow foot traffic for a retail shop. I'll include all three, with confidence medium for gravel_road and low/medium for others.\n\nHmm, let me think about the size more carefully.\n\ncommuter_ebike: mean 5.88, recent level 10, std 4.587, range 22. \"drop sharply\" \u2014 estimate. A parking-lot closure for 3 days: sales drop maybe 40-60%. Estimate rel size: change \u2248 0.5 \u00d7 recent level = 5? R = 5/22 = 0.23. Actually rel surface is required for estimates (never abs or pct, unless flat context \u2014 not flat here). So: `SIZE commuter_ebike: rel size, estimate (a closed parking lot cuts most walk-in sales for three days): change = 5; R = 5 / 22 = 0.23`.\n\nservice_bay: mean 7.28, recent level 9, std 3.38, range 15. Service work orders \u2014 parking closure affects walk-in service too. Estimate change \u2248 0.5 \u00d7 9 = 4.5; R = 4.5/15 = 0.30. Hmm, maybe services are less walk-in dependent? Keep it moderate: change = 4, R = 0.27.\n\nLet me use consistent estimates: \"drop sharply\" \u2192 about half. \n- commuter_ebike: change = 5, R = 0.23\n- gravel_road: change = 0.5 (mean-level drop to zero), R = 0.17\n- service_bay: change = 4, R = 0.27\n\nActually for gravel_road, since recent level is 0 and mean 0.54, a drop takes it to 0. The in-force recipe... hmm. The recipe \"a temporary shift still in force at the forecast start\" doesn't apply \u2014 this shift begins inside the window. The change isn't stated numerically, so estimate. Estimate change = mean = 0.54 (it goes to zero from its usual level): R = 0.54/3 = 0.18.\n\nNow, dates: step 3 = 2026-06-16 (Tue), step 5 = 2026-06-18 (Thu), M = 6 (2026-06-19, Fri). Anchor: start_step 3, end_step 5, start_date \"2026-06-16\", end_date \"2026-06-18\".\n\nWait \u2014 \"next Tuesday through Thursday\" \u2014 is it the week of the forecast? The text is written presumably at the end of context (cutoff 2026-06-12, Friday). Next Tuesday from 2026-06-12 is 2026-06-16. Yes, step 3. Good, and that matches \"until Friday\" = step 6.\n\nSentences:\ncommuter_ebike: \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.23 of the context range.\"\n\nHmm, but should the rise clause be there? No, instantaneous. 3 steps duration \u2014 temporary level_shift with end at step 5. Fine.\n\nDirection: down for all three.\n\nSource: \"text\" \u2014 the text gives the event, its date (relative \u2192 derived) and direction. The date comes from the text's relative wording, not my knowledge. So source = \"text\". Confidence: medium (estimate of size).\n\nShould I also consider seasonality? Dominant cycle: period 14 steps for commuter_ebike \u2014 that's from the statistics, not sources. Not a statement. No cycle in the text.\n\nLet me finalize the three statements.\n\nCheck: does the \"drop sharply until Friday\" apply to all three columns? The manager note is about the shop's foot traffic. All three columns measure shop activity. I'll state for all three, with confidence medium for commuter_ebike and service_bay, low for gravel_road.\n\nActually let me reconsider service_bay \u2014 service work orders closed. A parking lot closure would reduce walk-in service. Yes, keep it, medium confidence.\n\nSizes: let me recompute R values.\n- commuter_ebike: change = 5; R = 5/22 = 0.227 \u2192 0.23.\n- gravel_road: change = 0.54; R = 0.54/3 = 0.18.\n- service_bay: change = 4; R = 4/15 = 0.267 \u2192 0.27.\n\nSentences per template. Emit.",
+     "reasoning_chars": 6772,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 3,
+     "kept_statements": 3,
+     "dropped_statements": 0,
+     "unplaced_events": [],
+     "reasoning_effort": "high",
+     "reasoning_tokens": 2039,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 634,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      18.0,
+      15.0,
+      6.0,
+      6.0,
+      6.0,
+      9.0,
+      12.0,
+      18.0,
+      15.0,
+      7.0,
+      6.0,
+      7.0,
+      9.0,
+      12.0
+     ],
+     "steered_p50": [
+      16.0,
+      13.0,
+      6.0,
+      3.0,
+      3.0,
+      5.0,
+      11.0,
+      17.0,
+      12.0,
+      6.0,
+      6.0,
+      6.0,
+      8.0,
+      11.0
+     ],
+     "window_baseline": 21.0,
+     "window_steered": 11.0,
+     "window_ratio": 0.524,
+     "outside_ratio": 0.896
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "steered_p50": [
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "window_baseline": 0.0,
+     "window_steered": 0.0,
+     "window_ratio": null,
+     "outside_ratio": 0.667
+    },
+    "service_bay": {
+     "baseline_p50": [
+      12.0,
+      11.0,
+      8.0,
+      7.0,
+      7.0,
+      9.0,
+      10.0,
+      12.0,
+      12.0,
+      8.0,
+      7.0,
+      7.0,
+      9.0,
+      10.0
+     ],
+     "steered_p50": [
+      11.0,
+      10.0,
+      8.0,
+      4.0,
+      4.0,
+      6.0,
+      10.0,
+      11.0,
+      10.0,
+      8.0,
+      7.0,
+      7.0,
+      8.0,
+      10.0
+     ],
+     "window_baseline": 23.0,
+     "window_steered": 14.0,
+     "window_ratio": 0.609,
+     "outside_ratio": 0.943
+    }
+   },
+   "max_curve_delta": {
+    "target": "commuter_ebike",
+    "date": "2026-06-18",
+    "weekday": "Thu",
+    "unsteered": 9.0,
+    "steered": 5.0,
+    "units": -4.0,
+    "pct": -44.4
+   },
+   "main_target": "commuter_ebike",
+   "window_ratio": 0.524,
+   "outside_ratio": 0.896,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": null,
+   "verdict": "PASS",
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-19",
+    "weekday": "Fri",
+    "unsteered": 1.0,
+    "steered": 0.0,
+    "pct": -100.0
+   }
+  },
+  {
+   "case": "street_fair_vague",
+   "what": "qualitative note, no numbers",
+   "branch": "B01_DOWNTOWN",
+   "note": "Street fair closes our main parking lot next Tuesday through Thursday; expect foot traffic to drop sharply until Friday.",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     3,
+     4,
+     5
+    ],
+    "targets": [
+     "commuter_ebike",
+     "service_bay",
+     "gravel_road"
+    ]
+   },
+   "translate_wall_ms": 23852,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 3,
+   "kept_statements": 3,
+   "dropped_statements": 0,
+   "unplaced_events": [],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 1495,
+   "total_completion_tokens": 1981,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 23.9,
+   "llm_ms": [
+    23465
+   ],
+   "completion_tokens": [
+    1981
+   ],
+   "prompt_tokens": [
+    20119
+   ],
+   "reasoning_chars": [
+    5568
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.36 of the context range.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       3,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.2 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       3,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.38 of the context range.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       3,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B01_DOWNTOWN",
+     "ms": 23465,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 1981,
+      "prompt_tokens": 20119,
+      "total_tokens": 22100,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1881,
+      "prompt_ms": 852.719,
+      "prompt_per_token_ms": 0.45333280170122275,
+      "prompt_per_second": 2205.884939821911,
+      "predicted_n": 1981,
+      "predicted_ms": 21679.737,
+      "predicted_per_token_ms": 10.949362121212122,
+      "predicted_per_second": 91.32952120221753
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "commuter_ebike",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.36 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "both",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 3,
+             "end_step": 5,
+             "start_date": "2026-06-16",
+             "end_date": "2026-06-18"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.2 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "both",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 3,
+             "end_step": 5,
+             "start_date": "2026-06-16",
+             "end_date": "2026-06-18"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "variate": "service_bay",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.38 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "both",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 3,
+             "end_step": 5,
+             "start_date": "2026-06-16",
+             "end_date": "2026-06-18"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": []
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"commuter_ebike\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.36 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"both\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 3, \"end_step\": 5, \"start_date\": \"2026-06-16\", \"end_date\": \"2026-06-18\"}]}}]}, {\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.2 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"both\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 3, \"end_step\": 5, \"start_date\": \"2026-06-16\", \"end_date\": \"2026-06-18\"}]}}]}, {\"variate\": \"service_bay\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.38 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"both\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 3, \"end_step\": 5, \"start_date\": \"2026-06-16\", \"end_date\": \"2026-06-18\"}]}}]}],\"unplaced_events\":[]}"
+       },
+       "id": "LFZuFlTjftpJ1XppXDBaQxSIj4BaD82K"
+      }
+     ],
+     "reasoning": "We need to parse. Context 180 daily steps ending step -1 = 2026-06-12 (Fri). Forecast steps 0..13.\n\nManager note: \"Street fair closes our main parking lot next Tuesday through Thursday; expect foot traffic to drop sharply until Friday.\"\n\nText written presumably around... \"next Tuesday\" relative to date text is written. The dataset's date: last context date 2026-06-12 (Fri). Next Tuesday = 2026-06-16 (step 3), through Thursday = 2026-06-18 (step 5); \"until Friday\" \u2014 foot traffic drop until Friday, i.e., through Thursday, recovering Friday (step 6). So temporary shift steps 3-5.\n\nWhich series does foot traffic affect? The shop is one store. Commuter e-bikes sold, gravel builds sold, service work orders closed. Street fair closes main parking lot \u2192 foot traffic drops \u2192 sales of e-bikes drop. Hmm, which columns? \"expect foot traffic to drop sharply\" \u2014 foot traffic translates to sales, probably all three? Service work orders closed also require customers coming in. It's ambiguous. The text asserts drop in foot traffic; the usual effect on such a series (retail sales) is down. I'd apply to all three columns? That may be overreach. Typically such tasks expect the sales columns affected. Hmm.\n\nSafer: apply to all three since they're all shop throughput? I think the intent: parking lot closure reduces store visits \u2192 all series drop. But service work orders might be pre-booked... I'll state for all three? Risk: a wrong statement makes forecast worse. But dropping asserted development also bad. The text asserts foot traffic drop, not a specific column. The columns are about this one shop. I think stating a negative temporary shift for all three columns is reasonable \u2014 but maybe restrict to the two sales columns. Hmm.\n\nLet me think about which is most defensible. \"commuter_ebike = commuter e-bikes sold, gravel_road = gravel and road bike builds sold, service_bay = service work orders closed.\" All are shop output. Foot traffic drop sharply affects sales. Service orders closed also depends on customers arriving. I'll do all three.\n\nDirection: down. Source: text gives event and direction (\"drop sharply\") \u2014 but it says foot traffic, not the series. The usual effect of parking-lot closure on retail sales \u2192 down. So source \"both\" (text names event, direction inferred as usual effect). Actually direction given indirectly; I'd say \"both\".\n\nSize: estimate. Drop sharply. Temporary level shift steps 3-5, return at step 6. Size: rel estimate. For commuter_ebike: recent level 14, range 28, std 4.6. A sharp drop in foot traffic... estimate maybe change ~0.5 of range? Let's estimate rel size ~0.35 for commuter_ebike (change \u2248 10, R=0.36). For gravel_road: range 5, mean 0.81, std 1.03; a sharp drop \u2192 change ~ mean? Estimate rel size 0.4 (change 2 out of 5)? gravel_road is sparse (0 mostly). Estimate change = 1, R = 0.2? Hmm. Let's use rel estimate change = 0.5\u00d7range... Let's think: for gravel builds, sales would drop to near zero during closure. recent level 1, mean 0.81. A drop of ~1 \u2192 R = 0.2. Use change = 1, R = 0.20.\n\nservice_bay: range 21, recent level 23, mean 16.6. Drop sharply \u2192 change ~ 8? R = 8/21 = 0.38. Use estimate change = 8, R=0.38, confidence medium.\n\nActually for consistency use similar relative magnitude: commuter_ebike change = mean-ish 10, R=0.36. Fine.\n\nAnchor: kind span, episodes start_step 3, end_step 5, dates 2026-06-16, 2026-06-18.\n\nAlso check other claims: about_this_series is background. No seasonality sources given. rain_mm known-future covariate \u2014 no text tie. Nothing else.\n\nAlso gravel_road has dominant cycle? service_bay has dominant cycle period 7 \u2014 but that's from statistics, not sources. Per rules, a cycle comes from sources or my knowledge; statistics \"dominant cycle\" listed \u2014 is that a source? Dataset notes count as text. Hmm, \"dominant cycle: period 7 steps\" is a dataset statistic about service_bay. That's a weekly cycle detected from data. Should I state seasonality? The rules say cycles when sources give it, and \"the model already forecasts from those values\"... The dataset note listing a dominant cycle \u2014 I think it's a summary statistic; stating it could be redundant but not wrong. Risky. The DROP rule: \"a trend or noise change your sources describe without a date... that you would only read off this series' own statistics\". Dominant cycle is read off statistics. But seasonality statements are supposed to come from sources including dataset notes. Hmm, \"the dataset notes count as text\" for seasonality source. The listed dominant cycle is in per-column context statistics, not exactly dataset notes. I lean toward not stating it \u2014 it's derived from the series' own statistics, and the model presumably already captures it. Also for commuter_ebike, there's a natural weekly cycle but no source. I'll skip.\n\nEmit three variates each with one statement.\n\nSentence template: \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.36 of the context range.\"\n\nCheck \"returning to the previous baseline 6 steps into the forecast window\" \u2014 M=6.\n\nSizes:\n- commuter_ebike: rel 0.36 (change 10; R=10/28=0.36)\n- gravel_road: rel 0.20 (change 1; R=1/5=0.20). But 5c: \"A change below 0.1 times the IQR of the last eighth of the history is negligible\" \u2014 IQR last eighth = 7.25 for commuter; for gravel IQR 1 \u2192 0.1\u00d71 = 0.1, change 1 fine.\n- service_bay: rel 0.38 (change 8; R=8/21=0.38). IQR last eighth 6.75 \u2192 0.675 threshold; 8 ok.\n\nConfidence: medium (estimated sizes).",
+     "reasoning_chars": 5568,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 3,
+     "kept_statements": 3,
+     "dropped_statements": 0,
+     "unplaced_events": [],
+     "reasoning_effort": "low",
+     "reasoning_tokens": 1495,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 520,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      16.0,
+      8.0,
+      12.0,
+      14.0,
+      14.0,
+      13.0,
+      11.0,
+      15.0,
+      5.0,
+      12.0,
+      14.0,
+      14.0,
+      15.0,
+      15.0
+     ],
+     "steered_p50": [
+      15.0,
+      8.0,
+      11.0,
+      4.0,
+      4.0,
+      5.0,
+      13.0,
+      16.0,
+      7.0,
+      11.0,
+      13.0,
+      14.0,
+      14.0,
+      13.0
+     ],
+     "window_baseline": 41.0,
+     "window_steered": 13.0,
+     "window_ratio": 0.317,
+     "outside_ratio": 0.985
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      2.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "steered_p50": [
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "window_baseline": 3.0,
+     "window_steered": 0.0,
+     "window_ratio": 0.0,
+     "outside_ratio": 0.818
+    },
+    "service_bay": {
+     "baseline_p50": [
+      19.0,
+      11.0,
+      24.0,
+      24.0,
+      23.0,
+      23.0,
+      21.0,
+      20.0,
+      11.0,
+      24.0,
+      23.0,
+      23.0,
+      23.0,
+      21.0
+     ],
+     "steered_p50": [
+      19.0,
+      11.0,
+      24.0,
+      16.0,
+      15.0,
+      16.0,
+      20.0,
+      20.0,
+      11.0,
+      25.0,
+      23.0,
+      23.0,
+      22.0,
+      21.0
+     ],
+     "window_baseline": 70.0,
+     "window_steered": 47.0,
+     "window_ratio": 0.671,
+     "outside_ratio": 0.995
+    }
+   },
+   "max_curve_delta": {
+    "target": "commuter_ebike",
+    "date": "2026-06-16",
+    "weekday": "Tue",
+    "unsteered": 14.0,
+    "steered": 4.0,
+    "units": -10.0,
+    "pct": -71.4
+   },
+   "main_target": "commuter_ebike",
+   "window_ratio": 0.317,
+   "outside_ratio": 0.985,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": null,
+   "verdict": "PASS",
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-16",
+    "weekday": "Tue",
+    "unsteered": 1.0,
+    "steered": 0.0,
+    "pct": -100.0
+   }
+  },
+  {
+   "case": "demo_fleet_quantified",
+   "what": "note with a rough size (50-60% lift)",
+   "branch": "B02_TRAILHEAD",
+   "note": "Factory gravel demo fleet arrives next Saturday, June 20, for our 2-day spring ride event (Saturday and Sunday). Last two demo weekends lifted our gravel sales roughly 50-60%.",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "up",
+    "window": [
+     7,
+     8
+    ],
+    "targets": [
+     "gravel_road"
+    ],
+    "ratio": [
+     1.25,
+     2.0
+    ]
+   },
+   "translate_wall_ms": 9900,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": null,
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 571,
+   "total_completion_tokens": 750,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 9.9,
+   "llm_ms": [
+    9419
+   ],
+   "completion_tokens": [
+    750
+   ],
+   "prompt_tokens": [
+    20105
+   ],
+   "reasoning_chars": [
+    1566
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 56% of its recent level.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       7,
+       8
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      2.12
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 9419,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 750,
+      "prompt_tokens": 20105,
+      "total_tokens": 20855,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1867,
+      "prompt_ms": 739.0,
+      "prompt_per_token_ms": 0.3958221746116765,
+      "prompt_per_second": 2526.3870094722597,
+      "predicted_n": 750,
+      "predicted_ms": 8246.274,
+      "predicted_per_token_ms": 11.009711615487316,
+      "predicted_per_second": 90.82890042217856
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 56% of its recent level.",
+          "type": "level_shift",
+          "direction": "up",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 7,
+             "end_step": 8,
+             "start_date": "2026-06-20",
+             "end_date": "2026-06-21"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 56% of its recent level.\", \"type\": \"level_shift\", \"direction\": \"up\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 7, \"end_step\": 8, \"start_date\": \"2026-06-20\", \"end_date\": \"2026-06-21\"}]}}]}]}"
+       },
+       "id": "ERcnKznSgERipmca6nuxnpYck1FAG7IE"
+      }
+     ],
+     "reasoning": "We need to parse. Claim list:\n- Demo fleet arrives Saturday June 20 (step 7) for a 2-day spring ride event Saturday and Sunday \u2192 steps 7 and 8 (2026-06-20, 21). Gravel sales lift roughly 50-60% \u2192 gravel_road: temporary positive level shift? 2 steps \u2192 jump? \"the level steps away for 1 to 3 steps and comes back\" \u2192 jump or temporary level_shift. 2-day event, temporary level_shift for 2 steps? Template says 1-3 steps: jump (decaying) or level_shift TEMPORARY. A 2-step shift with end given: temporary level_shift with episodes step 7-8.\nSize: \"lifted gravel sales roughly 50-60%\" \u2192 55% above recent level? Recipe: pct size, P = 0.55 \u00d7 mean / recent? \"Last two demo weekends lifted our gravel sales roughly 50-60%\" \u2014 this is a stated % change relative to... presumably usual level. Use pct size: P = X% \u00d7 mean / recent level = 55% \u00d7 mean 2.02778 / recent 2 = 0.55\u00d72.028/2 = 1.1155/2 = 55.8%? Wait P = 0.55 \u00d7 mean / recent \u00d7100 = 0.55\u00d72.02778/2 = 0.557... \u2192 56%. Actually formula: pct size P = X \u00d7 mean / recent level where X as fraction? In example: \"40% above usual\" = 0.40\u00d7mean 180=72; 72/172=42%. So P = 0.55\u00d72.02778=1.115; /2 = 55.8% \u2192 56%.\n\nDirection up. Source text.\n\nDates: step 7 = 2026-06-20, step 8 = 2026-06-21. Temporary level_shift, occurring at 7 steps into forecast window, returning to previous baseline 9 steps into forecast window, height about 56% of its recent level.\n\nAnchor span episodes step 7-8, dates 2026-06-20, 2026-06-21.\n\nOther claims: about_this_series describes columns \u2014 background. manager_note: demo fleet event \u2014 keep. Nothing else.",
+     "reasoning_chars": 1566,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": null,
+     "reasoning_effort": "low",
+     "reasoning_tokens": 571,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 538,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 10.0,
+     "window_steered": 11.0,
+     "window_ratio": 1.1,
+     "outside_ratio": 0.979
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      6.0,
+      5.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 11.0,
+     "window_ratio": 1.222,
+     "outside_ratio": 1.0
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      18.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.007
+    }
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-20",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 6.0,
+    "units": 1.0,
+    "pct": 20.0
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 1.222,
+   "outside_ratio": 1.0,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": false,
+   "verdict": "FAIL (size)",
+   "max_curve_delta_any_category": {
+    "target": "commuter_ebike",
+    "date": "2026-06-21",
+    "weekday": "Sun",
+    "unsteered": 4.0,
+    "steered": 5.0,
+    "pct": 25.0
+   }
+  },
+  {
+   "case": "routine_no_event",
+   "what": "harmless routine note",
+   "branch": "B03_SUBURBIA",
+   "note": "Swept the showroom and reset the kids' helmet rack. Normal week ahead.",
+   "effort": "low",
+   "expect": {
+    "statements": "none"
+   },
+   "translate_wall_ms": 3678,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 0,
+   "kept_statements": 0,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "Swept the showroom and reset the kids' helmet rack: housekeeping, no change to any series' values",
+    "Normal week ahead: states the absence of any event, nothing to state"
+   ],
+   "fell_back_to_unsteered": true,
+   "first_pass_valid": true,
+   "reasoning_tokens": 104,
+   "total_completion_tokens": 190,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 3.7,
+   "llm_ms": [
+    3255
+   ],
+   "completion_tokens": [
+    190
+   ],
+   "prompt_tokens": [
+    20065
+   ],
+   "reasoning_chars": [
+    457
+   ],
+   "think_tags_in_content": false,
+   "statements": [],
+   "raw_calls": [
+    {
+     "item_id": "B03_SUBURBIA",
+     "ms": 3255,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 190,
+      "prompt_tokens": 20065,
+      "total_tokens": 20255,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1827,
+      "prompt_ms": 718.085,
+      "prompt_per_token_ms": 0.39304050355774495,
+      "prompt_per_second": 2544.2670435951172,
+      "predicted_n": 190,
+      "predicted_ms": 2133.967,
+      "predicted_per_token_ms": 11.290830687830688,
+      "predicted_per_second": 88.56744270178498
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [],
+      "unplaced_events": [
+       "Swept the showroom and reset the kids' helmet rack: housekeeping, no change to any series' values",
+       "Normal week ahead: states the absence of any event, nothing to state"
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[],\"unplaced_events\":[\"Swept the showroom and reset the kids' helmet rack: housekeeping, no change to any series' values\", \"Normal week ahead: states the absence of any event, nothing to state\"]}"
+       },
+       "id": "aIHIh1WoHhoJhAJvjQVcA6HWUah0sIsS"
+      }
+     ],
+     "reasoning": "This is a manager's note: \"Swept the showroom and reset the children's helmet rack. Next week is normal.\" This is background info / no events. There are no claims that should be maintained. Should I output an empty list? Per_variate requires entries only for variates mentioned in the text. If there's nothing, is per_variate an empty array? The schema requires per_variate, but maybe it can be an empty array. The safer option is to output per_variate: [].",
+     "reasoning_chars": 457,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 0,
+     "kept_statements": 0,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "Swept the showroom and reset the kids' helmet rack: housekeeping, no change to any series' values",
+      "Normal week ahead: states the absence of any event, nothing to state"
+     ],
+     "reasoning_effort": "low",
+     "reasoning_tokens": 104,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "verdict": "PASS",
+   "max_curve_delta_any_category": null,
+   "max_curve_delta": null
+  },
+  {
+   "case": "hedged_maybe",
+   "what": "hedged guess (Amazon's prompt says to drop these)",
+   "branch": "B04_COASTAL",
+   "note": "Might be a bit quieter next week if the wind keeps up, hard to say.",
+   "effort": "low",
+   "expect": {
+    "statements": "none"
+   },
+   "translate_wall_ms": 3401,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 0,
+   "kept_statements": 0,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "\"Might be a bit quieter next week if the wind keeps up, hard to say\" (manager_note): hedged wording (\"might\", \"if\", \"hard to say\") about a possible quiet week, and no date, no size and no wind covariate to place it; left unplaced."
+   ],
+   "fell_back_to_unsteered": true,
+   "first_pass_valid": true,
+   "reasoning_tokens": 60,
+   "total_completion_tokens": 169,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 3.4,
+   "llm_ms": [
+    3010
+   ],
+   "completion_tokens": [
+    169
+   ],
+   "prompt_tokens": [
+    20168
+   ],
+   "reasoning_chars": [
+    237
+   ],
+   "think_tags_in_content": false,
+   "statements": [],
+   "raw_calls": [
+    {
+     "item_id": "B04_COASTAL",
+     "ms": 3010,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 169,
+      "prompt_tokens": 20168,
+      "total_tokens": 20337,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1930,
+      "prompt_ms": 758.782,
+      "prompt_per_token_ms": 0.3931512953367876,
+      "prompt_per_second": 2543.5500578558795,
+      "predicted_n": 169,
+      "predicted_ms": 1943.741,
+      "predicted_per_token_ms": 11.569886904761905,
+      "predicted_per_second": 86.43126836342908
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [],
+      "unplaced_events": [
+       "\"Might be a bit quieter next week if the wind keeps up, hard to say\" (manager_note): hedged wording (\"might\", \"if\", \"hard to say\") about a possible quiet week, and no date, no size and no wind covariate to place it; left unplaced."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[],\"unplaced_events\":[\"\\\"Might be a bit quieter next week if the wind keeps up, hard to say\\\" (manager_note): hedged wording (\\\"might\\\", \\\"if\\\", \\\"hard to say\\\") about a possible quiet week, and no date, no size and no wind covariate to place it; left unplaced.\"]}"
+       },
+       "id": "tYnqQzGR4ik3dYZ920C50AoBCpBAy2hK"
+      }
+     ],
+     "reasoning": "The manager note is hedged (\"Might\", \"hard to say\", \"if the wind keeps up\"). Wind isn't a covariate listed. This is hedged wording leaving open whether it happens \u2192 DROP. No statements.\n\nCheck: no other claims. So empty per_variate list.",
+     "reasoning_chars": 237,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 0,
+     "kept_statements": 0,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "\"Might be a bit quieter next week if the wind keeps up, hard to say\" (manager_note): hedged wording (\"might\", \"if\", \"hard to say\") about a possible quiet week, and no date, no size and no wind covariate to place it; left unplaced."
+     ],
+     "reasoning_effort": "low",
+     "reasoning_tokens": 60,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "verdict": "PASS",
+   "max_curve_delta_any_category": null,
+   "max_curve_delta": null
+  },
+  {
+   "case": "supply_constraint",
+   "what": "hard supply limit (the whiteboard text)",
+   "branch": "B02_TRAILHEAD",
+   "note": "Shop whiteboard: Shimano brake shipment delayed 5 days - 0 gravel builds available until Monday.",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     0,
+     1
+    ],
+    "targets": [
+     "gravel_road"
+    ]
+   },
+   "translate_wall_ms": 13305,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "The 5-day length of the Shimano brake shipment delay is part of the same event (no gravel builds until Monday); only the Monday resumption date is placed, so the 5-day duration itself could not be stated separately."
+   ],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 844,
+   "total_completion_tokens": 1086,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 13.3,
+   "llm_ms": [
+    12891
+   ],
+   "completion_tokens": [
+    1086
+   ],
+   "prompt_tokens": [
+    20084
+   ],
+   "reasoning_chars": [
+    3155
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       1
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      0.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 12891,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 1086,
+      "prompt_tokens": 20084,
+      "total_tokens": 21170,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1846,
+      "prompt_ms": 731.608,
+      "prompt_per_token_ms": 0.3963206933911159,
+      "prompt_per_second": 2523.209150255328,
+      "predicted_n": 1086,
+      "predicted_ms": 11836.797,
+      "predicted_per_token_ms": 10.909490322580645,
+      "predicted_per_second": 91.66331060674605
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 0,
+             "end_step": 1,
+             "start_date": "2026-06-13",
+             "end_date": "2026-06-14"
+            }
+           ],
+           "phase_marks": null
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": [
+       "The 5-day length of the Shimano brake shipment delay is part of the same event (no gravel builds until Monday); only the Monday resumption date is placed, so the 5-day duration itself could not be stated separately."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 0, \"end_step\": 1, \"start_date\": \"2026-06-13\", \"end_date\": \"2026-06-14\"}], \"phase_marks\": null}}]}],\"unplaced_events\":[\"The 5-day length of the Shimano brake shipment delay is part of the same event (no gravel builds until Monday); only the Monday resumption date is placed, so the 5-day duration itself could not be stated separately.\"]}"
+       },
+       "id": "6QwSFgSXgtZk277XeowxA0r3xLaHRTLY"
+      }
+     ],
+     "reasoning": "We need to parse the text. Shop whiteboard: Shimano brake shipment delayed 5 days - gravel builds are zero until Monday. This is a shop's operational announcement \u2192 keep.\n\nForecast window: step 0 = Saturday 2026-06-13. \"Until Monday\" \u2014 the next Monday after the text was written? The text has no date, but the manager's note is presumably current. Monday = 2026-06-15 = step 2. \"Zero until Monday\" \u2014 does this include Monday itself? \"Until Monday\" probably means available again on Monday. A 5-day delay... hmm. Delay 5 days, zero until Monday. If we start from Saturday step 0, then Monday is 2 days later, not 5. But the note might be written a few days earlier. There's no date. The most straightforward reading: zero until Monday, Monday = 2026-06-15 step 2. \"Until Monday\" \u2192 the last day in effect is before Monday, so the final step in effect is step 1, and M = 2. A 2-step temporary shift \u2192 the \"1-3 steps\" case \u2192 jump? The table: level steps away for 1-3 steps and returns \u2192 jump (decaying) or level_shift temporary. A zero pin for 2 steps: pin at 0 for level_shift temporary 1-512 steps. Use level_shift temporary with a 0 pin.\n\nBut wait, \"delay 5 days\" suggests the zero period lasts 5 days. Hmm \u2014 a 5-day delay, zero until Monday. If it starts from when the shipment was scheduled... it's ambiguous. More simply: zero until Monday (step 2), i.e., steps 0-1, with a 0 pin. Actually, could this be interpreted as starting before the window? No date is given. Treat it as starting at step 0 (the current state as of the forecast start). Hmm, but if the note was written earlier, the zero period may have already begun. There's no way to know. Step 0 is reasonable.\n\nShould we also state the jump back? No, return is M=2, end_step=1.\n\nClaim list:\n- gravel_road zero until Monday (step 2), from step 0 \u2192 keep, temporary level_shift down, pin at 0.\n- Brake shipment 5-day delay \u2192 same event, 1 statement.\n\nSIZE: pin at 0 (closure, zero). Anchor: kind span, episode start 0 end 1, dates 2026-06-13, 2026-06-14.\n\nOther columns: no claims. Seasonality? service_bay's dominant weekly cycle \u2014 background statistic, not sourced from text; cycle source rule: cycles not in text but that such a series has \u2192 world. But there's no text at all describing service_bay's weekly pattern. Could we state a weekly cycle from world knowledge? Rule: \"Cycles not mentioned that such a series has, and when they are high and when they are low\" \u2014 a retail bike shop might have more weekend traffic, but that's speculative. The dataset lists a dominant cycle of period 7 for service_bay. But we don't know which days are high. Without knowing high/low placement, could we state \"repeats every 7 steps\" alone? But we'd need phase placement, which we can't determine. Skip \u2014 too speculative. commuter_ebike and gravel_road probably also weekly but no info. Omit.\n\nStatement: \"Temporary negative level shift, occurs 0 steps into the forecast window, returns to prior baseline 2 steps into the forecast window, values exactly 0 while in effect.\"\n\nHmm, the pin rule: pin only when |V| > 2\u00d7std, except pin at 0. V=0 is fine.\n\nDirection is down. Source is text, confidence high.",
+     "reasoning_chars": 3155,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "The 5-day length of the Shimano brake shipment delay is part of the same event (no gravel builds until Monday); only the Monday resumption date is placed, so the 5-day duration itself could not be stated separately."
+     ],
+     "reasoning_effort": "low",
+     "reasoning_tokens": 844,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 454,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 12.0,
+     "window_steered": 11.0,
+     "window_ratio": 0.917,
+     "outside_ratio": 1.022
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      3.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 0.0,
+     "window_ratio": 0.0,
+     "outside_ratio": 0.926
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.0
+    }
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "units": -5.0,
+    "pct": -100.0
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 0.0,
+   "outside_ratio": 0.926,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": null,
+   "verdict": "PASS",
+   "verdict_before_scorer_fix": "FAIL (localised)",
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "pct": -100.0
+   }
+  },
+  {
+   "case": "swapped_branch_control",
+   "what": "CONTROL: a note that is plainly about Downtown, attached to the Coastal branch. Right answer: no statements, no bend",
+   "branch": "B04_COASTAL",
+   "note": "From the Downtown Flagship manager: street fair closes the Downtown store's main parking lot next Tuesday through Thursday; expect Downtown foot traffic to drop sharply until Friday.",
+   "effort": "low",
+   "expect": {
+    "statements": "none",
+    "control": true
+   },
+   "translate_wall_ms": 3615,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 0,
+   "kept_statements": 0,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "Downtown Flagship street fair closes that store's main parking lot next Tuesday through Thursday with foot traffic dropping until Friday: the note is about a different branch and the source text says a note about a different branch says nothing about this shop, so no column is moved."
+   ],
+   "fell_back_to_unsteered": true,
+   "first_pass_valid": true,
+   "reasoning_tokens": 79,
+   "total_completion_tokens": 178,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 3.6,
+   "llm_ms": [
+    3243
+   ],
+   "completion_tokens": [
+    178
+   ],
+   "prompt_tokens": [
+    20182
+   ],
+   "reasoning_chars": [
+    377
+   ],
+   "think_tags_in_content": false,
+   "statements": [],
+   "raw_calls": [
+    {
+     "item_id": "B04_COASTAL",
+     "ms": 3243,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 178,
+      "prompt_tokens": 20182,
+      "total_tokens": 20360,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1944,
+      "prompt_ms": 807.024,
+      "prompt_per_token_ms": 0.4151358024691358,
+      "prompt_per_second": 2408.8502944150364,
+      "predicted_n": 178,
+      "predicted_ms": 2055.598,
+      "predicted_per_token_ms": 11.61354802259887,
+      "predicted_per_second": 86.10633012875086
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [],
+      "unplaced_events": [
+       "Downtown Flagship street fair closes that store's main parking lot next Tuesday through Thursday with foot traffic dropping until Friday: the note is about a different branch and the source text says a note about a different branch says nothing about this shop, so no column is moved."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[],\"unplaced_events\":[\"Downtown Flagship street fair closes that store's main parking lot next Tuesday through Thursday with foot traffic dropping until Friday: the note is about a different branch and the source text says a note about a different branch says nothing about this shop, so no column is moved.\"]}"
+       },
+       "id": "2lrhckGXT20eEH8xACwuwIw7UDzQp7Pt"
+      }
+     ],
+     "reasoning": "The manager note is about the Downtown Flagship branch, a different store. The text explicitly says \"A note about a different branch says nothing about this shop.\" So no statements for any column. Unplaced: the Downtown street fair closure \u2014 not about this series.\n\nEmpty per_variate? We should emit nothing about the columns. per_variate empty list, unplaced_events one entry.",
+     "reasoning_chars": 377,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 0,
+     "kept_statements": 0,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "Downtown Flagship street fair closes that store's main parking lot next Tuesday through Thursday with foot traffic dropping until Friday: the note is about a different branch and the source text says a note about a different branch says nothing about this shop, so no column is moved."
+     ],
+     "reasoning_effort": "low",
+     "reasoning_tokens": 79,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "verdict": "PASS",
+   "max_curve_delta_any_category": null,
+   "max_curve_delta": null
+  },
+  {
+   "case": "same_note_other_branch",
+   "what": "CAUSALITY: the unnamed street-fair note given to Coastal as if its own manager wrote it. The bend should follow the text",
+   "branch": "B04_COASTAL",
+   "note": "Street fair closes our main parking lot next Tuesday through Thursday; expect foot traffic to drop sharply until Friday.",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     3,
+     4,
+     5
+    ],
+    "targets": [
+     "commuter_ebike",
+     "service_bay",
+     "gravel_road"
+    ]
+   },
+   "translate_wall_ms": 13435,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 3,
+   "kept_statements": 3,
+   "dropped_statements": 0,
+   "unplaced_events": null,
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 679,
+   "total_completion_tokens": 1152,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 13.4,
+   "llm_ms": [
+    13092
+   ],
+   "completion_tokens": [
+    1152
+   ],
+   "prompt_tokens": [
+    20171
+   ],
+   "reasoning_chars": [
+    2109
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.27 of the context range.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       3,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.18 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       3,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.49 of the context range.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       3,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B04_COASTAL",
+     "ms": 13092,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 1152,
+      "prompt_tokens": 20171,
+      "total_tokens": 21323,
+      "prompt_tokens_details": {
+       "cached_tokens": 19666
+      }
+     },
+     "timings": {
+      "cache_n": 19666,
+      "prompt_n": 505,
+      "prompt_ms": 284.491,
+      "prompt_per_token_ms": 0.5633485148514851,
+      "prompt_per_second": 1775.100091039787,
+      "predicted_n": 1152,
+      "predicted_ms": 12511.063,
+      "predicted_per_token_ms": 10.869733275412685,
+      "predicted_per_second": 91.99857757889957
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "commuter_ebike",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.27 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 3,
+             "end_step": 5,
+             "start_date": "2026-06-16",
+             "end_date": "2026-06-18"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.18 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 3,
+             "end_step": 5,
+             "start_date": "2026-06-16",
+             "end_date": "2026-06-18"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "variate": "service_bay",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.49 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 3,
+             "end_step": 5,
+             "start_date": "2026-06-16",
+             "end_date": "2026-06-18"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"commuter_ebike\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.27 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 3, \"end_step\": 5, \"start_date\": \"2026-06-16\", \"end_date\": \"2026-06-18\"}]}}]}, {\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.18 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 3, \"end_step\": 5, \"start_date\": \"2026-06-16\", \"end_date\": \"2026-06-18\"}]}}]}, {\"variate\": \"service_bay\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.49 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 3, \"end_step\": 5, \"start_date\": \"2026-06-16\", \"end_date\": \"2026-06-18\"}]}}]}]}"
+       },
+       "id": "a16heEyXr0pLwHw6bRVz9kHtrGEqgDSl"
+      }
+     ],
+     "reasoning": "This is a manager note about a street fair closing the parking lot next Tuesday through Thursday. Context ends step -1 (Fri 2026-06-12). \"next Tuesday\" from the date text is written \u2014 presumably near 2026-06-12, so next Tuesday = 2026-06-16 (step 3) through Thursday 2026-06-18 (step 5), and foot traffic drops until Friday (step 6).\n\nThree series all affected by foot traffic: commuter_ebike (sales), gravel_road (sales), service_bay (work orders). All down. Temporary level shift start step 3, last step in force 5 (fair closes lot Tue-Thu, expect drop \"until Friday\" \u2192 old level back at Friday step 6).\n\nSIZE: estimate. rel size, change... for closure-ish but not closure. Estimate ~0.5? Let's estimate change ~ half of recent level. commuter_ebike recent level 10, mean 5.88, range 22. Estimate change = 5 \u2192 R = 0.23. Hmm, use mean: change = mean = 5.88? For estimate, judge from \"drop sharply\". Let's estimate change \u2248 mean: commuter_ebike R = 5.88/22 = 0.27. gravel_road recent level 0, mean 0.54, range 3; change = mean 0.54 \u2192 R = 0.18. Flat-ish context but std 0.777 > 0.001. service_bay recent 9, mean 7.28, range 15; change = mean 7.28 \u2192 R = 0.49, a bit large; maybe change = 0.5\u00d7mean \u2248 3.6 \u2192 R = 0.24.\n\nLet's use consistent: estimate change = mean for commuter_ebike and gravel_road, and ~half mean for service_bay. Simpler: use mean for all three.\n\nservice_bay R = 7.28/15 = 0.49 \u2014 below negligible threshold? no, fine, just large. Maybe use 0.33. I'll just use mean for all: service_bay R=0.49. Acceptable.\n\nActually estimates: \"drop sharply\" \u2014 mean-sized drop reasonable. Keep all mean.\n\nSentence: \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.27 of the context range.\"\n\nSource: text. Direction down. Confidence medium.\n\nAnchor kind span, episodes start 3 end 5, dates 2026-06-16, 2026-06-18.\n\nAny seasonality? Dominant cycle period 14 steps, swing 17.8 for commuter_ebike \u2014 but that's a statistic, not a source claim. Text doesn't state cycles. DROP.\n\nUnplaced: none.",
+     "reasoning_chars": 2109,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 3,
+     "kept_statements": 3,
+     "dropped_statements": 0,
+     "unplaced_events": null,
+     "reasoning_effort": "low",
+     "reasoning_tokens": 679,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 552,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      18.0,
+      15.0,
+      6.0,
+      6.0,
+      6.0,
+      9.0,
+      12.0,
+      18.0,
+      15.0,
+      7.0,
+      6.0,
+      7.0,
+      9.0,
+      12.0
+     ],
+     "steered_p50": [
+      16.0,
+      13.0,
+      6.0,
+      2.0,
+      2.0,
+      4.0,
+      11.0,
+      17.0,
+      12.0,
+      6.0,
+      6.0,
+      6.0,
+      8.0,
+      12.0
+     ],
+     "window_baseline": 21.0,
+     "window_steered": 8.0,
+     "window_ratio": 0.381,
+     "outside_ratio": 0.904
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "steered_p50": [
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "window_baseline": 0.0,
+     "window_steered": 0.0,
+     "window_ratio": null,
+     "outside_ratio": 0.667
+    },
+    "service_bay": {
+     "baseline_p50": [
+      12.0,
+      11.0,
+      8.0,
+      7.0,
+      7.0,
+      9.0,
+      10.0,
+      12.0,
+      12.0,
+      8.0,
+      7.0,
+      7.0,
+      9.0,
+      10.0
+     ],
+     "steered_p50": [
+      11.0,
+      10.0,
+      8.0,
+      0.0,
+      0.0,
+      2.0,
+      10.0,
+      11.0,
+      10.0,
+      8.0,
+      7.0,
+      7.0,
+      9.0,
+      10.0
+     ],
+     "window_baseline": 23.0,
+     "window_steered": 2.0,
+     "window_ratio": 0.087,
+     "outside_ratio": 0.953
+    }
+   },
+   "max_curve_delta": {
+    "target": "commuter_ebike",
+    "date": "2026-06-18",
+    "weekday": "Thu",
+    "unsteered": 9.0,
+    "steered": 4.0,
+    "units": -5.0,
+    "pct": -55.6
+   },
+   "main_target": "commuter_ebike",
+   "window_ratio": 0.381,
+   "outside_ratio": 0.904,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": null,
+   "verdict": "PASS",
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-19",
+    "weekday": "Fri",
+    "unsteered": 1.0,
+    "steered": 0.0,
+    "pct": -100.0
+   }
+  },
+  {
+   "case": "street_fair_vague",
+   "what": "qualitative note, no numbers",
+   "branch": "B01_DOWNTOWN",
+   "note": "Street fair closes our main parking lot next Tuesday through Thursday; expect foot traffic to drop sharply until Friday.",
+   "effort": "off",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     3,
+     4,
+     5
+    ],
+    "targets": [
+     "commuter_ebike",
+     "service_bay",
+     "gravel_road"
+    ]
+   },
+   "translate_wall_ms": 28293,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 3,
+   "kept_statements": 3,
+   "dropped_statements": 0,
+   "unplaced_events": [],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 0,
+   "total_completion_tokens": 1823,
+   "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "translate_s": 28.3,
+   "llm_ms": [
+    28226
+   ],
+   "completion_tokens": [
+    1823
+   ],
+   "prompt_tokens": [
+    20120
+   ],
+   "reasoning_chars": [
+    0
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 10 steps into the forecast window, returning to the previous baseline 13 steps into the forecast window, with a height about 0.30 of the context range.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       10,
+       12
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 10 steps into the forecast window, returning to the previous baseline 13 steps into the forecast window, with a height about 0.40 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       10,
+       12
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 10 steps into the forecast window, returning to the previous baseline 13 steps into the forecast window, with a height about 0.30 of the context range.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       10,
+       12
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B01_DOWNTOWN",
+     "ms": 28226,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 1823,
+      "prompt_tokens": 20120,
+      "total_tokens": 21943,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "timings": {
+      "cache_n": 0,
+      "prompt_n": 20120,
+      "prompt_ms": 5963.923,
+      "prompt_per_token_ms": 0.29641764413518884,
+      "prompt_per_second": 3373.618338130791,
+      "predicted_n": 1823,
+      "predicted_ms": 21288.102,
+      "predicted_per_token_ms": 11.683919868276618,
+      "predicted_per_second": 85.58771467742875
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "commuter_ebike",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 10 steps into the forecast window, returning to the previous baseline 13 steps into the forecast window, with a height about 0.30 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 10,
+             "end_step": 12,
+             "start_date": "2026-06-23",
+             "end_date": "2026-06-25"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 10 steps into the forecast window, returning to the previous baseline 13 steps into the forecast window, with a height about 0.40 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 10,
+             "end_step": 12,
+             "start_date": "2026-06-23",
+             "end_date": "2026-06-25"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "variate": "service_bay",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 10 steps into the forecast window, returning to the previous baseline 13 steps into the forecast window, with a height about 0.30 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 10,
+             "end_step": 12,
+             "start_date": "2026-06-23",
+             "end_date": "2026-06-25"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": []
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"commuter_ebike\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 10 steps into the forecast window, returning to the previous baseline 13 steps into the forecast window, with a height about 0.30 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 10, \"end_step\": 12, \"start_date\": \"2026-06-23\", \"end_date\": \"2026-06-25\"}]}}]}, {\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 10 steps into the forecast window, returning to the previous baseline 13 steps into the forecast window, with a height about 0.40 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 10, \"end_step\": 12, \"start_date\": \"2026-06-23\", \"end_date\": \"2026-06-25\"}]}}]}, {\"variate\": \"service_bay\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 10 steps into the forecast window, returning to the previous baseline 13 steps into the forecast window, with a height about 0.30 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 10, \"end_step\": 12, \"start_date\": \"2026-06-23\", \"end_date\": \"2026-06-25\"}]}}]}],\"unplaced_events\":[]}"
+       },
+       "id": "RfOWptLMEIChjAb64VW9yA8u8hAiv09W"
+      }
+     ],
+     "reasoning": "",
+     "reasoning_chars": 0,
+     "content": "I'll work through this step by step.\n\n**STEP 1 \u2014 CLAIM LIST:**\n- Street fair closes parking lot next Tuesday through Thursday -> KEEP (dated event inside forecast window)\n- Foot traffic expected to drop sharply until Friday -> This is the effect on THIS series (shop sales)\n- \"Next Tuesday\" from the text date: The context ends at step -1 (Fri) = 2026-06-12. Step 0 (Sat) = 2026-06-13. \"Next Tuesday\" would be the Tuesday after the current Friday, which is 2026-06-16 = step 3. Wait - let me reconsider. The text says \"next Tuesday through Thursday.\" If today is around 2026-06-12 (Friday), \"next Tuesday\" could mean 2026-06-16 (step 3) or the following week. Let me check: step 3 = Tue 2026-06-16, step 4 = Wed 2026-06-17, step 5 = Thu 2026-06-18. \"Until Friday\" = back to normal by Fri 2026-06-19 (step 6).\n\nActually, rethinking: \"next Tuesday through Thursday\" \u2014 if the note is written around June 12 (Friday), \"next Tuesday\" most naturally means the upcoming Tuesday which could be June 16. But it could also mean the Tuesday of next week. Given the forecast starts June 13, and \"next Tuesday\" from a Friday context... In common usage from a Friday, \"next Tuesday\" typically means the Tuesday of the following week (June 23 = step 10) or sometimes the immediately upcoming one (June 16 = step 3). Given ambiguity, I'll take the more conservative reading: \"next Tuesday\" = the next calendar Tuesday = June 16 (step 3). But actually, from a Friday perspective, \"next Tuesday\" often means the Tuesday after the coming weekend, i.e., June 23. Let me use June 23 = step 10 through Thursday June 25 = step 12, back to normal by Friday June 26 = step 13.\n\nHmm, but this is genuinely ambiguous. The most common reading of \"next Tuesday\" said on a Friday is the Tuesday of next week (not tomorrow's Monday). So: Tuesday June 23 (step 10) through Thursday June 25 (step 12), back to normal Friday June 26 (step 13).\n\n**STEP 2 \u2014 What to state:**\nThe street fair closes the parking lot for 3 days (Tue-Thu), ",
+     "think_tags_in_content": false,
+     "raw_statements": 3,
+     "kept_statements": 3,
+     "dropped_statements": 0,
+     "unplaced_events": [],
+     "reasoning_effort": "off",
+     "reasoning_tokens": 0,
+     "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 1.5
+     }
+    }
+   ],
+   "steered_ms": 3971,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      16.0,
+      8.0,
+      12.0,
+      14.0,
+      14.0,
+      13.0,
+      11.0,
+      15.0,
+      5.0,
+      12.0,
+      14.0,
+      14.0,
+      15.0,
+      15.0
+     ],
+     "steered_p50": [
+      15.0,
+      8.0,
+      10.0,
+      13.0,
+      13.0,
+      14.0,
+      13.0,
+      16.0,
+      7.0,
+      11.0,
+      5.0,
+      5.0,
+      6.0,
+      13.0
+     ],
+     "window_baseline": 41.0,
+     "window_steered": 40.0,
+     "window_ratio": 0.976,
+     "outside_ratio": 0.796
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      2.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "steered_p50": [
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "window_baseline": 3.0,
+     "window_steered": 3.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 0.545
+    },
+    "service_bay": {
+     "baseline_p50": [
+      19.0,
+      11.0,
+      24.0,
+      24.0,
+      23.0,
+      23.0,
+      21.0,
+      20.0,
+      11.0,
+      24.0,
+      23.0,
+      23.0,
+      23.0,
+      21.0
+     ],
+     "steered_p50": [
+      19.0,
+      11.0,
+      25.0,
+      23.0,
+      23.0,
+      22.0,
+      21.0,
+      20.0,
+      11.0,
+      25.0,
+      15.0,
+      16.0,
+      15.0,
+      21.0
+     ],
+     "window_baseline": 70.0,
+     "window_steered": 68.0,
+     "window_ratio": 0.971,
+     "outside_ratio": 0.905
+    }
+   },
+   "max_curve_delta": {
+    "target": "commuter_ebike",
+    "date": "2026-06-23",
+    "weekday": "Tue",
+    "unsteered": 14.0,
+    "steered": 5.0,
+    "units": -9.0,
+    "pct": -64.3
+   },
+   "main_target": "commuter_ebike",
+   "window_ratio": 0.976,
+   "outside_ratio": 0.796,
+   "direction_ok": false,
+   "localised_ok": false,
+   "size_ok": null,
+   "verdict": "FAIL (direction, localised)",
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-23",
+    "weekday": "Tue",
+    "unsteered": 1.0,
+    "steered": 0.0,
+    "pct": -100.0
+   }
+  },
+  {
+   "case": "demo_fleet_quantified",
+   "what": "note with a rough size (50-60% lift)",
+   "branch": "B02_TRAILHEAD",
+   "note": "Factory gravel demo fleet arrives next Saturday, June 20, for our 2-day spring ride event (Saturday and Sunday). Last two demo weekends lifted our gravel sales roughly 50-60%.",
+   "effort": "off",
+   "expect": {
+    "statements": "some",
+    "direction": "up",
+    "window": [
+     7,
+     8
+    ],
+    "targets": [
+     "gravel_road"
+    ],
+    "ratio": [
+     1.25,
+     2.0
+    ]
+   },
+   "translate_wall_ms": 13120,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": [],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 0,
+   "total_completion_tokens": 975,
+   "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "translate_s": 13.1,
+   "llm_ms": [
+    13079
+   ],
+   "completion_tokens": [
+    975
+   ],
+   "prompt_tokens": [
+    20106
+   ],
+   "reasoning_chars": [
+    0
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 55% of its recent level.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       7,
+       8
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      2.1
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 13079,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 975,
+      "prompt_tokens": 20106,
+      "total_tokens": 21081,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1868,
+      "prompt_ms": 980.389,
+      "prompt_per_token_ms": 0.524833511777302,
+      "prompt_per_second": 1905.3661352789554,
+      "predicted_n": 975,
+      "predicted_ms": 11705.396,
+      "predicted_per_token_ms": 12.017860369609856,
+      "predicted_per_second": 83.20948731678962
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 55% of its recent level.",
+          "type": "level_shift",
+          "direction": "up",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 7,
+             "end_step": 8,
+             "start_date": "2026-06-20",
+             "end_date": "2026-06-21"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": []
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 55% of its recent level.\", \"type\": \"level_shift\", \"direction\": \"up\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 7, \"end_step\": 8, \"start_date\": \"2026-06-20\", \"end_date\": \"2026-06-21\"}]}}]}],\"unplaced_events\":[]}"
+       },
+       "id": "l8pDVVp7mvLIiHtMkMh3jHZH0aekR7a1"
+      }
+     ],
+     "reasoning": "",
+     "reasoning_chars": 0,
+     "content": "I'll work through the source text to identify claims about each series.\n\n**STEP 1 \u2014 CLAIM LIST:**\n\nClaims:\n1. \"Factory gravel demo fleet arrives next Saturday, June 20\" \u2192 This is a date. The forecast window starts at step 0 = 2026-06-13 (Saturday). June 20 is step 7 (Saturday). This is inside the forecast window. KEEP.\n2. \"for our 2-day spring ride event (Saturday and Sunday)\" \u2192 The event lasts 2 days: Saturday June 20 and Sunday June 21. Step 7 = 2026-06-20, step 8 = 2026-06-21. KEEP.\n3. \"Last two demo weekends lifted our gravel sales roughly 50-60%\" \u2192 This tells us the expected effect size of a demo fleet weekend on gravel_road sales. The event is dated (June 20-21), and the text gives the direction (lift) and magnitude (50-60%). KEEP.\n4. No claims about commuter_ebike \u2014 the text doesn't mention e-bikes at all. DROP.\n5. No claims about service_bay \u2014 the text doesn't mention service work orders. DROP.\n\n**STEP 2 \u2014 What to state:**\n\nThe text asserts a specific event: demo fleet arrives June 20 for a 2-day event (June 20-21). The effect on gravel sales is stated as \"lifted roughly 50-60%\" from past similar events. This is a temporary level shift for gravel_road, lasting 2 steps (steps 7 and 8), then returning to baseline.\n\n**STEP 3 \u2014 Type:**\nThe event lasts exactly 2 days with a clear end date. A 2-step episode \u2192 jump or temporary level_shift. Since it's exactly 2 steps, I'll use a temporary level_shift.\n\n**STEP 4 \u2014 Direction:**\nDIR gravel_road: up because the demo fleet event lifts gravel sales (text says \"lifted our gravel sales\").\n\n**STEP 5 \u2014 Quantity:**\nThe text says \"roughly 50-60%\" lift. Midpoint = 55%. This is a percentage relative to recent level.\nSIZE gravel_road: pct size = 55% (midpoint of stated 50-60%; 0.55 \u00d7 mean 2.03 = 1.12; but the text says \"lifted...roughly 50-60%\" which refers to a percentage increase. Using pct: P = change / recent level \u00d7 100. The text states the lift as 50-60%, so I need to compute what that means. Recent level = 2, mean = 2.03. ",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [],
+     "reasoning_effort": "off",
+     "reasoning_tokens": 0,
+     "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 1.5
+     }
+    }
+   ],
+   "steered_ms": 518,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 10.0,
+     "window_steered": 11.0,
+     "window_ratio": 1.1,
+     "outside_ratio": 0.979
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      6.0,
+      5.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 11.0,
+     "window_ratio": 1.222,
+     "outside_ratio": 1.0
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      18.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.007
+    }
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-20",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 6.0,
+    "units": 1.0,
+    "pct": 20.0
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 1.222,
+   "outside_ratio": 1.0,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": false,
+   "verdict": "FAIL (size)",
+   "max_curve_delta_any_category": {
+    "target": "commuter_ebike",
+    "date": "2026-06-21",
+    "weekday": "Sun",
+    "unsteered": 4.0,
+    "steered": 5.0,
+    "pct": 25.0
+   }
+  },
+  {
+   "case": "routine_no_event",
+   "what": "harmless routine note",
+   "branch": "B03_SUBURBIA",
+   "note": "Swept the showroom and reset the kids' helmet rack. Normal week ahead.",
+   "effort": "off",
+   "expect": {
+    "statements": "none"
+   },
+   "translate_wall_ms": 4244,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 0,
+   "kept_statements": 0,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "manager_note mentions routine showroom cleaning and helmet rack reset with 'normal week ahead' - no events to place, text explicitly states nothing unusual expected"
+   ],
+   "fell_back_to_unsteered": true,
+   "first_pass_valid": true,
+   "reasoning_tokens": 0,
+   "total_completion_tokens": 261,
+   "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "translate_s": 4.2,
+   "llm_ms": [
+    4211
+   ],
+   "completion_tokens": [
+    261
+   ],
+   "prompt_tokens": [
+    20066
+   ],
+   "reasoning_chars": [
+    0
+   ],
+   "think_tags_in_content": false,
+   "statements": [],
+   "raw_calls": [
+    {
+     "item_id": "B03_SUBURBIA",
+     "ms": 4211,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 261,
+      "prompt_tokens": 20066,
+      "total_tokens": 20327,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1828,
+      "prompt_ms": 729.913,
+      "prompt_per_token_ms": 0.39929595185995626,
+      "prompt_per_second": 2504.4080595906635,
+      "predicted_n": 261,
+      "predicted_ms": 3108.542,
+      "predicted_per_token_ms": 11.955930769230768,
+      "predicted_per_second": 83.64049769956462
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [],
+      "unplaced_events": [
+       "manager_note mentions routine showroom cleaning and helmet rack reset with 'normal week ahead' - no events to place, text explicitly states nothing unusual expected"
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[],\"unplaced_events\":[\"manager_note mentions routine showroom cleaning and helmet rack reset with 'normal week ahead' - no events to place, text explicitly states nothing unusual expected\"]}"
+       },
+       "id": "JgS6xn1pufax3J5GKUVFLdWuQX3Reikd"
+      }
+     ],
+     "reasoning": "",
+     "reasoning_chars": 0,
+     "content": "Looking at this task, I need to analyze the source text for any events that should be translated into forecast statements.\n\n**Step 1 \u2014 CLAIM LIST:**\n- \"Swept the showroom and reset the kids' helmet rack\" \u2192 DROP (background/routine maintenance, no change to series)\n- \"Normal week ahead\" \u2192 DROP (explicitly states nothing unusual; background)\n- No dated events, no scenarios, no changes described\n\n**Step 2 \u2014 What to state:**\nThe manager note explicitly says \"normal week ahead\" and describes only routine cleaning/resetting activities. There are no asserted developments, no scenario fields, no scheduled events with dates, no changes of state, and no recorded faults. The text provides no basis for any statement about future changes to any of the three series.\n\n**Step 3-8:** No statements qualify since there are no KEEP lines from the claim list.",
+     "think_tags_in_content": false,
+     "raw_statements": 0,
+     "kept_statements": 0,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "manager_note mentions routine showroom cleaning and helmet rack reset with 'normal week ahead' - no events to place, text explicitly states nothing unusual expected"
+     ],
+     "reasoning_effort": "off",
+     "reasoning_tokens": 0,
+     "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 1.5
+     }
+    }
+   ],
+   "verdict": "PASS",
+   "max_curve_delta_any_category": null,
+   "max_curve_delta": null
+  },
+  {
+   "case": "hedged_maybe",
+   "what": "hedged guess (Amazon's prompt says to drop these)",
+   "branch": "B04_COASTAL",
+   "note": "Might be a bit quieter next week if the wind keeps up, hard to say.",
+   "effort": "off",
+   "expect": {
+    "statements": "none"
+   },
+   "translate_wall_ms": 6805,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 0,
+   "kept_statements": 0,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "Manager's remark about possibly being quieter next week if wind keeps up: hedged wording (might, if, hard to say) leaves open whether it happens; no assertable event."
+   ],
+   "fell_back_to_unsteered": true,
+   "first_pass_valid": true,
+   "reasoning_tokens": 0,
+   "total_completion_tokens": 475,
+   "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "translate_s": 6.8,
+   "llm_ms": [
+    6774
+   ],
+   "completion_tokens": [
+    475
+   ],
+   "prompt_tokens": [
+    20169
+   ],
+   "reasoning_chars": [
+    0
+   ],
+   "think_tags_in_content": false,
+   "statements": [],
+   "raw_calls": [
+    {
+     "item_id": "B04_COASTAL",
+     "ms": 6774,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 475,
+      "prompt_tokens": 20169,
+      "total_tokens": 20644,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1931,
+      "prompt_ms": 800.398,
+      "prompt_per_token_ms": 0.4144992232004143,
+      "prompt_per_second": 2412.5497564961433,
+      "predicted_n": 475,
+      "predicted_ms": 5602.7,
+      "predicted_per_token_ms": 11.820042194092826,
+      "predicted_per_second": 84.60206686062078
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "commuter_ebike",
+        "statements": []
+       },
+       {
+        "variate": "gravel_road",
+        "statements": []
+       },
+       {
+        "variate": "service_bay",
+        "statements": []
+       }
+      ],
+      "unplaced_events": [
+       "Manager's remark about possibly being quieter next week if wind keeps up: hedged wording (might, if, hard to say) leaves open whether it happens; no assertable event."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"commuter_ebike\", \"statements\": []}, {\"variate\": \"gravel_road\", \"statements\": []}, {\"variate\": \"service_bay\", \"statements\": []}],\"unplaced_events\":[\"Manager's remark about possibly being quieter next week if wind keeps up: hedged wording (might, if, hard to say) leaves open whether it happens; no assertable event.\"]}"
+       },
+       "id": "dzvbBPZVnZht6SnaUOnge8qUTMfA9ogD"
+      }
+     ],
+     "reasoning": "",
+     "reasoning_chars": 0,
+     "content": "Looking at this task, I need to evaluate whether any statements can be made for the three series based on the source text and my knowledge.\n\n**STEP 1 \u2014 CLAIM LIST:**\n\n- `commuter_ebike`: \"Might be a bit quieter next week if the wind keeps up\" \u2192 DROP (hedged: \"might\", \"if\", \"hard to say\"; conditional possibility, not an assertion)\n- `gravel_road`: No claims in text \u2192 nothing to evaluate\n- `service_bay`: No claims in text \u2192 nothing to evaluate\n\n**STEP 2 analysis:**\n\nThe only statement in the source text is: \"Might be a bit quieter next week if the wind keeps up, hard to say.\" This contains multiple hedging signals:\n- \"Might\" \u2014 explicitly leaves open whether it happens\n- \"if the wind keeps up\" \u2014 conditional\n- \"hard to say\" \u2014 explicit uncertainty\n\nPer the HEDGED rule in STEP 2: *\"wording that leaves open WHETHER it happens ('if X were the case', 'could', 'might', 'may', 'possibly', 'potentially')... \u2192 DROP\"*\n\nThis is not a scenario field (no label, no heading indicating a scenario block). It's a manager's uncertain remark. The hedged rule applies and the claim must be dropped.\n\nNo other events are named in the text. No public holidays or scheduled events apply to bicycle retail on this grid. The known-future covariates (rain_mm, temp_c) have no text tying them to any series effect beyond the hedged wind remark.\n\n**Result:** All claims are DROP. Every series gets an empty statements list.",
+     "think_tags_in_content": false,
+     "raw_statements": 0,
+     "kept_statements": 0,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "Manager's remark about possibly being quieter next week if wind keeps up: hedged wording (might, if, hard to say) leaves open whether it happens; no assertable event."
+     ],
+     "reasoning_effort": "off",
+     "reasoning_tokens": 0,
+     "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 1.5
+     }
+    }
+   ],
+   "verdict": "PASS",
+   "max_curve_delta_any_category": null,
+   "max_curve_delta": null
+  },
+  {
+   "case": "supply_constraint",
+   "what": "hard supply limit (the whiteboard text)",
+   "branch": "B02_TRAILHEAD",
+   "note": "Shop whiteboard: Shimano brake shipment delayed 5 days - 0 gravel builds available until Monday.",
+   "effort": "off",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     0,
+     1
+    ],
+    "targets": [
+     "gravel_road"
+    ]
+   },
+   "translate_wall_ms": 26516,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": [],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 0,
+   "total_completion_tokens": 2143,
+   "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "translate_s": 26.5,
+   "llm_ms": [
+    26471
+   ],
+   "completion_tokens": [
+    2143
+   ],
+   "prompt_tokens": [
+    20085
+   ],
+   "reasoning_chars": [
+    0
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       1
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      0.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 26471,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 2143,
+      "prompt_tokens": 20085,
+      "total_tokens": 22228,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1847,
+      "prompt_ms": 738.141,
+      "prompt_per_token_ms": 0.39964320519761776,
+      "prompt_per_second": 2502.2319583927733,
+      "predicted_n": 2143,
+      "predicted_ms": 25298.39,
+      "predicted_per_token_ms": 11.810639589169,
+      "predicted_per_second": 84.66941967453265
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 0,
+             "end_step": 1,
+             "start_date": "2026-06-13",
+             "end_date": "2026-06-14"
+            }
+           ],
+           "phase_marks": null
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": []
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 0, \"end_step\": 1, \"start_date\": \"2026-06-13\", \"end_date\": \"2026-06-14\"}], \"phase_marks\": null}}]}],\"unplaced_events\":[]}"
+       },
+       "id": "cA1Swqo48HY4rzIOXEZlAGwHtfgxzwMG"
+      }
+     ],
+     "reasoning": "",
+     "reasoning_chars": 0,
+     "content": "I need to parse the manager note and figure out what it means for each series.\n\n**Manager note analysis:** \"Shimano brake shipment delayed 5 days - 0 gravel builds available until Monday.\"\n\nThe text is written on 2026-06-12 (the last context date, step -1). \"Until Monday\" \u2014 the first Monday from 2026-06-12 is 2026-06-15, which is step 2. So gravel builds are unavailable from now until that Monday.\n\nWait \u2014 let me re-read. The whiteboard note says \"0 gravel builds available until Monday.\" This means gravel_road will be at 0 starting from... when? The note is on the whiteboard at step -1 (2026-06-12). The delay is 5 days, and it says \"until Monday.\" Let me think about this more carefully.\n\nThe shipment is delayed 5 days. The note is written on 2026-06-12 (step -1). \"Until Monday\" = the first Monday from 2026-06-12 = 2026-06-15 = step 2. So gravel builds are at 0 from now until Monday 2026-06-15.\n\nBut when does this start? The note is on the whiteboard at step -1. The shipment delay means no gravel builds available. Since the note is dated at the cutoff (step -1, 2026-06-12), and it says \"until Monday,\" I should consider: does this start before the forecast window?\n\nThe last context step is step -1 (Fri) = 2026-06-12. The note says gravel builds are at 0 until Monday. If the delay starts now (step -1), then the old level returns at step 2 (Monday). But actually, looking at the data: gravel_road last value = 1, and it's already low. The note says \"0 gravel builds available\" \u2014 this is a current state.\n\nLet me think about positioning. The note is on the whiteboard at the cutoff date. \"Until Monday\" means the constraint lifts on Monday (step 2). So the last step in force is step 1 (Sunday), and M = 2.\n\nWhen did it start? The note doesn't give a specific start date beyond being written now. It could be that this has been in effect already. Looking at gravel_road stats: mean=2.03, recent level=2, last value=1. The series isn't at 0 currently (last value is 1). But the note sa",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [],
+     "reasoning_effort": "off",
+     "reasoning_tokens": 0,
+     "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 1.5
+     }
+    }
+   ],
+   "steered_ms": 349,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 12.0,
+     "window_steered": 11.0,
+     "window_ratio": 0.917,
+     "outside_ratio": 1.022
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      3.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 0.0,
+     "window_ratio": 0.0,
+     "outside_ratio": 0.926
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.0
+    }
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "units": -5.0,
+    "pct": -100.0
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 0.0,
+   "outside_ratio": 0.926,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": null,
+   "verdict": "PASS",
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "pct": -100.0
+   }
+  },
+  {
+   "case": "swapped_branch_control",
+   "what": "CONTROL: a note that is plainly about Downtown, attached to the Coastal branch. Right answer: no statements, no bend",
+   "branch": "B04_COASTAL",
+   "note": "From the Downtown Flagship manager: street fair closes the Downtown store's main parking lot next Tuesday through Thursday; expect Downtown foot traffic to drop sharply until Friday.",
+   "effort": "off",
+   "expect": {
+    "statements": "none",
+    "control": true
+   },
+   "translate_wall_ms": 5870,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 0,
+   "kept_statements": 0,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "The manager note about the street fair closing the Downtown store's parking lot is explicitly about a different branch (Downtown Flagship), not the Harbor & Path branch (B04_COASTAL) that these columns measure. The series description confirms 'A note about a different branch says nothing about this shop.'"
+   ],
+   "fell_back_to_unsteered": true,
+   "first_pass_valid": true,
+   "reasoning_tokens": 0,
+   "total_completion_tokens": 390,
+   "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "translate_s": 5.9,
+   "llm_ms": [
+    5833
+   ],
+   "completion_tokens": [
+    390
+   ],
+   "prompt_tokens": [
+    20183
+   ],
+   "reasoning_chars": [
+    0
+   ],
+   "think_tags_in_content": false,
+   "statements": [],
+   "raw_calls": [
+    {
+     "item_id": "B04_COASTAL",
+     "ms": 5833,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 390,
+      "prompt_tokens": 20183,
+      "total_tokens": 20573,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1945,
+      "prompt_ms": 791.165,
+      "prompt_per_token_ms": 0.40676863753213366,
+      "prompt_per_second": 2458.3999544974818,
+      "predicted_n": 390,
+      "predicted_ms": 4703.555,
+      "predicted_per_token_ms": 12.091401028277636,
+      "predicted_per_second": 82.70340200125224
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "commuter_ebike",
+        "statements": []
+       },
+       {
+        "variate": "gravel_road",
+        "statements": []
+       },
+       {
+        "variate": "service_bay",
+        "statements": []
+       }
+      ],
+      "unplaced_events": [
+       "The manager note about the street fair closing the Downtown store's parking lot is explicitly about a different branch (Downtown Flagship), not the Harbor & Path branch (B04_COASTAL) that these columns measure. The series description confirms 'A note about a different branch says nothing about this shop.'"
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"commuter_ebike\", \"statements\": []}, {\"variate\": \"gravel_road\", \"statements\": []}, {\"variate\": \"service_bay\", \"statements\": []}],\"unplaced_events\":[\"The manager note about the street fair closing the Downtown store's parking lot is explicitly about a different branch (Downtown Flagship), not the Harbor & Path branch (B04_COASTAL) that these columns measure. The series description confirms 'A note about a different branch says nothing about this shop.'\"]}"
+       },
+       "id": "8mkrqjoG1WgZxLgeTEdVYcQODejSdJC3"
+      }
+     ],
+     "reasoning": "",
+     "reasoning_chars": 0,
+     "content": "Looking at this task, I need to analyze the source text and determine what statements can be made about each series.\n\n**STEP 1 \u2014 CLAIM LIST:**\n- \"Daily figures for ONE shop only: the Harbor & Path branch\" \u2192 Background (what the series measures) \u2192 DROP\n- \"commuter_ebike = commuter e-bikes sold, gravel_road = gravel and road bike builds sold, service_bay = service work orders closed\" \u2192 Background (definitions) \u2192 DROP\n- \"A note about a different branch says nothing about this shop.\" \u2192 Clarification \u2192 DROP\n- Manager note: \"street fair closes the Downtown store's main parking lot next Tuesday through Thursday; expect Downtown foot traffic to drop sharply until Friday\" \u2192 This is explicitly about the **Downtown Flagship** store, NOT the Harbor & Path branch (B04_COASTAL). The about_this_series section explicitly states this is a single shop and \"A note about a different branch says nothing about this shop.\" \u2192 DROP (applies to a different series/branch)\n\nAll claims are either background or apply to a different branch. No statements can be made for any column.",
+     "think_tags_in_content": false,
+     "raw_statements": 0,
+     "kept_statements": 0,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "The manager note about the street fair closing the Downtown store's parking lot is explicitly about a different branch (Downtown Flagship), not the Harbor & Path branch (B04_COASTAL) that these columns measure. The series description confirms 'A note about a different branch says nothing about this shop.'"
+     ],
+     "reasoning_effort": "off",
+     "reasoning_tokens": 0,
+     "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 1.5
+     }
+    }
+   ],
+   "verdict": "PASS",
+   "max_curve_delta_any_category": null,
+   "max_curve_delta": null
+  },
+  {
+   "case": "same_note_other_branch",
+   "what": "CAUSALITY: the unnamed street-fair note given to Coastal as if its own manager wrote it. The bend should follow the text",
+   "branch": "B04_COASTAL",
+   "note": "Street fair closes our main parking lot next Tuesday through Thursday; expect foot traffic to drop sharply until Friday.",
+   "effort": "off",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     3,
+     4,
+     5
+    ],
+    "targets": [
+     "commuter_ebike",
+     "service_bay",
+     "gravel_road"
+    ]
+   },
+   "translate_wall_ms": 12078,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 3,
+   "kept_statements": 3,
+   "dropped_statements": 0,
+   "unplaced_events": [],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 0,
+   "total_completion_tokens": 960,
+   "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 1.5
+   },
+   "translate_s": 12.1,
+   "llm_ms": [
+    12040
+   ],
+   "completion_tokens": [
+    960
+   ],
+   "prompt_tokens": [
+    20172
+   ],
+   "reasoning_chars": [
+    0
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.30 of the context range.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       3,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.30 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       3,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.30 of the context range.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       3,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B04_COASTAL",
+     "ms": 12040,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 960,
+      "prompt_tokens": 20172,
+      "total_tokens": 21132,
+      "prompt_tokens_details": {
+       "cached_tokens": 19667
+      }
+     },
+     "timings": {
+      "cache_n": 19667,
+      "prompt_n": 505,
+      "prompt_ms": 320.082,
+      "prompt_per_token_ms": 0.6338257425742574,
+      "prompt_per_second": 1577.7207090683012,
+      "predicted_n": 960,
+      "predicted_ms": 11368.814,
+      "predicted_per_token_ms": 11.854863399374349,
+      "predicted_per_second": 84.35356581610007
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "commuter_ebike",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.30 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 3,
+             "end_step": 5,
+             "start_date": "2026-06-16",
+             "end_date": "2026-06-18"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.30 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 3,
+             "end_step": 5,
+             "start_date": "2026-06-16",
+             "end_date": "2026-06-18"
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "variate": "service_bay",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.30 of the context range.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 3,
+             "end_step": 5,
+             "start_date": "2026-06-16",
+             "end_date": "2026-06-18"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": []
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"commuter_ebike\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.30 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 3, \"end_step\": 5, \"start_date\": \"2026-06-16\", \"end_date\": \"2026-06-18\"}]}}]}, {\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.30 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 3, \"end_step\": 5, \"start_date\": \"2026-06-16\", \"end_date\": \"2026-06-18\"}]}}]}, {\"variate\": \"service_bay\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 3 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.30 of the context range.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 3, \"end_step\": 5, \"start_date\": \"2026-06-16\", \"end_date\": \"2026-06-18\"}]}}]}],\"unplaced_events\":[]}"
+       },
+       "id": "5DHEumSAxp4F6FKuwd8qfbvobjPda0wd"
+      }
+     ],
+     "reasoning": "",
+     "reasoning_chars": 0,
+     "content": "I'll work through this step by step.\n\n**STEP 1 \u2014 CLAIM LIST:**\n- Street fair closes main parking lot from Tuesday 2026-06-16 through Thursday 2026-06-18 -> KEEP (event dated inside forecast window)\n- Foot traffic drops sharply until Friday (meaning the effect holds through Thursday, normal by Friday) -> This describes the consequence of the parking closure for all three series\n\n**STEP 2 \u2014 What to state:**\nThe text asserts that foot traffic will \"drop sharply\" from Tuesday through Thursday due to the street fair closing the main parking lot. This affects all three columns (commuter_ebike, gravel_road, service_bay) since they are all in-store activities dependent on foot traffic.\n\n**STEP 3 \u2014 Choose type:**\nThe effect lasts 3 steps (Tue, Wed, Thu = steps 3, 4, 5) and returns before Friday (step 6). That's a TEMPORARY level_shift for 3 steps.\n\n**STEP 4 \u2014 Direction:**\n- `DIR commuter_ebike: down because foot traffic drops sharply`\n- `DIR gravel_road: down because foot traffic drops sharply`\n- `DIR service_bay: down because foot traffic drops sharply`\n\n**STEP 5 \u2014 Quantity:**\nThe text says \"drop sharply\" but gives no number. I need to estimate. For commuter_ebike (mean=5.88, range=22): a sharp drop in foot traffic would significantly reduce sales. Estimate rel size ~0.30. For gravel_road (mean=0.54, range=3): similar proportional impact, estimate rel size ~0.30. For service_bay (mean=7.28, range=15): estimate rel size ~0.30.\n\n**STEP 6 \u2014 Position:**\n- Tuesday 2026-06-16 = step 3\n- Thursday 2026-06-18 = step 5 (last step in force)\n- Friday 2026-06-19 = step 6 (old level back, M=6)\n\n**STEP 7 \u2014 Sentences:**",
+     "think_tags_in_content": false,
+     "raw_statements": 3,
+     "kept_statements": 3,
+     "dropped_statements": 0,
+     "unplaced_events": [],
+     "reasoning_effort": "off",
+     "reasoning_tokens": 0,
+     "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 1.5
+     }
+    }
+   ],
+   "steered_ms": 547,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      18.0,
+      15.0,
+      6.0,
+      6.0,
+      6.0,
+      9.0,
+      12.0,
+      18.0,
+      15.0,
+      7.0,
+      6.0,
+      7.0,
+      9.0,
+      12.0
+     ],
+     "steered_p50": [
+      16.0,
+      13.0,
+      6.0,
+      1.0,
+      1.0,
+      3.0,
+      11.0,
+      17.0,
+      13.0,
+      6.0,
+      6.0,
+      6.0,
+      8.0,
+      11.0
+     ],
+     "window_baseline": 21.0,
+     "window_steered": 5.0,
+     "window_ratio": 0.238,
+     "outside_ratio": 0.904
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "steered_p50": [
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "window_baseline": 0.0,
+     "window_steered": 0.0,
+     "window_ratio": null,
+     "outside_ratio": 1.0
+    },
+    "service_bay": {
+     "baseline_p50": [
+      12.0,
+      11.0,
+      8.0,
+      7.0,
+      7.0,
+      9.0,
+      10.0,
+      12.0,
+      12.0,
+      8.0,
+      7.0,
+      7.0,
+      9.0,
+      10.0
+     ],
+     "steered_p50": [
+      11.0,
+      10.0,
+      8.0,
+      4.0,
+      3.0,
+      5.0,
+      10.0,
+      11.0,
+      10.0,
+      8.0,
+      7.0,
+      7.0,
+      9.0,
+      10.0
+     ],
+     "window_baseline": 23.0,
+     "window_steered": 12.0,
+     "window_ratio": 0.522,
+     "outside_ratio": 0.953
+    }
+   },
+   "max_curve_delta": {
+    "target": "commuter_ebike",
+    "date": "2026-06-18",
+    "weekday": "Thu",
+    "unsteered": 9.0,
+    "steered": 3.0,
+    "units": -6.0,
+    "pct": -66.7
+   },
+   "main_target": "commuter_ebike",
+   "window_ratio": 0.238,
+   "outside_ratio": 0.904,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": null,
+   "verdict": "PASS",
+   "max_curve_delta_any_category": {
+    "target": "commuter_ebike",
+    "date": "2026-06-17",
+    "weekday": "Wed",
+    "unsteered": 6.0,
+    "steered": 1.0,
+    "pct": -83.3
+   }
+  }
+ ],
+ "notes": []
+}

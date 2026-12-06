@@ -1,0 +1,21 @@
+[ok] 181 washout flagged at Trailhead service bay: [('B02_TRAILHEAD', 'commuter_ebike', 1.0, 'OUT_OF_BAND_LOW'), ('B02_TRAILHEAD', 'service_bay', 5.0, 'OUT_OF_BAND_LOW')]
+[ok] 181 Eastside typo quarantined (typed 42): [('B03_SUBURBIA', 'QUARANTINED_TYPO', 42), ('B04_COASTAL', 'MISSING_REPORT', None)]
+[ok] 181 Harbor missing report: [('B03_SUBURBIA', 'QUARANTINED_TYPO', 42), ('B04_COASTAL', 'MISSING_REPORT', None)]
+[ok] 182 Downtown e-bikes bend DOWN on Tue-Thu (by 3 or more each day): [('06-16', 13.0, 7.0), ('06-17', 14.0, 7.0), ('06-18', 13.0, 8.0)]
+[ok] 182 the bend is confined to the fair days (no other day moves by 4 or more): []
+[ok] 182 Downtown statements cover exactly steps 1 to 3: [[[1, 3]], [[1, 3]], [[1, 3]]]
+[ok] 183 Trailhead gravel builds at 0 from tomorrow until Monday (06-16 to 06-21): [('06-16', 1.0, 0.0), ('06-17', 1.0, 0.0), ('06-18', 2.0, 0.0), ('06-19', 3.0, 0.0), ('06-20', 5.0, 0.0), ('06-21', 4.0, 0.0)]
+[ok] 183 whiteboard photo read correctly: trailhead - supplier board / shimano brake shipment / delayed 5 days / 0 gravel builds available / until monday / - call
+[ok] 184 false alarm prevented at Downtown service bay: [('B01_DOWNTOWN', 'service_bay', 15.0, 16.0, 17.0)]
+[ok] 184 no alert at Downtown: []
+[ok] day181_chaos: brief clean, staffing action if over capacity, telemetry and ledger recorded: count problems [], unverified [], over capacity 1, staffing action True, telemetry 35, ledger True
+[ok] day182_steering: brief clean, staffing action if over capacity, telemetry and ledger recorded: count problems [], unverified [], over capacity 2, staffing action True, telemetry 61, ledger True
+[ok] day183_whiteboard: brief clean, staffing action if over capacity, telemetry and ledger recorded: count problems [], unverified [], over capacity 2, staffing action True, telemetry 47, ledger True
+[ok] day184_promo: brief clean, staffing action if over capacity, telemetry and ledger recorded: count problems [], unverified [], over capacity 1, staffing action True, telemetry 44, ledger True
+[ok] day185_normal: brief clean, staffing action if over capacity, telemetry and ledger recorded: count problems [], unverified [], over capacity 0, staffing action False, telemetry 33, ledger True
+[ok] day186_normal: brief clean, staffing action if over capacity, telemetry and ledger recorded: count problems [], unverified [], over capacity 1, staffing action True, telemetry 37, ledger True
+[ok] day187_custom: brief clean, staffing action if over capacity, telemetry and ledger recorded: count problems [], unverified [], over capacity 2, staffing action True, telemetry 37, ledger True
+[ok] day188_custom: brief clean, staffing action if over capacity, telemetry and ledger recorded: count problems [], unverified [], over capacity 1, staffing action True, telemetry 47, ledger True
+[ok] day187_custom: routine note ignored (no event, 0 statements): event_detected False, statements 0
+[ok] day188_custom: disruption note steers its shop: event 2026-06-22 to 2026-06-23, statements 3
+ALL BEATS HOLD

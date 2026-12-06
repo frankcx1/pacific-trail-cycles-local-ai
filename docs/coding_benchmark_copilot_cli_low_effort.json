@@ -1,0 +1,877 @@
+[
+ {
+  "model": "qwen4",
+  "pass": "default",
+  "effort": "high",
+  "attempts": 30,
+  "passed": 30,
+  "timeouts": 0,
+  "round1": "15/15",
+  "round2": "15/15",
+  "total_min": 34.6,
+  "round1_min": 10.8,
+  "round2_min": 23.8,
+  "round1_median_s": 41.5,
+  "round2_median_s": 67.6,
+  "slowest_s": 312.6,
+  "output_tokens": 105659,
+  "thinking_tokens": 52134,
+  "input_tokens": 5916682,
+  "model_calls_total": 287,
+  "model_calls_median_round1": 8,
+  "model_calls_median_round2": 9,
+  "model_calls_median_by_task": {
+   "h1_state_bug": 7,
+   "h2_tax_exempt": 24,
+   "h3_wrong_test": 7,
+   "h4_export": 14,
+   "h5_best_code": 9,
+   "t1_bugfix": 8,
+   "t2_feature": 11,
+   "t3_rename": 4,
+   "t4_explain": 5,
+   "t5_script": 11
+  },
+  "tool_calls": 428,
+  "tool_failures": 6,
+  "permission_denials": 0,
+  "readme_edits_unasked": 9,
+  "readme_edits_of": 27,
+  "failed": [],
+  "by_task": {
+   "h1_state_bug": {
+    "passes": 3,
+    "wall_s": [
+     36.8,
+     61.8,
+     61.2
+    ],
+    "model_calls": [
+     5,
+     7,
+     7
+    ]
+   },
+   "h2_tax_exempt": {
+    "passes": 3,
+    "wall_s": [
+     86.3,
+     312.6,
+     189.6
+    ],
+    "model_calls": [
+     11,
+     25,
+     24
+    ]
+   },
+   "h3_wrong_test": {
+    "passes": 3,
+    "wall_s": [
+     38.5,
+     49.5,
+     35.3
+    ],
+    "model_calls": [
+     7,
+     9,
+     7
+    ]
+   },
+   "h4_export": {
+    "passes": 3,
+    "wall_s": [
+     77.3,
+     78.5,
+     192.3
+    ],
+    "model_calls": [
+     14,
+     14,
+     16
+    ]
+   },
+   "h5_best_code": {
+    "passes": 3,
+    "wall_s": [
+     67.6,
+     60.6,
+     80.4
+    ],
+    "model_calls": [
+     9,
+     7,
+     10
+    ]
+   },
+   "t1_bugfix": {
+    "passes": 3,
+    "wall_s": [
+     41.5,
+     54.1,
+     43.9
+    ],
+    "model_calls": [
+     8,
+     8,
+     8
+    ]
+   },
+   "t2_feature": {
+    "passes": 3,
+    "wall_s": [
+     90.3,
+     47.4,
+     39.9
+    ],
+    "model_calls": [
+     14,
+     11,
+     8
+    ]
+   },
+   "t3_rename": {
+    "passes": 3,
+    "wall_s": [
+     54.6,
+     29.1,
+     27.3
+    ],
+    "model_calls": [
+     6,
+     4,
+     4
+    ]
+   },
+   "t4_explain": {
+    "passes": 3,
+    "wall_s": [
+     24.4,
+     25.1,
+     23.7
+    ],
+    "model_calls": [
+     5,
+     6,
+     4
+    ]
+   },
+   "t5_script": {
+    "passes": 3,
+    "wall_s": [
+     36.8,
+     60.5,
+     51.0
+    ],
+    "model_calls": [
+     6,
+     12,
+     11
+    ]
+   }
+  },
+  "copilot_versions": [
+   "1.0.116"
+  ]
+ },
+ {
+  "model": "qwen38",
+  "pass": "default",
+  "effort": "xhigh",
+  "attempts": 30,
+  "passed": 30,
+  "timeouts": 0,
+  "round1": "15/15",
+  "round2": "15/15",
+  "total_min": 79.8,
+  "round1_min": 28.3,
+  "round2_min": 51.4,
+  "round1_median_s": 110.8,
+  "round2_median_s": 157.5,
+  "slowest_s": 532.1,
+  "output_tokens": 139908,
+  "thinking_tokens": 78782,
+  "input_tokens": 5728670,
+  "model_calls_total": 275,
+  "model_calls_median_round1": 9,
+  "model_calls_median_round2": 9,
+  "model_calls_median_by_task": {
+   "h1_state_bug": 9,
+   "h2_tax_exempt": 13,
+   "h3_wrong_test": 7,
+   "h4_export": 12,
+   "h5_best_code": 8,
+   "t1_bugfix": 9,
+   "t2_feature": 10,
+   "t3_rename": 5,
+   "t4_explain": 6,
+   "t5_script": 9
+  },
+  "tool_calls": 525,
+  "tool_failures": 5,
+  "permission_denials": 2,
+  "readme_edits_unasked": 7,
+  "readme_edits_of": 27,
+  "failed": [],
+  "by_task": {
+   "h1_state_bug": {
+    "passes": 3,
+    "wall_s": [
+     152.9,
+     141.9,
+     138.7
+    ],
+    "model_calls": [
+     10,
+     9,
+     8
+    ]
+   },
+   "h2_tax_exempt": {
+    "passes": 3,
+    "wall_s": [
+     329.2,
+     322.5,
+     532.1
+    ],
+    "model_calls": [
+     13,
+     12,
+     19
+    ]
+   },
+   "h3_wrong_test": {
+    "passes": 3,
+    "wall_s": [
+     62.4,
+     69.3,
+     72.8
+    ],
+    "model_calls": [
+     6,
+     8,
+     7
+    ]
+   },
+   "h4_export": {
+    "passes": 3,
+    "wall_s": [
+     223.1,
+     326.0,
+     187.3
+    ],
+    "model_calls": [
+     12,
+     18,
+     11
+    ]
+   },
+   "h5_best_code": {
+    "passes": 3,
+    "wall_s": [
+     157.5,
+     219.0,
+     150.4
+    ],
+    "model_calls": [
+     6,
+     9,
+     8
+    ]
+   },
+   "t1_bugfix": {
+    "passes": 3,
+    "wall_s": [
+     135.6,
+     110.8,
+     135.5
+    ],
+    "model_calls": [
+     9,
+     9,
+     9
+    ]
+   },
+   "t2_feature": {
+    "passes": 3,
+    "wall_s": [
+     152.5,
+     176.2,
+     137.1
+    ],
+    "model_calls": [
+     11,
+     10,
+     10
+    ]
+   },
+   "t3_rename": {
+    "passes": 3,
+    "wall_s": [
+     106.4,
+     84.1,
+     134.1
+    ],
+    "model_calls": [
+     5,
+     4,
+     6
+    ]
+   },
+   "t4_explain": {
+    "passes": 3,
+    "wall_s": [
+     39.3,
+     72.3,
+     61.7
+    ],
+    "model_calls": [
+     5,
+     7,
+     6
+    ]
+   },
+   "t5_script": {
+    "passes": 3,
+    "wall_s": [
+     107.5,
+     150.9,
+     96.6
+    ],
+    "model_calls": [
+     8,
+     11,
+     9
+    ]
+   }
+  },
+  "copilot_versions": [
+   "1.0.116"
+  ]
+ },
+ {
+  "model": "qwen36",
+  "pass": "default",
+  "effort": "thinking on (no effort setting)",
+  "attempts": 30,
+  "passed": 30,
+  "timeouts": 0,
+  "round1": "15/15",
+  "round2": "15/15",
+  "total_min": 47.9,
+  "round1_min": 17.3,
+  "round2_min": 30.7,
+  "round1_median_s": 81.3,
+  "round2_median_s": 91.5,
+  "slowest_s": 269.5,
+  "output_tokens": 75996,
+  "thinking_tokens": 17129,
+  "input_tokens": 4269562,
+  "model_calls_total": 231,
+  "model_calls_median_round1": 6,
+  "model_calls_median_round2": 7,
+  "model_calls_median_by_task": {
+   "h1_state_bug": 6,
+   "h2_tax_exempt": 14,
+   "h3_wrong_test": 7,
+   "h4_export": 13,
+   "h5_best_code": 6,
+   "t1_bugfix": 6,
+   "t2_feature": 10,
+   "t3_rename": 6,
+   "t4_explain": 3,
+   "t5_script": 6
+  },
+  "tool_calls": 435,
+  "tool_failures": 3,
+  "permission_denials": 0,
+  "readme_edits_unasked": 0,
+  "readme_edits_of": 27,
+  "failed": [],
+  "by_task": {
+   "h1_state_bug": {
+    "passes": 3,
+    "wall_s": [
+     69.4,
+     60.3,
+     76.3
+    ],
+    "model_calls": [
+     7,
+     6,
+     6
+    ]
+   },
+   "h2_tax_exempt": {
+    "passes": 3,
+    "wall_s": [
+     269.5,
+     173.2,
+     259.5
+    ],
+    "model_calls": [
+     9,
+     14,
+     15
+    ]
+   },
+   "h3_wrong_test": {
+    "passes": 3,
+    "wall_s": [
+     53.5,
+     55.2,
+     59.2
+    ],
+    "model_calls": [
+     7,
+     7,
+     7
+    ]
+   },
+   "h4_export": {
+    "passes": 3,
+    "wall_s": [
+     139.4,
+     195.4,
+     153.9
+    ],
+    "model_calls": [
+     12,
+     16,
+     13
+    ]
+   },
+   "h5_best_code": {
+    "passes": 3,
+    "wall_s": [
+     79.1,
+     91.5,
+     105.7
+    ],
+    "model_calls": [
+     6,
+     7,
+     6
+    ]
+   },
+   "t1_bugfix": {
+    "passes": 3,
+    "wall_s": [
+     81.3,
+     82.8,
+     74.8
+    ],
+    "model_calls": [
+     5,
+     6,
+     6
+    ]
+   },
+   "t2_feature": {
+    "passes": 3,
+    "wall_s": [
+     84.3,
+     101.2,
+     100.3
+    ],
+    "model_calls": [
+     9,
+     10,
+     12
+    ]
+   },
+   "t3_rename": {
+    "passes": 3,
+    "wall_s": [
+     81.7,
+     86.0,
+     86.9
+    ],
+    "model_calls": [
+     6,
+     6,
+     6
+    ]
+   },
+   "t4_explain": {
+    "passes": 3,
+    "wall_s": [
+     31.5,
+     32.6,
+     32.1
+    ],
+    "model_calls": [
+     3,
+     3,
+     3
+    ]
+   },
+   "t5_script": {
+    "passes": 3,
+    "wall_s": [
+     54.0,
+     53.0,
+     52.9
+    ],
+    "model_calls": [
+     6,
+     6,
+     6
+    ]
+   }
+  },
+  "copilot_versions": [
+   "1.0.116"
+  ]
+ },
+ {
+  "model": "qwen4",
+  "pass": "low",
+  "effort": "low",
+  "attempts": 30,
+  "passed": 30,
+  "timeouts": 0,
+  "round1": "15/15",
+  "round2": "15/15",
+  "total_min": 27.4,
+  "round1_min": 10.3,
+  "round2_min": 17.1,
+  "round1_median_s": 44.8,
+  "round2_median_s": 68.1,
+  "slowest_s": 114.1,
+  "output_tokens": 86032,
+  "thinking_tokens": 33087,
+  "input_tokens": 5167376,
+  "model_calls_total": 274,
+  "model_calls_median_round1": 7,
+  "model_calls_median_round2": 11,
+  "model_calls_median_by_task": {
+   "h1_state_bug": 6,
+   "h2_tax_exempt": 10,
+   "h3_wrong_test": 13,
+   "h4_export": 13,
+   "h5_best_code": 11,
+   "t1_bugfix": 8,
+   "t2_feature": 12,
+   "t3_rename": 6,
+   "t4_explain": 4,
+   "t5_script": 7
+  },
+  "tool_calls": 440,
+  "tool_failures": 11,
+  "permission_denials": 0,
+  "readme_edits_unasked": 6,
+  "readme_edits_of": 27,
+  "failed": [],
+  "by_task": {
+   "h1_state_bug": {
+    "passes": 3,
+    "wall_s": [
+     32.9,
+     38.0,
+     58.5
+    ],
+    "model_calls": [
+     6,
+     5,
+     8
+    ]
+   },
+   "h2_tax_exempt": {
+    "passes": 3,
+    "wall_s": [
+     114.1,
+     75.1,
+     74.3
+    ],
+    "model_calls": [
+     13,
+     10,
+     9
+    ]
+   },
+   "h3_wrong_test": {
+    "passes": 3,
+    "wall_s": [
+     49.5,
+     57.2,
+     49.4
+    ],
+    "model_calls": [
+     13,
+     16,
+     9
+    ]
+   },
+   "h4_export": {
+    "passes": 3,
+    "wall_s": [
+     77.8,
+     108.2,
+     78.1
+    ],
+    "model_calls": [
+     13,
+     13,
+     14
+    ]
+   },
+   "h5_best_code": {
+    "passes": 3,
+    "wall_s": [
+     68.0,
+     68.1,
+     75.6
+    ],
+    "model_calls": [
+     7,
+     11,
+     11
+    ]
+   },
+   "t1_bugfix": {
+    "passes": 3,
+    "wall_s": [
+     49.9,
+     46.8,
+     48.4
+    ],
+    "model_calls": [
+     8,
+     8,
+     10
+    ]
+   },
+   "t2_feature": {
+    "passes": 3,
+    "wall_s": [
+     46.2,
+     60.7,
+     57.2
+    ],
+    "model_calls": [
+     9,
+     16,
+     12
+    ]
+   },
+   "t3_rename": {
+    "passes": 3,
+    "wall_s": [
+     33.6,
+     35.6,
+     44.8
+    ],
+    "model_calls": [
+     7,
+     5,
+     6
+    ]
+   },
+   "t4_explain": {
+    "passes": 3,
+    "wall_s": [
+     13.0,
+     26.6,
+     24.4
+    ],
+    "model_calls": [
+     3,
+     4,
+     5
+    ]
+   },
+   "t5_script": {
+    "passes": 3,
+    "wall_s": [
+     35.1,
+     38.8,
+     56.3
+    ],
+    "model_calls": [
+     6,
+     7,
+     10
+    ]
+   }
+  },
+  "copilot_versions": [
+   "1.0.116"
+  ]
+ },
+ {
+  "model": "qwen38",
+  "pass": "low",
+  "effort": "low",
+  "attempts": 30,
+  "passed": 30,
+  "timeouts": 0,
+  "round1": "15/15",
+  "round2": "15/15",
+  "total_min": 71.5,
+  "round1_min": 26.3,
+  "round2_min": 45.2,
+  "round1_median_s": 99.1,
+  "round2_median_s": 168.3,
+  "slowest_s": 447.5,
+  "output_tokens": 124839,
+  "thinking_tokens": 67809,
+  "input_tokens": 5487685,
+  "model_calls_total": 273,
+  "model_calls_median_round1": 8,
+  "model_calls_median_round2": 9,
+  "model_calls_median_by_task": {
+   "h1_state_bug": 8,
+   "h2_tax_exempt": 12,
+   "h3_wrong_test": 7,
+   "h4_export": 9,
+   "h5_best_code": 9,
+   "t1_bugfix": 10,
+   "t2_feature": 11,
+   "t3_rename": 5,
+   "t4_explain": 4,
+   "t5_script": 8
+  },
+  "tool_calls": 489,
+  "tool_failures": 3,
+  "permission_denials": 0,
+  "readme_edits_unasked": 4,
+  "readme_edits_of": 27,
+  "failed": [],
+  "by_task": {
+   "h1_state_bug": {
+    "passes": 3,
+    "wall_s": [
+     100.0,
+     179.5,
+     106.2
+    ],
+    "model_calls": [
+     8,
+     10,
+     6
+    ]
+   },
+   "h2_tax_exempt": {
+    "passes": 3,
+    "wall_s": [
+     447.5,
+     303.1,
+     282.1
+    ],
+    "model_calls": [
+     21,
+     10,
+     12
+    ]
+   },
+   "h3_wrong_test": {
+    "passes": 3,
+    "wall_s": [
+     74.9,
+     73.3,
+     73.5
+    ],
+    "model_calls": [
+     7,
+     8,
+     7
+    ]
+   },
+   "h4_export": {
+    "passes": 3,
+    "wall_s": [
+     178.2,
+     172.5,
+     168.3
+    ],
+    "model_calls": [
+     17,
+     9,
+     9
+    ]
+   },
+   "h5_best_code": {
+    "passes": 3,
+    "wall_s": [
+     262.3,
+     158.8,
+     132.0
+    ],
+    "model_calls": [
+     14,
+     9,
+     8
+    ]
+   },
+   "t1_bugfix": {
+    "passes": 3,
+    "wall_s": [
+     105.5,
+     98.3,
+     157.4
+    ],
+    "model_calls": [
+     11,
+     9,
+     10
+    ]
+   },
+   "t2_feature": {
+    "passes": 3,
+    "wall_s": [
+     108.1,
+     129.1,
+     293.3
+    ],
+    "model_calls": [
+     9,
+     11,
+     17
+    ]
+   },
+   "t3_rename": {
+    "passes": 3,
+    "wall_s": [
+     99.1,
+     141.1,
+     109.0
+    ],
+    "model_calls": [
+     5,
+     6,
+     5
+    ]
+   },
+   "t4_explain": {
+    "passes": 3,
+    "wall_s": [
+     47.3,
+     47.3,
+     36.2
+    ],
+    "model_calls": [
+     4,
+     4,
+     4
+    ]
+   },
+   "t5_script": {
+    "passes": 3,
+    "wall_s": [
+     64.8,
+     70.2,
+     70.7
+    ],
+    "model_calls": [
+     7,
+     8,
+     8
+    ]
+   }
+  },
+  "copilot_versions": [
+   "1.0.116"
+  ]
+ }
+]

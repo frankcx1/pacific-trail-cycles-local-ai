@@ -1,0 +1,2061 @@
+{
+ "state": {
+  "sim_date": "2026-06-12",
+  "weekday": "Fri",
+  "day_number": 180,
+  "label": "Day 180 - Fri, Jun 12",
+  "branches": [
+   {
+    "branch_id": "B01_DOWNTOWN",
+    "name": "Downtown Flagship",
+    "region": "city",
+    "mechanic_capacity": 26,
+    "target_safety_stock": {
+     "commuter_ebike": 40,
+     "gravel_road": 6
+    }
+   },
+   {
+    "branch_id": "B02_TRAILHEAD",
+    "name": "Trailhead Outpost",
+    "region": "foothills",
+    "mechanic_capacity": 18,
+    "target_safety_stock": {
+     "commuter_ebike": 12,
+     "gravel_road": 14
+    }
+   },
+   {
+    "branch_id": "B03_SUBURBIA",
+    "name": "Eastside Family",
+    "region": "suburb",
+    "mechanic_capacity": 20,
+    "target_safety_stock": {
+     "commuter_ebike": 22,
+     "gravel_road": 5
+    }
+   },
+   {
+    "branch_id": "B04_COASTAL",
+    "name": "Harbor & Path",
+    "region": "coast",
+    "mechanic_capacity": 16,
+    "target_safety_stock": {
+     "commuter_ebike": 30,
+     "gravel_road": 4
+    }
+   }
+  ],
+  "categories": [
+   {
+    "id": "commuter_ebike",
+    "label": "Commuter E-Bikes"
+   },
+   {
+    "id": "gravel_road",
+    "label": "Gravel & Road"
+   },
+   {
+    "id": "service_bay",
+    "label": "Service Bay"
+   }
+  ],
+  "presets": [
+   "normal",
+   "chaos",
+   "steering",
+   "promo",
+   "whiteboard"
+  ],
+  "running": false,
+  "gpus": [
+   {
+    "gpu": 0,
+    "used_mib": 11401,
+    "total_mib": 24576,
+    "util_pct": 0
+   },
+   {
+    "gpu": 1,
+    "used_mib": 22985,
+    "total_mib": 24576,
+    "util_pct": 0
+   }
+  ],
+  "last_run": null,
+  "calls": {
+   "cloud": 0,
+   "local": 0
+  }
+ },
+ "series": {
+  "B01_DOWNTOWN|commuter_ebike": {
+   "branch": "B01_DOWNTOWN",
+   "category": "commuter_ebike",
+   "sim_date": "2026-06-12",
+   "history": [
+    {
+     "date": "2026-05-14",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-15",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-16",
+     "units": 27.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-17",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 13.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 12.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 22.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 16.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 28.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 16.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 8.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [],
+   "steered": null,
+   "anomaly": null,
+   "sum14": null,
+   "max7": null,
+   "statements": [],
+   "note": null
+  },
+  "B01_DOWNTOWN|gravel_road": {
+   "branch": "B01_DOWNTOWN",
+   "category": "gravel_road",
+   "sim_date": "2026-06-12",
+   "history": [
+    {
+     "date": "2026-05-14",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-15",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-16",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-17",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 0.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [],
+   "steered": null,
+   "anomaly": null,
+   "sum14": null,
+   "max7": null,
+   "statements": [],
+   "note": null
+  },
+  "B01_DOWNTOWN|service_bay": {
+   "branch": "B01_DOWNTOWN",
+   "category": "service_bay",
+   "sim_date": "2026-06-12",
+   "history": [
+    {
+     "date": "2026-05-14",
+     "units": 20.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-15",
+     "units": 22.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-16",
+     "units": 22.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-17",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 22.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 23.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 25.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 24.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 19.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 23.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 24.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 23.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 19.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 13.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 23.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 23.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 16.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 19.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 22.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 14.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [],
+   "steered": null,
+   "anomaly": null,
+   "sum14": null,
+   "max7": null,
+   "statements": [],
+   "note": null
+  },
+  "B02_TRAILHEAD|commuter_ebike": {
+   "branch": "B02_TRAILHEAD",
+   "category": "commuter_ebike",
+   "sim_date": "2026-06-12",
+   "history": [
+    {
+     "date": "2026-05-14",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-15",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-16",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-17",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 5.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [],
+   "steered": null,
+   "anomaly": null,
+   "sum14": null,
+   "max7": null,
+   "statements": [],
+   "note": null
+  },
+  "B02_TRAILHEAD|gravel_road": {
+   "branch": "B02_TRAILHEAD",
+   "category": "gravel_road",
+   "sim_date": "2026-06-12",
+   "history": [
+    {
+     "date": "2026-05-14",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-15",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-16",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-17",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 1.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [],
+   "steered": null,
+   "anomaly": null,
+   "sum14": null,
+   "max7": null,
+   "statements": [],
+   "note": null
+  },
+  "B02_TRAILHEAD|service_bay": {
+   "branch": "B02_TRAILHEAD",
+   "category": "service_bay",
+   "sim_date": "2026-06-12",
+   "history": [
+    {
+     "date": "2026-05-14",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-15",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-16",
+     "units": 16.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-17",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 16.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 12.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 18.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [],
+   "steered": null,
+   "anomaly": null,
+   "sum14": null,
+   "max7": null,
+   "statements": [],
+   "note": null
+  },
+  "B03_SUBURBIA|commuter_ebike": {
+   "branch": "B03_SUBURBIA",
+   "category": "commuter_ebike",
+   "sim_date": "2026-06-12",
+   "history": [
+    {
+     "date": "2026-05-14",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-15",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-16",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-17",
+     "units": 12.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 13.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 6.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [],
+   "steered": null,
+   "anomaly": null,
+   "sum14": null,
+   "max7": null,
+   "statements": [],
+   "note": null
+  },
+  "B03_SUBURBIA|gravel_road": {
+   "branch": "B03_SUBURBIA",
+   "category": "gravel_road",
+   "sim_date": "2026-06-12",
+   "history": [
+    {
+     "date": "2026-05-14",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-15",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-16",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-17",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 0.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [],
+   "steered": null,
+   "anomaly": null,
+   "sum14": null,
+   "max7": null,
+   "statements": [],
+   "note": null
+  },
+  "B03_SUBURBIA|service_bay": {
+   "branch": "B03_SUBURBIA",
+   "category": "service_bay",
+   "sim_date": "2026-06-12",
+   "history": [
+    {
+     "date": "2026-05-14",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-15",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-16",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-17",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 12.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 19.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 20.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 7.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [],
+   "steered": null,
+   "anomaly": null,
+   "sum14": null,
+   "max7": null,
+   "statements": [],
+   "note": null
+  },
+  "B04_COASTAL|commuter_ebike": {
+   "branch": "B04_COASTAL",
+   "category": "commuter_ebike",
+   "sim_date": "2026-06-12",
+   "history": [
+    {
+     "date": "2026-05-14",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-15",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-16",
+     "units": 22.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-17",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 13.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 20.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 16.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 16.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 9.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [],
+   "steered": null,
+   "anomaly": null,
+   "sum14": null,
+   "max7": null,
+   "statements": [],
+   "note": null
+  },
+  "B04_COASTAL|gravel_road": {
+   "branch": "B04_COASTAL",
+   "category": "gravel_road",
+   "sim_date": "2026-06-12",
+   "history": [
+    {
+     "date": "2026-05-14",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-15",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-16",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-17",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 1.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [],
+   "steered": null,
+   "anomaly": null,
+   "sum14": null,
+   "max7": null,
+   "statements": [],
+   "note": null
+  },
+  "B04_COASTAL|service_bay": {
+   "branch": "B04_COASTAL",
+   "category": "service_bay",
+   "sim_date": "2026-06-12",
+   "history": [
+    {
+     "date": "2026-05-14",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-15",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-16",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-17",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 12.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 12.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 13.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 13.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 13.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 12.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 12.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [],
+   "steered": null,
+   "anomaly": null,
+   "sum14": null,
+   "max7": null,
+   "statements": [],
+   "note": null
+  }
+ }
+}

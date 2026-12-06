@@ -1,0 +1,1552 @@
+{
+ "when": "2026-12-05T09:24:12",
+ "wall_s": 277.8,
+ "checks": [
+  {
+   "check": "1 typo quarantined",
+   "pass": false,
+   "detail": "Qwen4 read None e-bikes from the message; stored value None status MISSING"
+  },
+  {
+   "check": "1b rest of that message kept",
+   "pass": false,
+   "detail": "0 other Eastside categories stored as VALID"
+  },
+  {
+   "check": "1c missing report flagged",
+   "pass": true,
+   "detail": "Harbor & Path sent no numbers"
+  },
+  {
+   "check": "2 washout caught by Chronos-3",
+   "pass": true,
+   "detail": "commuter_ebike actual 1 vs expected p05 3 (median 7); service_bay actual 5 vs expected p05 12 (median 17)"
+  },
+  {
+   "check": "2a washout numbers stored as real, not quarantined",
+   "pass": true,
+   "detail": "commuter_ebike 1.0 VALID; gravel_road 1.0 VALID; service_bay 5.0 VALID"
+  },
+  {
+   "check": "2c the 'road reopens tomorrow' remark is not treated as a forecast event",
+   "pass": true,
+   "detail": "notes sent to the translator on the chaos day: []"
+  },
+  {
+   "check": "2b no false alarms elsewhere",
+   "pass": true,
+   "detail": "0 other flags: []"
+  },
+  {
+   "check": "6 brief written, numbers verified",
+   "pass": true,
+   "detail": "headline: Saturday, June 13 \u2014 Trailhead hit hard by road closure; three reorders flagged; two shops still owe their dail | unverified numbers: []"
+  },
+  {
+   "check": "3 street-fair note bends Downtown Tue-Thu down",
+   "pass": true,
+   "detail": "days lowered: [('2026-06-16', 13.0, 7.0), ('2026-06-17', 14.0, 7.0), ('2026-06-18', 13.0, 7.0)]; 14-day delta -12.6%"
+  },
+  {
+   "check": "3b demo-fleet note lifts Trailhead gravel that weekend",
+   "pass": false,
+   "detail": "days raised: []"
+  },
+  {
+   "check": "3d translation needed no retries and stayed under 60 s per note",
+   "pass": true,
+   "detail": "2 notes, 2 LLM calls, seconds per note [18.9, 9.3]"
+  },
+  {
+   "check": "3c routine Eastside note produced no event",
+   "pass": true,
+   "detail": "notes sent to the translator: ['B01_DOWNTOWN', 'B02_TRAILHEAD']"
+  },
+  {
+   "check": "4 sum and max aggregates valid",
+   "pass": true,
+   "detail": "24 rows; Trailhead gravel 14-day total p10/p50/p90 = 28/41/59; Downtown service 7-day peak = 23/27/31"
+  },
+  {
+   "check": "5 whiteboard photo read",
+   "pass": true,
+   "detail": "transcription: 'TRAILHEAD - SUPPLIER BOARD\\nShimano brake shipment\\ndelayed 5 days\\n0 gravel builds available\\nuntil Monday\\n- call Reyes re: ETA'; categories ['gravel_road']; direction none; days 5"
+  },
+  {
+   "check": "5b the photo's constraint reached the forecast",
+   "pass": true,
+   "detail": "Trailhead gravel days changed: [('2026-06-16', 1.0, 0.0), ('2026-06-17', 1.0, 0.0), ('2026-06-18', 2.0, 0.0), ('2026-06-19', 3.0, 0.0), ('2026-06-20', 5.0, 0.0), ('2026-06-21', 4.0, 0.0)]"
+  }
+ ],
+ "passed": 12,
+ "of": 15,
+ "runs": {
+  "chaos": {
+   "sim_date": "2026-06-13",
+   "total_ms": 35892,
+   "stages": {
+    "feed": {
+     "ms": 152,
+     "messages": 4
+    },
+    "parse": {
+     "ms": 22270,
+     "calls": 4,
+     "per_call_ms": [
+      4298,
+      4643,
+      8389,
+      4021
+     ],
+     "output_tokens": 1312
+    },
+    "guard": {
+     "ms": 200,
+     "alerts": 2
+    },
+    "translate": {
+     "ms": 37,
+     "notes": 0,
+     "llm_calls": 0,
+     "cached": 0,
+     "effort": "low",
+     "statements": 0,
+     "failures": {},
+     "items": {},
+     "llm_ms": []
+    },
+    "forecast": {
+     "ms": 3306,
+     "chronos_ms": {
+      "baseline": 1419,
+      "sum14": 312,
+      "max7": 254,
+      "backtest": 528
+     },
+     "anomalies": 2,
+     "steered": false,
+     "vram": {
+      "allocated_mib": 2937,
+      "reserved_mib": 3034,
+      "peak_mib": 2997,
+      "gpu": "NVIDIA GeForce RTX 3090"
+     }
+    },
+    "brief": {
+     "ms": 8822,
+     "llm_ms": 8820,
+     "unverified_numbers": [],
+     "output_tokens": 708
+    }
+   },
+   "translation_report": {},
+   "statements": {},
+   "notes": {},
+   "alerts": [
+    {
+     "branch_id": "B03_SUBURBIA",
+     "kind": "MISSING_REPORT",
+     "detail": "No sales numbers received.",
+     "manager_said": "fwd: eastside closeout\n\nHi all, Eastside Sat numbers before I lock up: 42 commuter e-bikes out the door, 3 gravel/road builds, and the service bay closed 15 work orders. Till came to $111,825.00. Swep"
+    },
+    {
+     "branch_id": "B04_COASTAL",
+     "kind": "MISSING_REPORT",
+     "detail": "No sales numbers received.",
+     "manager_said": "Harbor & Path here. Still closing the register, the rental returns ran late and the card reader batch hasn't settled. Will send numbers tonight."
+    }
+   ],
+   "anomalies": [
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "category": "commuter_ebike",
+     "actual": 1.0,
+     "expected_p05": 3.0,
+     "expected_p50": 7.0,
+     "expected_p95": 13.0,
+     "flag": "OUT_OF_BAND_LOW",
+     "manager_explanation": "County closed the canyon access road at 9am after an overnight washout, so almost nobody could reach the shop."
+    },
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "category": "service_bay",
+     "actual": 5.0,
+     "expected_p05": 12.0,
+     "expected_p50": 17.0,
+     "expected_p95": 20.0,
+     "flag": "OUT_OF_BAND_LOW",
+     "manager_explanation": "County closed the canyon access road at 9am after an overnight washout, so almost nobody could reach the shop."
+    }
+   ],
+   "steering": [],
+   "brief": {
+    "headline": "Saturday, June 13 \u2014 Trailhead hit hard by road closure; three reorders flagged; two shops still owe their daily numbers.",
+    "alerts": [
+     {
+      "branch_id": "B03_SUBURBIA",
+      "kind": "MISSING_REPORT",
+      "text": "Eastside Family has not submitted today's sales numbers. The manager's message mentions 42 commuter e-bikes sold, 3 gravel/road builds, 15 service work orders, and a till total of $111,825.00, but the report was never formally entered. Chase the manager to submit the official closeout."
+     },
+     {
+      "branch_id": "B04_COASTAL",
+      "kind": "MISSING_REPORT",
+      "text": "Harbor & Path has not submitted today's sales numbers. The manager says rental returns ran late and the card reader batch hasn't settled; numbers expected tonight. Follow up to confirm receipt."
+     }
+    ],
+    "actions": [
+     {
+      "text": "Reorder commuter e-bikes at Trailhead Outpost. Stock on hand is 70 against a 14-day p50 demand of 61 and p90 of 83. The system flags REORDER NOW. Note: today's low sales (1 unit) are explained by a county road closure, not a demand drop.",
+      "branch_id": "B02_TRAILHEAD",
+      "cites": [
+       "reorder.B02_TRAILHEAD.commuter_ebike",
+       "anomalies"
+      ]
+     },
+     {
+      "text": "Reorder gravel/road bikes at Trailhead Outpost. Stock on hand is 38, exactly at the 14-day p50 demand of 38, with p90 at 58. The system flags REORDER NOW.",
+      "branch_id": "B02_TRAILHEAD",
+      "cites": [
+       "reorder.B02_TRAILHEAD.gravel_road"
+      ]
+     },
+     {
+      "text": "Reorder commuter e-bikes at Eastside Family. Stock on hand is 85 against a 14-day p50 demand of 102 and p90 of 135. The system flags REORDER NOW.",
+      "branch_id": "B03_SUBURBIA",
+      "cites": [
+       "reorder.B03_SUBURBIA.commuter_ebike"
+      ]
+     },
+     {
+      "text": "Reorder commuter e-bikes (stock on hand 150 vs. 14-day p50 of 143, p90 of 184) and gravel/road bikes (stock on hand 12 vs. 14-day p50 of 10, p90 of 19) at Harbor & Path. Both categories are flagged REORDER NOW.",
+      "branch_id": "B04_COASTAL",
+      "cites": [
+       "reorder.B04_COASTAL.commuter_ebike",
+       "reorder.B04_COASTAL.gravel_road"
+      ]
+     }
+    ]
+   },
+   "unverified_numbers": [],
+   "feed": [
+    {
+     "branch_id": "B01_DOWNTOWN",
+     "status": "ACCEPTED",
+     "parsed": {
+      "has_sales_figure": true,
+      "reported_units": {
+       "commuter_ebike": 17,
+       "gravel_road": 0,
+       "service_bay": 14
+      },
+      "reported_revenue_usd": 41280.0,
+      "numbers_source": "pos_export",
+      "explains_todays_numbers": "Manager reports steady walk-in traffic, nothing unusual to flag.",
+      "event_detected": false,
+      "event_summary": null,
+      "event_start_date": null,
+      "event_end_date": null,
+      "expected_direction": "none",
+      "affected_categories": [],
+      "other_notes": "Two test rides booked for 2026-06-14; not a sales-affecting event."
+     },
+     "whiteboard": null
+    },
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "status": "ACCEPTED",
+     "parsed": {
+      "has_sales_figure": true,
+      "reported_units": {
+       "commuter_ebike": 1,
+       "gravel_road": 1,
+       "service_bay": 5
+      },
+      "reported_revenue_usd": 6725.0,
+      "numbers_source": "pos_export",
+      "explains_todays_numbers": "County closed the canyon access road at 9am after an overnight washout, so almost nobody could reach the shop.",
+      "event_detected": false,
+      "event_summary": null,
+      "event_start_date": null,
+      "event_end_date": null,
+      "expected_direction": "none",
+      "affected_categories": [],
+      "other_notes": "Manager states the export numbers are real and not a mistake. Road crew reopening tomorrow \u2014 treated as a return to normal, not an event. No sales numbers or future-dated events were given in the manager message."
+     },
+     "whiteboard": null
+    },
+    {
+     "branch_id": "B03_SUBURBIA",
+     "status": "MISSING_REPORT",
+     "parsed": {
+      "has_sales_figure": false,
+      "reported_units": {
+       "commuter_ebike": null,
+       "gravel_road": null,
+       "service_bay": null
+      },
+      "reported_revenue_usd": null,
+      "numbers_source": "none",
+      "explains_todays_numbers": "No sales figure available for this branch. The only end-of-day numbers received (42 commuter e-bikes, 3 gravel/road builds, 15 service work orders, $111,825.00 till) are from a different location \u2014 'Eastside Family', per the manager message 'fwd: eastside closeout' signed by Dana R., Store Manager, Eastside Family. POS export for B03_SUBURBIA: none received. Copying those figures into Suburbia's form would misattribute them.",
+      "event_detected": false,
+      "event_summary": null,
+      "event_start_date": null,
+      "event_end_date": null,
+      "expected_direction": "none",
+      "affected_categories": [],
+      "other_notes": "Message contains only routine closeout detail (showroom swept, kids' helmet rack reset) and 'Normal week ahead' \u2014 no future date-specific sales event announced. No correction or recomputation applied to any figure."
+     },
+     "whiteboard": null
+    },
+    {
+     "branch_id": "B04_COASTAL",
+     "status": "MISSING_REPORT",
+     "parsed": {
+      "has_sales_figure": false,
+      "reported_units": {
+       "commuter_ebike": null,
+       "gravel_road": null,
+       "service_bay": null
+      },
+      "reported_revenue_usd": null,
+      "numbers_source": "none",
+      "explains_todays_numbers": "Register still closing: rental returns ran late and the card reader batch has not settled. Numbers to be sent tonight.",
+      "event_detected": false,
+      "event_summary": null,
+      "event_start_date": null,
+      "event_end_date": null,
+      "expected_direction": "none",
+      "affected_categories": [],
+      "other_notes": "No POS export received. No sales figures stated; no future event announced in the message."
+     },
+     "whiteboard": null
+    }
+   ]
+  },
+  "steering": {
+   "sim_date": "2026-06-14",
+   "total_ms": 83398,
+   "stages": {
+    "feed": {
+     "ms": 2357,
+     "messages": 4
+    },
+    "parse": {
+     "ms": 32929,
+     "calls": 4,
+     "per_call_ms": [
+      9577,
+      7067,
+      11892,
+      4326
+     ],
+     "output_tokens": 2418
+    },
+    "guard": {
+     "ms": 177,
+     "alerts": 0
+    },
+    "translate": {
+     "ms": 28964,
+     "notes": 2,
+     "llm_calls": 2,
+     "cached": 0,
+     "effort": "low",
+     "statements": 4,
+     "failures": {},
+     "items": {
+      "B01_DOWNTOWN": {
+       "attempts": 1,
+       "errors": [],
+       "llm_ms": 18505,
+       "reasoning_tokens": 1153,
+       "completion_tokens": 1625,
+       "first_pass_valid": true,
+       "raw_statements": 3,
+       "kept_statements": 3,
+       "dropped_statements": 0,
+       "unplaced_events": null,
+       "retries": 0,
+       "fell_back_to_unsteered": false,
+       "cached": false,
+       "ms": 18897
+      },
+      "B02_TRAILHEAD": {
+       "attempts": 1,
+       "errors": [],
+       "llm_ms": 8961,
+       "reasoning_tokens": 509,
+       "completion_tokens": 740,
+       "first_pass_valid": true,
+       "raw_statements": 1,
+       "kept_statements": 1,
+       "dropped_statements": 0,
+       "unplaced_events": [
+        "The note's framing sentence about the export/branch wrap is background and the other-branch note is about a different shop: nothing to state for commuter_ebike or service_bay."
+       ],
+       "retries": 0,
+       "fell_back_to_unsteered": false,
+       "cached": false,
+       "ms": 9293
+      }
+     },
+     "llm_ms": [
+      18897,
+      9293
+     ]
+    },
+    "forecast": {
+     "ms": 7506,
+     "chronos_ms": {
+      "baseline": 593,
+      "steered": 4539,
+      "baseline_no_cross_learning": 566,
+      "sum14": 256,
+      "max7": 254,
+      "backtest": 494
+     },
+     "anomalies": 0,
+     "steered": true,
+     "vram": {
+      "allocated_mib": 2937,
+      "reserved_mib": 3040,
+      "peak_mib": 2997,
+      "gpu": "NVIDIA GeForce RTX 3090"
+     }
+    },
+    "brief": {
+     "ms": 10356,
+     "llm_ms": 10352,
+     "unverified_numbers": [],
+     "output_tokens": 746
+    }
+   },
+   "translation_report": {
+    "B01_DOWNTOWN": {
+     "attempts": 1,
+     "errors": [],
+     "llm_ms": 18505,
+     "reasoning_tokens": 1153,
+     "completion_tokens": 1625,
+     "first_pass_valid": true,
+     "raw_statements": 3,
+     "kept_statements": 3,
+     "dropped_statements": 0,
+     "unplaced_events": null,
+     "retries": 0,
+     "fell_back_to_unsteered": false,
+     "cached": false,
+     "ms": 18897
+    },
+    "B02_TRAILHEAD": {
+     "attempts": 1,
+     "errors": [],
+     "llm_ms": 8961,
+     "reasoning_tokens": 509,
+     "completion_tokens": 740,
+     "first_pass_valid": true,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "The note's framing sentence about the export/branch wrap is background and the other-branch note is about a different shop: nothing to state for commuter_ebike or service_bay."
+     ],
+     "retries": 0,
+     "fell_back_to_unsteered": false,
+     "cached": false,
+     "ms": 9293
+    }
+   },
+   "statements": {
+    "B01_DOWNTOWN": [
+     {
+      "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.21 of the context range.",
+      "type": "level_shift",
+      "variate": "commuter_ebike",
+      "episodes": [
+       [
+        1,
+        3
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [],
+      "floor": null,
+      "ceiling": null
+     },
+     {
+      "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.1 of the context range.",
+      "type": "level_shift",
+      "variate": "gravel_road",
+      "episodes": [
+       [
+        1,
+        3
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [],
+      "floor": null,
+      "ceiling": null
+     },
+     {
+      "sentence": "a temporary negative level shift, occurring at 1 step into the forecast window, returning to the previous baseline 4 steps into the forecast window, with a height about 0.38 of the context range.",
+      "type": "level_shift",
+      "variate": "service_bay",
+      "episodes": [
+       [
+        1,
+        3
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [],
+      "floor": null,
+      "ceiling": null
+     }
+    ],
+    "B02_TRAILHEAD": [
+     {
+      "sentence": "a temporary positive level shift, occurring at 5 steps into the forecast window, returning to the previous baseline 7 steps into the forecast window, with a height about 0.13 of the context range.",
+      "type": "level_shift",
+      "variate": "gravel_road",
+      "episodes": [
+       [
+        5,
+        6
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [],
+      "floor": null,
+      "ceiling": null
+     }
+    ]
+   },
+   "notes": {
+    "B01_DOWNTOWN": "Sun close at Downtown, numbers are in the POS export. Heads up for planning: Street fair closes our main parking lot next Tuesday through Thursday; expect foot traffic to drop sharply until Friday.\n[Note received Sunday 2026-06-14. Dates worked out on arrival: Tuesday 2026-06-16 through Thursday 2026-06-18.]",
+    "B02_TRAILHEAD": "Trailhead Sun wrap, numbers in the export. Planning note: Factory gravel demo fleet arrives Saturday morning for our 2-day spring ride event. Last two demo weekends lifted our gravel sales roughly 50-60%.\n[Note received Sunday 2026-06-14. Dates worked out on arrival: Saturday 2026-06-20 through Sunday 2026-06-21.]"
+   },
+   "alerts": [],
+   "anomalies": [],
+   "steering": [
+    {
+     "branch_id": "B01_DOWNTOWN",
+     "category": "commuter_ebike",
+     "baseline_p50_sum_14d": 175.0,
+     "steered_p50_sum_14d": 153.0,
+     "delta_pct": -12.6,
+     "days_changed": [
+      {
+       "date": "2026-06-15",
+       "baseline_p50": 11.0,
+       "steered_p50": 10.0
+      },
+      {
+       "date": "2026-06-16",
+       "baseline_p50": 13.0,
+       "steered_p50": 7.0
+      },
+      {
+       "date": "2026-06-17",
+       "baseline_p50": 14.0,
+       "steered_p50": 7.0
+      },
+      {
+       "date": "2026-06-18",
+       "baseline_p50": 13.0,
+       "steered_p50": 7.0
+      },
+      {
+       "date": "2026-06-20",
+       "baseline_p50": 16.0,
+       "steered_p50": 15.0
+      },
+      {
+       "date": "2026-06-21",
+       "baseline_p50": 6.0,
+       "steered_p50": 7.0
+      },
+      {
+       "date": "2026-06-24",
+       "baseline_p50": 14.0,
+       "steered_p50": 13.0
+      },
+      {
+       "date": "2026-06-25",
+       "baseline_p50": 14.0,
+       "steered_p50": 13.0
+      }
+     ]
+    },
+    {
+     "branch_id": "B01_DOWNTOWN",
+     "category": "gravel_road",
+     "baseline_p50_sum_14d": 13.0,
+     "steered_p50_sum_14d": 7.0,
+     "delta_pct": -46.2,
+     "days_changed": [
+      {
+       "date": "2026-06-16",
+       "baseline_p50": 1.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-17",
+       "baseline_p50": 1.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-18",
+       "baseline_p50": 1.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-19",
+       "baseline_p50": 1.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-23",
+       "baseline_p50": 1.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-27",
+       "baseline_p50": 2.0,
+       "steered_p50": 1.0
+      }
+     ]
+    },
+    {
+     "branch_id": "B01_DOWNTOWN",
+     "category": "service_bay",
+     "baseline_p50_sum_14d": 286.0,
+     "steered_p50_sum_14d": 250.0,
+     "delta_pct": -12.6,
+     "days_changed": [
+      {
+       "date": "2026-06-15",
+       "baseline_p50": 24.0,
+       "steered_p50": 23.0
+      },
+      {
+       "date": "2026-06-16",
+       "baseline_p50": 23.0,
+       "steered_p50": 13.0
+      },
+      {
+       "date": "2026-06-17",
+       "baseline_p50": 23.0,
+       "steered_p50": 13.0
+      },
+      {
+       "date": "2026-06-18",
+       "baseline_p50": 22.0,
+       "steered_p50": 14.0
+      },
+      {
+       "date": "2026-06-19",
+       "baseline_p50": 21.0,
+       "steered_p50": 19.0
+      },
+      {
+       "date": "2026-06-22",
+       "baseline_p50": 24.0,
+       "steered_p50": 23.0
+      },
+      {
+       "date": "2026-06-23",
+       "baseline_p50": 23.0,
+       "steered_p50": 22.0
+      },
+      {
+       "date": "2026-06-24",
+       "baseline_p50": 23.0,
+       "steered_p50": 22.0
+      },
+      {
+       "date": "2026-06-25",
+       "baseline_p50": 22.0,
+       "steered_p50": 21.0
+      },
+      {
+       "date": "2026-06-26",
+       "baseline_p50": 21.0,
+       "steered_p50": 20.0
+      }
+     ]
+    },
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "category": "commuter_ebike",
+     "baseline_p50_sum_14d": 50.0,
+     "steered_p50_sum_14d": 56.0,
+     "delta_pct": 12.0,
+     "days_changed": [
+      {
+       "date": "2026-06-18",
+       "baseline_p50": 3.0,
+       "steered_p50": 4.0
+      },
+      {
+       "date": "2026-06-20",
+       "baseline_p50": 5.0,
+       "steered_p50": 6.0
+      },
+      {
+       "date": "2026-06-21",
+       "baseline_p50": 4.0,
+       "steered_p50": 5.0
+      },
+      {
+       "date": "2026-06-22",
+       "baseline_p50": 2.0,
+       "steered_p50": 3.0
+      },
+      {
+       "date": "2026-06-23",
+       "baseline_p50": 2.0,
+       "steered_p50": 3.0
+      },
+      {
+       "date": "2026-06-25",
+       "baseline_p50": 3.0,
+       "steered_p50": 4.0
+      }
+     ]
+    },
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "category": "gravel_road",
+     "baseline_p50_sum_14d": 34.0,
+     "steered_p50_sum_14d": 36.0,
+     "delta_pct": 5.9,
+     "days_changed": [
+      {
+       "date": "2026-06-19",
+       "baseline_p50": 3.0,
+       "steered_p50": 4.0
+      },
+      {
+       "date": "2026-06-26",
+       "baseline_p50": 3.0,
+       "steered_p50": 4.0
+      }
+     ]
+    },
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "category": "service_bay",
+     "baseline_p50_sum_14d": 174.0,
+     "steered_p50_sum_14d": 177.0,
+     "delta_pct": 1.7,
+     "days_changed": [
+      {
+       "date": "2026-06-16",
+       "baseline_p50": 9.0,
+       "steered_p50": 10.0
+      },
+      {
+       "date": "2026-06-19",
+       "baseline_p50": 15.0,
+       "steered_p50": 16.0
+      },
+      {
+       "date": "2026-06-23",
+       "baseline_p50": 9.0,
+       "steered_p50": 10.0
+      }
+     ]
+    }
+   ],
+   "brief": {
+    "headline": "Slow Sunday across the board. Every category at every shop is down week-over-week except Trailhead e-bikes (+9.1%). Five reorder flags and two mechanic over-capacity situations need attention before Monday.",
+    "alerts": [],
+    "actions": [
+     {
+      "text": "Place reorders at Trailhead Outpost (commuter e-bikes and gravel road), Eastside Family (commuter e-bikes), and Harbor & Path (commuter e-bikes and gravel road). The model flags all five as REORDER NOW. Note that the Trailhead gravel reorder is especially urgent: the factory demo fleet arrives Saturday for the spring ride event, and past demo weekends have lifted gravel sales roughly 50\u201360%, so stock could run out fast.",
+      "branch_id": "B02_TRAILHEAD, B03_SUBURBIA, B04_COASTAL",
+      "cites": [
+       "reorder.B02_TRAILHEAD.commuter_ebike",
+       "reorder.B02_TRAILHEAD.gravel_road",
+       "reorder.B03_SUBURBIA.commuter_ebike",
+       "reorder.B04_COASTAL.commuter_ebike",
+       "reorder.B04_COASTAL.gravel_road",
+       "events.B02_TRAILHEAD"
+      ]
+     },
+     {
+      "text": "Add mechanic coverage at Downtown Flagship and Trailhead Outpost. Downtown's peak-day forecast (p50 27 work orders) already exceeds its capacity of 26, and the street fair closing the parking lot Tuesday through Thursday could push walk-in service demand even higher as riders seek out the shop for pre- and post-fair maintenance. Trailhead's peak-day p50 of 19 exceeds its capacity of 18, and the weekend demo event Saturday\u2013Sunday will likely add service demand on top of that.",
+      "branch_id": "B01_DOWNTOWN, B02_TRAILHEAD",
+      "cites": [
+       "staffing.B01_DOWNTOWN",
+       "staffing.B02_TRAILHEAD",
+       "events.B01_DOWNTOWN",
+       "events.B02_TRAILHEAD"
+      ]
+     },
+     {
+      "text": "Review the forecast steering on Downtown Flagship gravel road. The model has cut the 14-day forecast by 46.2%, zeroing out demand on several days. That is a steep reduction that may be over-correcting if the category recovers. Worth a manual check before it compounds.",
+      "branch_id": "B01_DOWNTOWN",
+      "cites": [
+       "steering.B01_DOWNTOWN.gravel_road"
+      ]
+     },
+     {
+      "text": "Monitor Harbor & Path commuter e-bike stock closely. On-hand is 150 against a 14-day median demand of 149 \u2014 effectively zero cushion. The reorder is flagged, but until the order lands, any single strong sales day could put the shop at risk of a stockout.",
+      "branch_id": "B04_COASTAL",
+      "cites": [
+       "reorder.B04_COASTAL.commuter_ebike"
+      ]
+     }
+    ]
+   },
+   "unverified_numbers": [],
+   "feed": [
+    {
+     "branch_id": "B01_DOWNTOWN",
+     "status": "EVENT_DETECTED",
+     "parsed": {
+      "has_sales_figure": true,
+      "reported_units": {
+       "commuter_ebike": 8,
+       "gravel_road": 2,
+       "service_bay": 10
+      },
+      "reported_revenue_usd": 27550.0,
+      "numbers_source": "pos_export",
+      "explains_todays_numbers": "None stated \u2014 message says only that numbers are in the POS export.",
+      "event_detected": true,
+      "event_summary": "Street fair closes the shop's main parking lot; foot traffic expected to drop sharply.",
+      "event_start_date": "2026-06-16",
+      "event_end_date": "2026-06-18",
+      "expected_direction": "down",
+      "affected_categories": [],
+      "other_notes": "Message says traffic should be back to normal 'until Friday' \u2014 the return to normal is not itself logged as an event. Dates taken from 'next Tuesday through Thursday' relative to business date Sun 2026-06-14 (next Tuesday = Tue 2026-06-16, Thursday = Thu 2026-06-18); no second Tuesday interpretation was resolved in the message."
+     },
+     "whiteboard": null
+    },
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "status": "EVENT_DETECTED",
+     "parsed": {
+      "has_sales_figure": true,
+      "reported_units": {
+       "commuter_ebike": 3,
+       "gravel_road": 7,
+       "service_bay": 16
+      },
+      "reported_revenue_usd": 35870.0,
+      "numbers_source": "pos_export",
+      "explains_todays_numbers": null,
+      "event_detected": true,
+      "event_summary": "Factory gravel demo fleet arrives for the 2-day spring ride event, expected to lift gravel sales (prior demo weekends roughly 50-60%).",
+      "event_start_date": "2026-06-20",
+      "event_end_date": "2026-06-21",
+      "expected_direction": "up",
+      "affected_categories": [
+       "gravel_road"
+      ],
+      "other_notes": "Manager states numbers are in the export; no explanation given for today's result."
+     },
+     "whiteboard": null
+    },
+    {
+     "branch_id": "B03_SUBURBIA",
+     "status": "ACCEPTED",
+     "parsed": {
+      "has_sales_figure": true,
+      "reported_units": {
+       "commuter_ebike": 7,
+       "gravel_road": 2,
+       "service_bay": 7
+      },
+      "reported_revenue_usd": 24915.0,
+      "numbers_source": "message_text",
+      "explains_todays_numbers": null,
+      "event_detected": false,
+      "event_summary": null,
+      "event_start_date": null,
+      "event_end_date": null,
+      "expected_direction": "none",
+      "affected_categories": [],
+      "other_notes": "No POS export was received for B03_SUBURBIA. The only numbers available come from a forwarded email titled 'fwd: eastside closeout' signed by Dana R., Store Manager, Eastside Family, reporting 'Eastside Sun numbers' \u2014 i.e., a different store from this branch. Figures copied exactly as written; flagging that they may not belong to B03_SUBURBIA's own sales. Showroom cleaning/helmet-rack reset and 'Normal week ahead' are not events; no future date-specific sales-affecting event was announced."
+     },
+     "whiteboard": null
+    },
+    {
+     "branch_id": "B04_COASTAL",
+     "status": "ACCEPTED",
+     "parsed": {
+      "has_sales_figure": true,
+      "reported_units": {
+       "commuter_ebike": 18,
+       "gravel_road": 2,
+       "service_bay": 13
+      },
+      "reported_revenue_usd": 51335.0,
+      "numbers_source": "pos_export",
+      "explains_todays_numbers": "Manager reported only steady conditions and rentals on the path \u2014 nothing to report.",
+      "event_detected": false,
+      "event_summary": null,
+      "event_start_date": null,
+      "event_end_date": null,
+      "expected_direction": "none",
+      "affected_categories": [],
+      "other_notes": "POS export only source of figures; manager message contains no sales numbers or announced future events."
+     },
+     "whiteboard": null
+    }
+   ]
+  },
+  "whiteboard": {
+   "sim_date": "2026-06-15",
+   "total_ms": 155706,
+   "stages": {
+    "feed": {
+     "ms": 160,
+     "messages": 4
+    },
+    "parse": {
+     "ms": 30097,
+     "calls": 5,
+     "per_call_ms": [
+      5527,
+      4591,
+      6089,
+      8333,
+      5497
+     ],
+     "output_tokens": 1452
+    },
+    "guard": {
+     "ms": 187,
+     "alerts": 0
+    },
+    "translate": {
+     "ms": 113084,
+     "notes": 2,
+     "llm_calls": 2,
+     "cached": 0,
+     "effort": "low",
+     "statements": 4,
+     "failures": {},
+     "items": {
+      "B01_DOWNTOWN": {
+       "attempts": 1,
+       "errors": [],
+       "llm_ms": 31473,
+       "reasoning_tokens": 2359,
+       "completion_tokens": 2846,
+       "first_pass_valid": true,
+       "raw_statements": 3,
+       "kept_statements": 3,
+       "dropped_statements": 0,
+       "unplaced_events": [],
+       "retries": 0,
+       "fell_back_to_unsteered": false,
+       "cached": false,
+       "ms": 31751
+      },
+      "B02_TRAILHEAD": {
+       "attempts": 1,
+       "errors": [],
+       "llm_ms": 80131,
+       "reasoning_tokens": 7105,
+       "completion_tokens": 7439,
+       "first_pass_valid": true,
+       "raw_statements": 1,
+       "kept_statements": 1,
+       "dropped_statements": 0,
+       "unplaced_events": [
+        "Manager note: factory gravel demo fleet arrives Saturday 2026-06-20 for a 2-day ride event (steps 4-5), which on the last two demo weekends lifted gravel sales roughly 50-60%. Cannot be stated: the shop's own supplier board (received Monday 2026-06-15, the later note) reports 0 gravel builds available from 2026-06-15 through Sunday 2026-06-21, so the sales lift would contradict the stated stockout over the same dates; the stockout pin at 0 is stated instead."
+       ],
+       "retries": 0,
+       "fell_back_to_unsteered": false,
+       "cached": false,
+       "ms": 80571
+      }
+     },
+     "llm_ms": [
+      31751,
+      80571
+     ]
+    },
+    "forecast": {
+     "ms": 2907,
+     "chronos_ms": {
+      "baseline": 618,
+      "steered": 404,
+      "baseline_no_cross_learning": 505,
+      "sum14": 262,
+      "max7": 259,
+      "backtest": 506
+     },
+     "anomalies": 0,
+     "steered": true,
+     "vram": {
+      "allocated_mib": 4073,
+      "reserved_mib": 4240,
+      "peak_mib": 4150,
+      "gpu": "NVIDIA GeForce RTX 3090"
+     }
+    },
+    "brief": {
+     "ms": 8238,
+     "llm_ms": 8235,
+     "unverified_numbers": [],
+     "output_tokens": 538
+    }
+   },
+   "translation_report": {
+    "B01_DOWNTOWN": {
+     "attempts": 1,
+     "errors": [],
+     "llm_ms": 31473,
+     "reasoning_tokens": 2359,
+     "completion_tokens": 2846,
+     "first_pass_valid": true,
+     "raw_statements": 3,
+     "kept_statements": 3,
+     "dropped_statements": 0,
+     "unplaced_events": [],
+     "retries": 0,
+     "fell_back_to_unsteered": false,
+     "cached": false,
+     "ms": 31751
+    },
+    "B02_TRAILHEAD": {
+     "attempts": 1,
+     "errors": [],
+     "llm_ms": 80131,
+     "reasoning_tokens": 7105,
+     "completion_tokens": 7439,
+     "first_pass_valid": true,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "Manager note: factory gravel demo fleet arrives Saturday 2026-06-20 for a 2-day ride event (steps 4-5), which on the last two demo weekends lifted gravel sales roughly 50-60%. Cannot be stated: the shop's own supplier board (received Monday 2026-06-15, the later note) reports 0 gravel builds available from 2026-06-15 through Sunday 2026-06-21, so the sales lift would contradict the stated stockout over the same dates; the stockout pin at 0 is stated instead."
+     ],
+     "retries": 0,
+     "fell_back_to_unsteered": false,
+     "cached": false,
+     "ms": 80571
+    }
+   },
+   "statements": {
+    "B01_DOWNTOWN": [
+     {
+      "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 0.21 of the context range.",
+      "type": "level_shift",
+      "variate": "commuter_ebike",
+      "episodes": [
+       [
+        0,
+        2
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [],
+      "floor": null,
+      "ceiling": null
+     },
+     {
+      "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 0.10 of the context range.",
+      "type": "level_shift",
+      "variate": "gravel_road",
+      "episodes": [
+       [
+        0,
+        2
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [],
+      "floor": null,
+      "ceiling": null
+     },
+     {
+      "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 0.43 of the context range.",
+      "type": "level_shift",
+      "variate": "service_bay",
+      "episodes": [
+       [
+        0,
+        2
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [],
+      "floor": null,
+      "ceiling": null
+     }
+    ],
+    "B02_TRAILHEAD": [
+     {
+      "sentence": "a temporary negative level shift, occurring at 1 step before the forecast window, returning to the previous baseline 6 steps into the forecast window, with values at exactly 0 while it lasts.",
+      "type": "level_shift",
+      "variate": "gravel_road",
+      "episodes": [
+       [
+        -1,
+        5
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [],
+      "floor": null,
+      "ceiling": null
+     }
+    ]
+   },
+   "notes": {
+    "B01_DOWNTOWN": "Sun close at Downtown, numbers are in the POS export. Heads up for planning: Street fair closes our main parking lot next Tuesday through Thursday; expect foot traffic to drop sharply until Friday.\n[Note received Sunday 2026-06-14. Dates worked out on arrival: Tuesday 2026-06-16 through Thursday 2026-06-18.]",
+    "B02_TRAILHEAD": "Trailhead Sun wrap, numbers in the export. Planning note: Factory gravel demo fleet arrives Saturday morning for our 2-day spring ride event. Last two demo weekends lifted our gravel sales roughly 50-60%.\n[Note received Sunday 2026-06-14. Dates worked out on arrival: Saturday 2026-06-20 through Sunday 2026-06-21.]\nShop whiteboard: TRAILHEAD - SUPPLIER BOARD\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n- call Reyes re: ETA\n[Note received Monday 2026-06-15. Dates worked out on arrival: Monday 2026-06-15 through Sunday 2026-06-21.]"
+   },
+   "alerts": [],
+   "anomalies": [],
+   "steering": [
+    {
+     "branch_id": "B01_DOWNTOWN",
+     "category": "commuter_ebike",
+     "baseline_p50_sum_14d": 172.0,
+     "steered_p50_sum_14d": 158.0,
+     "delta_pct": -8.1,
+     "days_changed": [
+      {
+       "date": "2026-06-16",
+       "baseline_p50": 13.0,
+       "steered_p50": 9.0
+      },
+      {
+       "date": "2026-06-17",
+       "baseline_p50": 13.0,
+       "steered_p50": 9.0
+      },
+      {
+       "date": "2026-06-18",
+       "baseline_p50": 13.0,
+       "steered_p50": 9.0
+      },
+      {
+       "date": "2026-06-22",
+       "baseline_p50": 11.0,
+       "steered_p50": 10.0
+      },
+      {
+       "date": "2026-06-25",
+       "baseline_p50": 14.0,
+       "steered_p50": 13.0
+      },
+      {
+       "date": "2026-06-26",
+       "baseline_p50": 14.0,
+       "steered_p50": 13.0
+      },
+      {
+       "date": "2026-06-27",
+       "baseline_p50": 15.0,
+       "steered_p50": 16.0
+      }
+     ]
+    },
+    {
+     "branch_id": "B01_DOWNTOWN",
+     "category": "gravel_road",
+     "baseline_p50_sum_14d": 13.0,
+     "steered_p50_sum_14d": 9.0,
+     "delta_pct": -30.8,
+     "days_changed": [
+      {
+       "date": "2026-06-16",
+       "baseline_p50": 1.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-17",
+       "baseline_p50": 1.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-18",
+       "baseline_p50": 1.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-27",
+       "baseline_p50": 2.0,
+       "steered_p50": 1.0
+      }
+     ]
+    },
+    {
+     "branch_id": "B01_DOWNTOWN",
+     "category": "service_bay",
+     "baseline_p50_sum_14d": 287.0,
+     "steered_p50_sum_14d": 259.0,
+     "delta_pct": -9.8,
+     "days_changed": [
+      {
+       "date": "2026-06-16",
+       "baseline_p50": 23.0,
+       "steered_p50": 13.0
+      },
+      {
+       "date": "2026-06-17",
+       "baseline_p50": 23.0,
+       "steered_p50": 13.0
+      },
+      {
+       "date": "2026-06-18",
+       "baseline_p50": 22.0,
+       "steered_p50": 13.0
+      },
+      {
+       "date": "2026-06-19",
+       "baseline_p50": 21.0,
+       "steered_p50": 20.0
+      },
+      {
+       "date": "2026-06-20",
+       "baseline_p50": 19.0,
+       "steered_p50": 20.0
+      },
+      {
+       "date": "2026-06-22",
+       "baseline_p50": 24.0,
+       "steered_p50": 25.0
+      },
+      {
+       "date": "2026-06-23",
+       "baseline_p50": 24.0,
+       "steered_p50": 23.0
+      },
+      {
+       "date": "2026-06-26",
+       "baseline_p50": 21.0,
+       "steered_p50": 20.0
+      },
+      {
+       "date": "2026-06-29",
+       "baseline_p50": 24.0,
+       "steered_p50": 26.0
+      }
+     ]
+    },
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "category": "commuter_ebike",
+     "baseline_p50_sum_14d": 53.0,
+     "steered_p50_sum_14d": 51.0,
+     "delta_pct": -3.8,
+     "days_changed": [
+      {
+       "date": "2026-06-20",
+       "baseline_p50": 6.0,
+       "steered_p50": 5.0
+      },
+      {
+       "date": "2026-06-21",
+       "baseline_p50": 5.0,
+       "steered_p50": 4.0
+      },
+      {
+       "date": "2026-06-25",
+       "baseline_p50": 3.0,
+       "steered_p50": 4.0
+      },
+      {
+       "date": "2026-06-27",
+       "baseline_p50": 6.0,
+       "steered_p50": 5.0
+      }
+     ]
+    },
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "category": "gravel_road",
+     "baseline_p50_sum_14d": 37.0,
+     "steered_p50_sum_14d": 17.0,
+     "delta_pct": -54.1,
+     "days_changed": [
+      {
+       "date": "2026-06-16",
+       "baseline_p50": 1.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-17",
+       "baseline_p50": 1.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-18",
+       "baseline_p50": 2.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-19",
+       "baseline_p50": 3.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-20",
+       "baseline_p50": 5.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-21",
+       "baseline_p50": 4.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-26",
+       "baseline_p50": 4.0,
+       "steered_p50": 3.0
+      },
+      {
+       "date": "2026-06-27",
+       "baseline_p50": 5.0,
+       "steered_p50": 4.0
+      },
+      {
+       "date": "2026-06-28",
+       "baseline_p50": 5.0,
+       "steered_p50": 4.0
+      },
+      {
+       "date": "2026-06-29",
+       "baseline_p50": 2.0,
+       "steered_p50": 1.0
+      }
+     ]
+    },
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "category": "service_bay",
+     "baseline_p50_sum_14d": 183.0,
+     "steered_p50_sum_14d": 188.0,
+     "delta_pct": 2.7,
+     "days_changed": [
+      {
+       "date": "2026-06-16",
+       "baseline_p50": 10.0,
+       "steered_p50": 11.0
+      },
+      {
+       "date": "2026-06-18",
+       "baseline_p50": 12.0,
+       "steered_p50": 13.0
+      },
+      {
+       "date": "2026-06-23",
+       "baseline_p50": 10.0,
+       "steered_p50": 11.0
+      },
+      {
+       "date": "2026-06-24",
+       "baseline_p50": 9.0,
+       "steered_p50": 10.0
+      },
+      {
+       "date": "2026-06-25",
+       "baseline_p50": 12.0,
+       "steered_p50": 13.0
+      }
+     ]
+    }
+   ],
+   "brief": {
+    "headline": "Four reorder flags and two over-capacity service bays dominate today.",
+    "alerts": [],
+    "actions": [
+     {
+      "text": "Place reorders for commuter_ebike at Trailhead Outpost (stock_on_hand 70 vs demand_14d_p90 83), Eastside Family (stock_on_hand 85 vs demand_14d_p90 146), and Harbor & Path (stock_on_hand 150 vs demand_14d_p90 185); also reorder gravel_road at Harbor & Path (stock_on_hand 12 vs demand_14d_p90 18).",
+      "branch_id": "ALL",
+      "cites": [
+       "reorder.B02_TRAILHEAD.commuter_ebike",
+       "reorder.B03_SUBURBIA.commuter_ebike",
+       "reorder.B04_COASTAL.commuter_ebike",
+       "reorder.B04_COASTAL.gravel_road"
+      ]
+     },
+     {
+      "text": "Add a second mechanic at Downtown Flagship (peak_day_work_orders_p90 32 vs mechanic_capacity 26) and Trailhead Outpost (peak_day_work_orders_p90 22 vs mechanic_capacity 18).",
+      "branch_id": "B01_DOWNTOWN, B02_TRAILHEAD",
+      "cites": [
+       "staffing.B01_DOWNTOWN",
+       "staffing.B02_TRAILHEAD"
+      ]
+     },
+     {
+      "text": "Call Reyes at Shimano to confirm brake shipment ETA\u2014Trailhead Outpost has zero gravel builds available through Monday and the spring ride event is Saturday.",
+      "branch_id": "B02_TRAILHEAD",
+      "cites": [
+       "events[1]",
+       "events[2]"
+      ]
+     },
+     {
+      "text": "Review the steering reduction on Trailhead Outpost gravel_road (delta_pct -54.1, steered_p50_sum_14d 17 vs baseline 37) ahead of the spring ride event weekend; the cut may be too aggressive if demo weekends historically lift sales 50-60%.",
+      "branch_id": "B02_TRAILHEAD",
+      "cites": [
+       "steering[4]",
+       "events[1]"
+      ]
+     }
+    ]
+   },
+   "unverified_numbers": [],
+   "feed": [
+    {
+     "branch_id": "B01_DOWNTOWN",
+     "status": "ACCEPTED",
+     "parsed": {
+      "has_sales_figure": true,
+      "reported_units": {
+       "commuter_ebike": 11,
+       "gravel_road": 3,
+       "service_bay": 26
+      },
+      "reported_revenue_usd": 40020.0,
+      "numbers_source": "pos_export",
+      "explains_todays_numbers": null,
+      "event_detected": false,
+      "event_summary": null,
+      "event_start_date": null,
+      "event_end_date": null,
+      "expected_direction": "none",
+      "affected_categories": [],
+      "other_notes": "Manager message flags nothing unusual: steady walk-in traffic. Two test rides booked for Tuesday 2026-06-16 \u2014 bookings only, not announced as an event that would change sales versus a normal day. No discrepancy between manager message and POS export."
+     },
+     "whiteboard": null
+    },
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "status": "EVENT_DETECTED",
+     "parsed": {
+      "has_sales_figure": true,
+      "reported_units": {
+       "commuter_ebike": 1,
+       "gravel_road": 2,
+       "service_bay": 14
+      },
+      "reported_revenue_usd": 11480.0,
+      "numbers_source": "pos_export",
+      "explains_todays_numbers": null,
+      "event_detected": false,
+      "event_summary": null,
+      "event_start_date": null,
+      "event_end_date": null,
+      "expected_direction": "none",
+      "affected_categories": [],
+      "other_notes": "Manager message references a supplier update on the whiteboard with an attached photo, but contains no sales figures and no future date-stamped event."
+     },
+     "whiteboard": {
+      "transcription": "TRAILHEAD - SUPPLIER BOARD\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n- call Reyes re: ETA",
+      "constraint_detected": true,
+      "constraint_summary": "A delayed Shimano brake shipment (5 days) leaves 0 gravel builds available until Monday, a supply-side constraint on build capacity from the gravel_road category. commuter_ebike and service_bay are not mentioned.",
+      "affected_categories": [
+       "gravel_road"
+      ],
+      "expected_direction": "none",
+      "duration_days": 5,
+      "ends_on_weekday": "Monday"
+     }
+    },
+    {
+     "branch_id": "B03_SUBURBIA",
+     "status": "ACCEPTED",
+     "parsed": {
+      "has_sales_figure": true,
+      "reported_units": {
+       "commuter_ebike": 9,
+       "gravel_road": 0,
+       "service_bay": 16
+      },
+      "reported_revenue_usd": 22670.0,
+      "numbers_source": "message_text",
+      "explains_todays_numbers": "None stated. Manager notes routine closing tasks (swept showroom, reset kids' helmet rack) and 'Normal week ahead' \u2014 no cause given for today's result.",
+      "event_detected": false,
+      "event_summary": "None. No future-dated occurrence that would raise or lower sales was announced.",
+      "event_start_date": null,
+      "event_end_date": null,
+      "expected_direction": "none",
+      "affected_categories": [],
+      "other_notes": "Branch mismatch: form branch is B03_SUBURBIA, but the forwarded message is signed 'Dana R., Store Manager, Eastside Family' (subject 'fwd: eastside closeout') and reports Eastside figures. Figures copied verbatim from that message; POS export was not received, so nothing could be cross-checked. No numbers were estimated, adjusted, or derived."
+     },
+     "whiteboard": null
+    },
+    {
+     "branch_id": "B04_COASTAL",
+     "status": "ACCEPTED",
+     "parsed": {
+      "has_sales_figure": true,
+      "reported_units": {
+       "commuter_ebike": 2,
+       "gravel_road": 0,
+       "service_bay": 10
+      },
+      "reported_revenue_usd": 5650.0,
+      "numbers_source": "pos_export",
+      "explains_todays_numbers": "No explenation givven in the mesage. It says only that the path was breezy and rentals were steady, with 'Nothing to report.' Rentals ar not one of the listed categories, so no explenation is avable for commuter_ebike, gravel_road or service_bay.",
+      "event_detected": false,
+      "event_summary": null,
+      "event_start_date": null,
+      "event_end_date": null,
+      "expected_direction": "none",
+      "affected_categories": [],
+      "other_notes": "Mentioned 'rentals were steady', but there is no rental category in the POS export or in the category list, so no rental figure is reporred."
+     },
+     "whiteboard": null
+    }
+   ]
+  }
+ },
+ "gpus": [
+  {
+   "gpu": 0,
+   "used_mib": 10760,
+   "total_mib": 24576,
+   "util_pct": 0
+  },
+  {
+   "gpu": 1,
+   "used_mib": 23094,
+   "total_mib": 24576,
+   "util_pct": 0
+  }
+ ],
+ "chronos": {
+  "status": "ok",
+  "model": "chronos-3-large",
+  "device": "cuda",
+  "loaded": true,
+  "load_s": 5.07,
+  "vram": {
+   "allocated_mib": 4073,
+   "reserved_mib": 4240,
+   "peak_mib": 4150,
+   "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "torch": "2.15.0+cu132",
+  "text_encoder_loaded": false,
+  "hf_offline": "1",
+  "aws_credentials_in_env": false,
+  "qwen_url": "http://127.0.0.1:8081/v1"
+ },
+ "cloud_calls": 0,
+ "endpoints_called": [
+  "http://127.0.0.1:8082",
+  "http://127.0.0.1:8081/v1"
+ ]
+}

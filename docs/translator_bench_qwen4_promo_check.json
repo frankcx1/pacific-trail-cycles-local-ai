@@ -1,0 +1,909 @@
+{
+ "label": "qwen4_promo_check",
+ "model": "qwen4-35b-a3b",
+ "url": null,
+ "started": "2026-12-05T09:43:19",
+ "history_through": "2026-06-12",
+ "baseline_ms": 709,
+ "baseline_cross_learning": false,
+ "runs": [
+  {
+   "case": "promo_quantified_high_volume",
+   "repeat": 1,
+   "what": "a stated percentage on a HIGHER-volume series (Downtown commuter e-bikes, 5 to 17 a day)",
+   "branch": "B01_DOWNTOWN",
+   "note": "Spring commuter promo runs next Saturday and Sunday, June 20-21. The last two promo weekends lifted our commuter e-bike sales roughly 40%.",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "up",
+    "window": [
+     7,
+     8
+    ],
+    "targets": [
+     "commuter_ebike"
+    ],
+    "ratio": [
+     1.2,
+     1.6
+    ]
+   },
+   "translate_wall_ms": 14866,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": null,
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 1014,
+   "total_completion_tokens": 1193,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 14.9,
+   "llm_ms": [
+    14529
+   ],
+   "completion_tokens": [
+    1193
+   ],
+   "prompt_tokens": [
+    20132
+   ],
+   "reasoning_chars": [
+    3345
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 29% of its recent level.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       7,
+       8
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      12.059999999999999
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B01_DOWNTOWN",
+     "ms": 14529,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 1193,
+      "prompt_tokens": 20132,
+      "total_tokens": 21325,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1894,
+      "prompt_ms": 1003.006,
+      "prompt_per_token_ms": 0.5295702217529039,
+      "prompt_per_second": 1888.3236989609236,
+      "predicted_n": 1193,
+      "predicted_ms": 12702.906,
+      "predicted_per_token_ms": 10.65680033557047,
+      "predicted_per_second": 93.83679608429756
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "commuter_ebike",
+        "statements": [
+         {
+          "sentence": "a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 29% of its recent level.",
+          "type": "level_shift",
+          "direction": "up",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 7,
+             "end_step": 8,
+             "start_date": "2026-06-20",
+             "end_date": "2026-06-21"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"commuter_ebike\", \"statements\": [{\"sentence\": \"a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 29% of its recent level.\", \"type\": \"level_shift\", \"direction\": \"up\", \"source\": \"text\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 7, \"end_step\": 8, \"start_date\": \"2026-06-20\", \"end_date\": \"2026-06-21\"}]}}]}]}"
+       },
+       "id": "f5SaltInSCkzj8qPKqaSMjyKbHfcYuzo"
+      }
+     ],
+     "reasoning": "This is a task. I need to create the output of the multivariate translation.\n\nLet me think about it. Column names: commuter_ebike, gravel_road, service_bay. Context: 180 daily steps, forecast 14 steps (0\u201313), step 0 = 2026-06-13.\n\nText: Spring commuter promo will run next Saturday and Sunday, June 20\u201321. In the two most recent promo weekends, commuter e-bike sales rose about 40%.\n\nClaim list:\n- Promo on June 20\u201321 (Sat\u2013Sun, step 7 and 8) \u2192 retain: temporary level shift for commuter_ebike, or a jump? Two days = 2 steps \u2192 a temporary level_shift of 2 steps, or a jump that decays over 2 steps. The template says 1\u20133 steps \u2192 a jump (decaying) or a temporary level_shift. Two-day promo: a temporary level_shift of 2 steps... but the level_shift template's rise clause requires D to be 2\u2013512 steps. Hmm, but for a temporary level_shift, if sources give an end, it's fine. Duration: June 20\u201321 = 2 steps, end is step 8, return is M=9.\n- Direction: up.\n- Size: \"the two most recent promo weekends pushed commuter e-bike sales up about 40%\" \u2014 this is a 40% increase over the usual. 5c recipe: \"X% above usual (average)\" \u2192 pct size, P = X \u00d7 mean / recent level. Mean=10.3167, recent level=14. P = 0.40 \u00d7 10.3167 / 14 = 4.1267/14 = 29.48% \u2192 about 29%. Recent level 14 > 2\u00d7std (9.22), so pct is allowed. Good.\n\nHowever, wait: this is \"roughly 40%\" \u2014 past promo weekends. The text states that this promo will run on June 20\u201321, and past promos lifted by about 40%. So direction and size come from the text. Source: text (date given, direction given). Actually, the 40% is stated for this series in the text. So source=\"text\", confidence high/medium.\n\nAlso: gravel_road and service_bay \u2014 nothing stated in the text. Drop.\n\nWeekly cycle? The text mentions \"weekends\" for the promo \u2014 this is a specific event, not a cycle. There's no source indicating a general weekly cycle for these series. The dataset notes give service_bay a dominant cycle of period 7 \u2014 but that's statistics, not sources. Cycle: sources only \u2014 the dataset notes count as text. Hmm, the notes under \"about_this_series\" describe the columns but no cycle. \"dominant cycle: period 7 steps\" is a statistic, not a source claim. The SEASONALITY rule says sources give that. The statistics list it but \"what appears in the statistics is never a claim on its own.\" So no seasonality statement.\n\nPromo: 2 steps. Jump or temporary level_shift. Template: \"level steps down and comes back for 1\u20133 steps ... jump (decaying over those steps), or level_shift, temporary.\" Use temporary level_shift: \"a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 29% of its recent level.\"\n\nAnchor: span, start_step 7, end_step 8, dates 2026-06-20 and 2026-06-21.\n\nSource: text gives the event, the date, and the direction (40% lift from past promos \u2014 this is the text's own claim about what promos do). So source=\"text\". Confidence: medium (the 40% comes from past promos, not a forecast of this one). Let's say medium.\n\nPOS check: step 7 (Sat) = 2026-06-20 \u2713. Step 8 (Sun) = 2026-06-21. M=9.\n\nSIZE line: pct size = 29% (0.40 \u00d7 mean 10.3167 = 4.13; 4.13 / recent 14 = 29.5%).\n\nOnly commuter_ebike gets a statement. gravel_road and service_bay are omitted (no entry).\n\nunplaced_events: none.",
+     "reasoning_chars": 3345,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": null,
+     "reasoning_effort": "low",
+     "reasoning_tokens": 1014,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 556,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      16.0,
+      8.0,
+      12.0,
+      14.0,
+      14.0,
+      13.0,
+      11.0,
+      15.0,
+      5.0,
+      12.0,
+      14.0,
+      14.0,
+      15.0,
+      15.0
+     ],
+     "steered_p50": [
+      16.0,
+      8.0,
+      11.0,
+      13.0,
+      14.0,
+      14.0,
+      13.0,
+      18.0,
+      10.0,
+      11.0,
+      13.0,
+      14.0,
+      14.0,
+      13.0
+     ],
+     "window_baseline": 20.0,
+     "window_steered": 28.0,
+     "window_ratio": 1.4,
+     "outside_ratio": 0.975
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      2.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "steered_p50": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "window_baseline": 3.0,
+     "window_steered": 1.0,
+     "window_ratio": 0.333,
+     "outside_ratio": 0.727
+    },
+    "service_bay": {
+     "baseline_p50": [
+      19.0,
+      11.0,
+      24.0,
+      24.0,
+      23.0,
+      23.0,
+      21.0,
+      20.0,
+      11.0,
+      24.0,
+      23.0,
+      23.0,
+      23.0,
+      21.0
+     ],
+     "steered_p50": [
+      19.0,
+      12.0,
+      25.0,
+      24.0,
+      23.0,
+      23.0,
+      21.0,
+      21.0,
+      12.0,
+      24.0,
+      24.0,
+      24.0,
+      23.0,
+      22.0
+     ],
+     "window_baseline": 31.0,
+     "window_steered": 33.0,
+     "window_ratio": 1.065,
+     "outside_ratio": 1.019
+    }
+   },
+   "max_curve_delta_any_category": {
+    "target": "commuter_ebike",
+    "date": "2026-06-21",
+    "weekday": "Sun",
+    "unsteered": 5.0,
+    "steered": 10.0,
+    "pct": 100.0
+   },
+   "max_curve_delta": {
+    "target": "commuter_ebike",
+    "date": "2026-06-21",
+    "weekday": "Sun",
+    "unsteered": 5.0,
+    "steered": 10.0,
+    "units": 5.0,
+    "pct": 100.0
+   },
+   "main_target": "commuter_ebike",
+   "window_ratio": 1.4,
+   "outside_ratio": 0.975,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": true,
+   "verdict": "PASS"
+  },
+  {
+   "case": "promo_quantified_high_volume",
+   "repeat": 2,
+   "what": "a stated percentage on a HIGHER-volume series (Downtown commuter e-bikes, 5 to 17 a day)",
+   "branch": "B01_DOWNTOWN",
+   "note": "Spring commuter promo runs next Saturday and Sunday, June 20-21. The last two promo weekends lifted our commuter e-bike sales roughly 40%.",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "up",
+    "window": [
+     7,
+     8
+    ],
+    "targets": [
+     "commuter_ebike"
+    ],
+    "ratio": [
+     1.2,
+     1.6
+    ]
+   },
+   "translate_wall_ms": 93286,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": [],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 8401,
+   "total_completion_tokens": 8612,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 93.3,
+   "llm_ms": [
+    92967
+   ],
+   "completion_tokens": [
+    8612
+   ],
+   "prompt_tokens": [
+    20132
+   ],
+   "reasoning_chars": [
+    32562
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 29% of its recent level.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       7,
+       8
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      12.059999999999999
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B01_DOWNTOWN",
+     "ms": 92967,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 8612,
+      "prompt_tokens": 20132,
+      "total_tokens": 28744,
+      "prompt_tokens_details": {
+       "cached_tokens": 20128
+      }
+     },
+     "timings": {
+      "cache_n": 20128,
+      "prompt_n": 4,
+      "prompt_ms": 78.624,
+      "prompt_per_token_ms": 19.656,
+      "prompt_per_second": 50.87505087505088,
+      "predicted_n": 8612,
+      "predicted_ms": 92541.392,
+      "predicted_per_token_ms": 10.746880966206016,
+      "predicted_per_second": 93.05025366378754
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "commuter_ebike",
+        "statements": [
+         {
+          "sentence": "a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 29% of its recent level.",
+          "type": "level_shift",
+          "direction": "up",
+          "source": "text",
+          "confidence": "medium",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 7,
+             "end_step": 8,
+             "start_date": "2026-06-20",
+             "end_date": "2026-06-21"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": []
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"commuter_ebike\", \"statements\": [{\"sentence\": \"a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 29% of its recent level.\", \"type\": \"level_shift\", \"direction\": \"up\", \"source\": \"text\", \"confidence\": \"medium\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 7, \"end_step\": 8, \"start_date\": \"2026-06-20\", \"end_date\": \"2026-06-21\"}]}}]}],\"unplaced_events\":[]}"
+       },
+       "id": "JktkVFWDQcNfoHoyxNHBX7ekzk2PAgaZ"
+      }
+     ],
+     "reasoning": "We need translate. Need parse task. Columns commuter_ebike, gravel_road, service_bay. Source text says about series; manager note: \"Spring commuter promo runs next Saturday and Sunday, June 20-21. The last two promo weekends lifted our commuter e-bike sales roughly 40%.\"\n\nNeed determine dates. Context step index. Step list shows step 7 (Sat) = 2026-06-20, step 8 (Sun) = 2026-06-21. Forecast window starts step0 2026-06-13. So promo runs next Saturday and Sunday June 20-21, inside window at steps 7 and 8. This is a level_shift temporary? It says promo runs for two days, lifted commuter e-bike sales roughly 40%. Last two promo weekends lifted sales roughly 40%. This is asserted? Text: \"The last two promo weekends lifted ... roughly 40%.\" It describes past effect, not necessarily forecast? But source text likely from manager note about upcoming promo and historical effect. The event (promo) dated June20-21, direction for this series: usual effect of promo on commuter e-bike sales: up. They give size roughly 40% from last two promo weekends. Need decide statement. We need one event gets one statement. Promo two days: temporary level shift for 2 steps, or jump? \"level steps away for 1 to 3 steps and comes back\" = jump (decaying over those steps) or level_shift temporary. Since promo \"runs next Saturday and Sunday\", a two-day promotion likely sales lifted for both days. Could model as temporary level shift spanning steps 7-8. But \"lifted ... roughly 40%\" from last two promo weekends. Size: pct size = 40%? The recent level statistic 14; mean 10.3167. Need determine surface. The source says \"roughly 40%\" likely percentage above usual? \"lifted our commuter e-bike sales roughly 40%.\" Could be 40% increase. Need use recipe 5c: \"X% above/below usual (average)\": pct size P = X \u00d7 mean / recent level. But phrase \"lifted ... roughly 40%\" not explicitly \"above usual\", but likely 40% lift. Need maybe use mean and recent level: change = 40% of mean = 0.4 * 10.3167 = 4.1267; P = change / recent level 14 * 100 = 29.476 -> 29%? Need check if pct size allowed: recent level 14 > 2\u00d7std? std 4.612, 2*std=9.224, recent level 14 above yes. P must >=1. P=29%, whole percent from 10: \"29%\" (no decimal? whole percents from 10). Sentence quantity: \"with a height about 29% of its recent level.\" Wait type level_shift temporary. Template: \"a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 29% of its recent level.\" Need dates: start_step 7 date 2026-06-20, end_step 8 date 2026-06-21? For temporary shift spanning both days, end_step = last step in force = 8, M = 9 (old level back at step9). Return clause optional; no gradual return. Anchor span start 7 end 8 with dates.\n\nNeed consider if there is weekly cycle/seasonality? Text mentions \"last two promo weekends\" no. Column stats show dominant cycle for service_bay period7 swing 16.38. But text doesn't give cycle for columns? Dataset notes? User includes \"Dominant cycle: period 7 steps, swing 16.38\" under service_bay statistics. Does that count as source? It's in dataset notes / stats? The \"Per-column context statistics\" includes \"dominant cycle: period 7 steps, swing 16.38\" for service_bay. Could be a cycle known? The instructions: Sources are text and dataset notes, and own knowledge. Does per-column statistics count as dataset notes? It says source: text when text gives event/date/direction; \"both\" when text names event and knowledge supplies date/direction; \"world\" when event from knowledge; cycle: \"both\" when knowledge places highs and lows of a cycle they name, \"world\" when cycle itself comes from knowledge. The dominant cycle is not an event but a statistic. Is it a source? \"The range ... as a field on the forecast window gives them\" etc. The per-column context stats likely provided for sizing, not statements. But a cycle \"dominant cycle: period 7 steps\" maybe known cycle in dataset notes. However, no highs/lows given; period alone is a whole statement. But should we state a seasonality for service_bay because stats list dominant cycle? The source text doesn't mention. Dataset notes may include statistics? The prompt includes \"Per-column context statistics\", which may be considered dataset notes. But the instructions: \"The range of the forecast window itself, its lowest and highest value as a field on the forecast window gives them (a scenario, or a field that covers the forecast window by its label or the dataset's own description; also in other units that description converts...)\" This suggests dataset description/fields can be sources. But \"dominant cycle\" is a computed statistic, not necessarily an asserted cycle. It might not be a statement source. We need be cautious. Typically we only translate text and dataset notes, and stats are for size. The text about service_bay? About series says service_bay = service work orders closed. No cycle mentioned. The dominant cycle could be a cycle in data. But no source says highs/lows. A \"regular cycle\" source can be \"period alone\" if sources give it? Does the stat \"dominant cycle: period 7 steps, swing 16.38\" count as sources say cycle? Maybe yes? But the instructions for seasonality: \"when your SOURCES give it and do not say it stops, also when they say nothing about its highs and lows: the period alone is a whole statement.\" The stats list \"dominant cycle\" not a prose source. Could be considered dataset notes. But there is also \"normal level\" listed under service_bay; we can use as anchor but not a statement.\n\nNeed likely not state service_bay cycle because no text gives cycle, and stats are not \"source text\"? But the tool expects maybe statements only for events in text. User likely crafted with manager note only, so only commuter_ebike promo. Other columns no events. We should emit one entry for commuter_ebike only. But need consider \"next Saturday and Sunday, June 20-21.\" The text is written? No explicit writing date but context first forecast step 2026-06-13 (Sat). \"next Saturday and Sunday\" from writing date. If writing date maybe around June12? But they explicitly give June20-21. We use dates from step list. Fine.\n\nPotential issue: \"last two promo weekends lifted ... roughly 40%\" Could be past effect of promo weekends, not necessarily current promo? The manager note says \"Spring commuter promo runs next Saturday and Sunday, June 20-21. The last two promo weekends lifted our commuter e-bike sales roughly 40%.\" It implies this upcoming promo likely will lift sales by 40% based on past. Is this a forecast/projection by manager? Manager runs shop, source asserts upcoming promo and past effect. Does it state the upcoming promo will lift 40%? It says last two promo weekends lifted ... roughly 40%, not \"will lift\". But the current promo is same event; source gives direction and size from past. The rules: KEEP what sources say happens to THIS series when form expresses it. The event is promo runs June20-21. Direction: usual effect of promo on commuter e-bike sales (up), or past effect. Size: 40% lift. Is that an asserted event? \"The last two promo weekends lifted...\" is a past episode, not necessarily forecast. But they date past episodes? No dates. It might be background? The promo event is asserted to run next Sat/Sun. Its effect on this series: a promo lifts sales. The text gives a size from last two. Could state as temporary positive level shift at steps7-8 with size 40%. This seems intended.\n\nNeed compute size carefully. Options:\n- \"roughly 40%\" may be \"lifted sales roughly 40%\" meaning increase of 40% relative to recent level? The phrase \"lifted our commuter e-bike sales roughly 40%\" no \"above usual\". In 5c recipes: \"X% above / below usual (the average)\": pct size, P = X \u00d7 mean / recent level. But if \"lifted ... 40%\" could mean change = 40% of recent level directly? There is no exact recipe. 5a pct: size: P = change / recent level \u00d7 100, change from sources (\"20% ",
+     "reasoning_chars": 32562,
+     "content": "Hmm, the `per_variate` entry needs its `variate` filled in.",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [],
+     "reasoning_effort": "low",
+     "reasoning_tokens": 8401,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 475,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      16.0,
+      8.0,
+      12.0,
+      14.0,
+      14.0,
+      13.0,
+      11.0,
+      15.0,
+      5.0,
+      12.0,
+      14.0,
+      14.0,
+      15.0,
+      15.0
+     ],
+     "steered_p50": [
+      16.0,
+      8.0,
+      11.0,
+      13.0,
+      14.0,
+      14.0,
+      13.0,
+      18.0,
+      10.0,
+      11.0,
+      13.0,
+      14.0,
+      14.0,
+      13.0
+     ],
+     "window_baseline": 20.0,
+     "window_steered": 28.0,
+     "window_ratio": 1.4,
+     "outside_ratio": 0.975
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      2.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "steered_p50": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "window_baseline": 3.0,
+     "window_steered": 1.0,
+     "window_ratio": 0.333,
+     "outside_ratio": 0.727
+    },
+    "service_bay": {
+     "baseline_p50": [
+      19.0,
+      11.0,
+      24.0,
+      24.0,
+      23.0,
+      23.0,
+      21.0,
+      20.0,
+      11.0,
+      24.0,
+      23.0,
+      23.0,
+      23.0,
+      21.0
+     ],
+     "steered_p50": [
+      19.0,
+      12.0,
+      25.0,
+      24.0,
+      23.0,
+      23.0,
+      21.0,
+      21.0,
+      12.0,
+      24.0,
+      24.0,
+      24.0,
+      23.0,
+      22.0
+     ],
+     "window_baseline": 31.0,
+     "window_steered": 33.0,
+     "window_ratio": 1.065,
+     "outside_ratio": 1.019
+    }
+   },
+   "max_curve_delta_any_category": {
+    "target": "commuter_ebike",
+    "date": "2026-06-21",
+    "weekday": "Sun",
+    "unsteered": 5.0,
+    "steered": 10.0,
+    "pct": 100.0
+   },
+   "max_curve_delta": {
+    "target": "commuter_ebike",
+    "date": "2026-06-21",
+    "weekday": "Sun",
+    "unsteered": 5.0,
+    "steered": 10.0,
+    "units": 5.0,
+    "pct": 100.0
+   },
+   "main_target": "commuter_ebike",
+   "window_ratio": 1.4,
+   "outside_ratio": 0.975,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": true,
+   "verdict": "PASS"
+  },
+  {
+   "case": "promo_quantified_high_volume",
+   "repeat": 3,
+   "what": "a stated percentage on a HIGHER-volume series (Downtown commuter e-bikes, 5 to 17 a day)",
+   "branch": "B01_DOWNTOWN",
+   "note": "Spring commuter promo runs next Saturday and Sunday, June 20-21. The last two promo weekends lifted our commuter e-bike sales roughly 40%.",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "up",
+    "window": [
+     7,
+     8
+    ],
+    "targets": [
+     "commuter_ebike"
+    ],
+    "ratio": [
+     1.2,
+     1.6
+    ]
+   },
+   "translate_wall_ms": 4242,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": null,
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 145,
+   "total_completion_tokens": 323,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 4.2,
+   "llm_ms": [
+    3889
+   ],
+   "completion_tokens": [
+    323
+   ],
+   "prompt_tokens": [
+    20132
+   ],
+   "reasoning_chars": [
+    391
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 29% of its recent level.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       7,
+       8
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      12.059999999999999
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B01_DOWNTOWN",
+     "ms": 3889,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 323,
+      "prompt_tokens": 20132,
+      "total_tokens": 20455,
+      "prompt_tokens_details": {
+       "cached_tokens": 20128
+      }
+     },
+     "timings": {
+      "cache_n": 20128,
+      "prompt_n": 4,
+      "prompt_ms": 112.403,
+      "prompt_per_token_ms": 28.10075,
+      "prompt_per_second": 35.58623880145547,
+      "predicted_n": 323,
+      "predicted_ms": 3434.171,
+      "predicted_per_token_ms": 10.665127329192545,
+      "predicted_per_second": 93.7635312860076
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "commuter_ebike",
+        "statements": [
+         {
+          "sentence": "a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 29% of its recent level.",
+          "type": "level_shift",
+          "direction": "up",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 7,
+             "end_step": 8,
+             "start_date": "2026-06-20",
+             "end_date": "2026-06-21"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"commuter_ebike\", \"statements\": [{\"sentence\": \"a temporary positive level shift, occurring at 7 steps into the forecast window, returning to the previous baseline 9 steps into the forecast window, with a height about 29% of its recent level.\", \"type\": \"level_shift\", \"direction\": \"up\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 7, \"end_step\": 8, \"start_date\": \"2026-06-20\", \"end_date\": \"2026-06-21\"}]}}]}]}"
+       },
+       "id": "peiFdeHHDcofwgVSUD3EmgUWjNyYV9Xc"
+      }
+     ],
+     "reasoning": "Claim: promo June 20-21 (steps 7-8) lifts commuter_ebike ~40% \u2192 temporary level_shift, 2 steps \u2192 level_shift TEMPORARY (or jump). 2 steps \u2192 level_shift temporary allowed.\n\nDIR commuter_ebike: up. SIZE: pct size = 40% \u00d7 mean 10.32 = 4.13; /recent level 14 = 29%. Recent level 14 > 2\u00d7std 9.2, P=29 \u22651 ok.\n\ngravel_road, service_bay: no claims \u2192 omit.\n\nWeekend cycle? Text doesn't mention. Drop.",
+     "reasoning_chars": 391,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": null,
+     "reasoning_effort": "low",
+     "reasoning_tokens": 145,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 495,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      16.0,
+      8.0,
+      12.0,
+      14.0,
+      14.0,
+      13.0,
+      11.0,
+      15.0,
+      5.0,
+      12.0,
+      14.0,
+      14.0,
+      15.0,
+      15.0
+     ],
+     "steered_p50": [
+      16.0,
+      8.0,
+      11.0,
+      13.0,
+      14.0,
+      14.0,
+      13.0,
+      18.0,
+      10.0,
+      11.0,
+      13.0,
+      14.0,
+      14.0,
+      13.0
+     ],
+     "window_baseline": 20.0,
+     "window_steered": 28.0,
+     "window_ratio": 1.4,
+     "outside_ratio": 0.975
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      2.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "steered_p50": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "window_baseline": 3.0,
+     "window_steered": 1.0,
+     "window_ratio": 0.333,
+     "outside_ratio": 0.727
+    },
+    "service_bay": {
+     "baseline_p50": [
+      19.0,
+      11.0,
+      24.0,
+      24.0,
+      23.0,
+      23.0,
+      21.0,
+      20.0,
+      11.0,
+      24.0,
+      23.0,
+      23.0,
+      23.0,
+      21.0
+     ],
+     "steered_p50": [
+      19.0,
+      12.0,
+      25.0,
+      24.0,
+      23.0,
+      23.0,
+      21.0,
+      21.0,
+      12.0,
+      24.0,
+      24.0,
+      24.0,
+      23.0,
+      22.0
+     ],
+     "window_baseline": 31.0,
+     "window_steered": 33.0,
+     "window_ratio": 1.065,
+     "outside_ratio": 1.019
+    }
+   },
+   "max_curve_delta_any_category": {
+    "target": "commuter_ebike",
+    "date": "2026-06-21",
+    "weekday": "Sun",
+    "unsteered": 5.0,
+    "steered": 10.0,
+    "pct": 100.0
+   },
+   "max_curve_delta": {
+    "target": "commuter_ebike",
+    "date": "2026-06-21",
+    "weekday": "Sun",
+    "unsteered": 5.0,
+    "steered": 10.0,
+    "units": 5.0,
+    "pct": 100.0
+   },
+   "main_target": "commuter_ebike",
+   "window_ratio": 1.4,
+   "outside_ratio": 0.975,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": true,
+   "verdict": "PASS"
+  }
+ ]
+}

@@ -1,0 +1,8436 @@
+{
+ "preset": "whiteboard",
+ "state": {
+  "sim_date": "2026-06-15",
+  "weekday": "Mon",
+  "day_number": 183,
+  "label": "Day 183 - Mon, Jun 15",
+  "branches": [
+   {
+    "branch_id": "B01_DOWNTOWN",
+    "name": "Downtown Flagship",
+    "region": "city",
+    "mechanic_capacity": 26,
+    "target_safety_stock": {
+     "commuter_ebike": 40,
+     "gravel_road": 6
+    }
+   },
+   {
+    "branch_id": "B02_TRAILHEAD",
+    "name": "Trailhead Outpost",
+    "region": "foothills",
+    "mechanic_capacity": 18,
+    "target_safety_stock": {
+     "commuter_ebike": 12,
+     "gravel_road": 14
+    }
+   },
+   {
+    "branch_id": "B03_SUBURBIA",
+    "name": "Eastside Family",
+    "region": "suburb",
+    "mechanic_capacity": 20,
+    "target_safety_stock": {
+     "commuter_ebike": 22,
+     "gravel_road": 5
+    }
+   },
+   {
+    "branch_id": "B04_COASTAL",
+    "name": "Harbor & Path",
+    "region": "coast",
+    "mechanic_capacity": 16,
+    "target_safety_stock": {
+     "commuter_ebike": 30,
+     "gravel_road": 4
+    }
+   }
+  ],
+  "categories": [
+   {
+    "id": "commuter_ebike",
+    "label": "Commuter E-Bikes"
+   },
+   {
+    "id": "gravel_road",
+    "label": "Gravel & Road"
+   },
+   {
+    "id": "service_bay",
+    "label": "Service Bay"
+   }
+  ],
+  "presets": [
+   "normal",
+   "chaos",
+   "steering",
+   "promo",
+   "whiteboard"
+  ],
+  "running": false,
+  "gpus": [
+   {
+    "gpu": 0,
+    "used_mib": 11401,
+    "total_mib": 24576,
+    "util_pct": 0
+   },
+   {
+    "gpu": 1,
+    "used_mib": 22977,
+    "total_mib": 24576,
+    "util_pct": 0
+   }
+  ],
+  "last_run": {
+   "run_id": "f3a8bad6a8",
+   "sim_date": "2026-06-15",
+   "day_number": 183,
+   "preset": "whiteboard",
+   "total_ms": 47178,
+   "stages": {
+    "feed": {
+     "ms": 261,
+     "messages": 4
+    },
+    "parse": {
+     "ms": 22739,
+     "calls": 5,
+     "per_call_ms": [
+      4641,
+      3892,
+      5534,
+      4419,
+      3827
+     ],
+     "output_tokens": 895,
+     "second_reads": []
+    },
+    "guard": {
+     "ms": 197,
+     "alerts": 0
+    },
+    "translate": {
+     "ms": 11200,
+     "notes": 3,
+     "branches": 2,
+     "llm_calls": 1,
+     "cached": 2,
+     "effort": "low",
+     "thinking_budget_tokens": 2000,
+     "statements": 5,
+     "failures": {},
+     "items": {
+      "B01_DOWNTOWN": {
+       "attempts": 1,
+       "retries": 0,
+       "kept_statements": 3,
+       "dropped_statements": 0,
+       "ms": 0,
+       "reasoning_tokens": 1483,
+       "errors": [],
+       "cached": true,
+       "notes": 1,
+       "fell_back_to_unsteered": false
+      },
+      "B02_TRAILHEAD": {
+       "attempts": 2,
+       "retries": 0,
+       "kept_statements": 2,
+       "dropped_statements": 0,
+       "ms": 11060,
+       "reasoning_tokens": 1350,
+       "errors": [],
+       "cached": false,
+       "notes": 2,
+       "fell_back_to_unsteered": false
+      }
+     },
+     "direction_retries": 0,
+     "direction_rejections": 0,
+     "llm_ms": [
+      0,
+      0,
+      11060
+     ]
+    },
+    "forecast": {
+     "ms": 2885,
+     "chronos_ms": {
+      "baseline": 669,
+      "steered": 352,
+      "baseline_no_cross_learning": 517,
+      "sum14": 267,
+      "max7": 273,
+      "backtest": 519
+     },
+     "anomalies": 0,
+     "steered": true,
+     "vram": {
+      "allocated_mib": 4073,
+      "reserved_mib": 4288,
+      "peak_mib": 4155,
+      "gpu": "NVIDIA GeForce RTX 3090"
+     }
+    },
+    "brief": {
+     "ms": 8770,
+     "llm_ms": 8749,
+     "unverified_numbers": [],
+     "count_problems": [],
+     "attempts": 1,
+     "output_tokens": 631
+    }
+   },
+   "feed": [
+    {
+     "branch_id": "B01_DOWNTOWN",
+     "pos": {
+      "branch_id": "B01_DOWNTOWN",
+      "business_date": "2026-06-15",
+      "source": "pos_export_v2",
+      "units": {
+       "commuter_ebike": 11,
+       "gravel_road": 3,
+       "service_bay": 26
+      },
+      "revenue_usd": 40020.0
+     },
+     "note": "Mon close at Downtown. Steady walk-in traffic, nothing unusual to flag. Two test rides booked for tomorrow.",
+     "image": null,
+     "parsed": {
+      "has_sales_figure": true,
+      "reported_units": {
+       "commuter_ebike": 11,
+       "gravel_road": 3,
+       "service_bay": 26
+      },
+      "reported_revenue_usd": 40020.0,
+      "numbers_source": "pos_export",
+      "explains_todays_numbers": "Steady walk-in traffic; nothing unusual flagged.",
+      "event_detected": false,
+      "event_summary": null,
+      "event_start_date": null,
+      "event_end_date": null,
+      "expected_direction": "none",
+      "affected_categories": [],
+      "other_notes": "Two test rides booked for tomorrow (2026-06-16); no sales figures provided in manager message."
+     },
+     "whiteboard": null,
+     "status": "ACCEPTED",
+     "numbers_source": "pos_export",
+     "parse_reads": {
+      "reads": 1,
+      "first_read_problems": [],
+      "used": "first"
+     }
+    },
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "pos": {
+      "branch_id": "B02_TRAILHEAD",
+      "business_date": "2026-06-15",
+      "source": "pos_export_v2",
+      "units": {
+       "commuter_ebike": 1,
+       "gravel_road": 2,
+       "service_bay": 14
+      },
+      "revenue_usd": 11480.0
+     },
+     "note": "Trailhead Mon wrap, numbers in the export. Supplier update is on the whiteboard, photo attached.",
+     "image": "D:\\chronos3_trial\\pacific_trail_poc\\sample_assets\\whiteboard_delay.jpg",
+     "parsed": {
+      "has_sales_figure": true,
+      "reported_units": {
+       "commuter_ebike": 1,
+       "gravel_road": 2,
+       "service_bay": 14
+      },
+      "reported_revenue_usd": 11480.0,
+      "numbers_source": "pos_export",
+      "explains_todays_numbers": "No explanation given. The manager says 'numbers in the export' and references a supplier update on the whiteboard with a photo attached, but no details of that update are provided in the message text.",
+      "event_detected": false,
+      "event_summary": "No future event mentioned in the manager's message.",
+      "event_start_date": null,
+      "event_end_date": null,
+      "expected_direction": "none",
+      "affected_categories": [],
+      "other_notes": "Manager references a supplier update (whiteboard photo) but its content is not described in the message text, so nothing can be extracted from it."
+     },
+     "whiteboard": {
+      "transcription": "TRAILHEAD - SUPPLIER BOARD\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n- call Reyes re: ETA",
+      "constraint_detected": true,
+      "constraint_summary": "Delayed Shimano brake shipment (5 days) leaves 0 gravel builds available until Monday.",
+      "affected_categories": [
+       "gravel_road"
+      ],
+      "expected_direction": "none",
+      "duration_days": 5,
+      "ends_on_weekday": "Monday"
+     },
+     "status": "EVENT_DETECTED",
+     "numbers_source": "pos_export",
+     "parse_reads": {
+      "reads": 1,
+      "first_read_problems": [],
+      "used": "first"
+     }
+    },
+    {
+     "branch_id": "B03_SUBURBIA",
+     "pos": null,
+     "note": "fwd: eastside closeout\n\nHi all, Eastside Mon numbers before I lock up: 9 commuter e-bikes out the door, 0 gravel/road builds, and the service bay closed 16 work orders. Till came to $22,670.00. Swept the showroom and reset the kids' helmet rack. Normal week ahead.\n\n-- \nDana R.\nStore Manager, Eastside Family\nPacific Trail Cycles | \"Every ride starts here\"",
+     "image": null,
+     "parsed": {
+      "has_sales_figure": true,
+      "reported_units": {
+       "commuter_ebike": 9,
+       "gravel_road": 0,
+       "service_bay": 16
+      },
+      "reported_revenue_usd": 22670.0,
+      "numbers_source": "message_text",
+      "explains_todays_numbers": null,
+      "event_detected": false,
+      "event_summary": null,
+      "event_start_date": null,
+      "event_end_date": null,
+      "expected_direction": "none",
+      "affected_categories": [],
+      "other_notes": "The manager message is from a different branch (Eastside Family) than the POS export branch (B03_SUBURBIA). The message was forwarded under the subject line 'fwd: eastside closeout.' The sales figures in the message pertain to Eastside, not necessarily B03_SUBURBIA. No POS export was received for B03_SUBURBIA. No future events were announced; the manager stated 'Normal week ahead.'"
+     },
+     "whiteboard": null,
+     "status": "ACCEPTED",
+     "numbers_source": "message_text",
+     "parse_reads": {
+      "reads": 1,
+      "first_read_problems": [],
+      "used": "first"
+     }
+    },
+    {
+     "branch_id": "B04_COASTAL",
+     "pos": {
+      "branch_id": "B04_COASTAL",
+      "business_date": "2026-06-15",
+      "source": "pos_export_v2",
+      "units": {
+       "commuter_ebike": 2,
+       "gravel_road": 0,
+       "service_bay": 10
+      },
+      "revenue_usd": 5650.0
+     },
+     "note": "Harbor & Path Mon. Breezy on the path, rentals were steady. Nothing to report.",
+     "image": null,
+     "parsed": {
+      "has_sales_figure": true,
+      "reported_units": {
+       "commuter_ebike": 2,
+       "gravel_road": 0,
+       "service_bay": 10
+      },
+      "reported_revenue_usd": 5650.0,
+      "numbers_source": "pos_export",
+      "explains_todays_numbers": "Nothing specific \u2014 manager says breezy on the path, rentals steady, nothing to report.",
+      "event_detected": false,
+      "event_summary": null,
+      "event_start_date": null,
+      "event_end_date": null,
+      "expected_direction": "none",
+      "affected_categories": [],
+      "other_notes": "Manager mentions rentals were steady but no rental figures are included in the POS export or the message."
+     },
+     "whiteboard": null,
+     "status": "ACCEPTED",
+     "numbers_source": "pos_export",
+     "parse_reads": {
+      "reads": 1,
+      "first_read_problems": [],
+      "used": "first"
+     }
+    }
+   ],
+   "alerts": [],
+   "anomalies": [],
+   "announced_events_played_out": [],
+   "false_alarms_prevented": [],
+   "notes": {
+    "B01_DOWNTOWN": "Sun close at Downtown, numbers are in the POS export. Heads up for planning: Street fair closes our main parking lot next Tuesday through Thursday. On past street-fair days we did about half our usual business. Back to normal on Friday.\n[Note received Sunday 2026-06-14. Dates worked out on arrival: Tuesday 2026-06-16 through Thursday 2026-06-18.]",
+    "B02_TRAILHEAD": "Trailhead Sun wrap, numbers in the export. Planning note: Factory gravel demo fleet arrives Saturday morning for our 2-day spring ride event. Last two demo weekends lifted our gravel sales roughly 50-60%.\n[Note received Sunday 2026-06-14. Dates worked out on arrival: Saturday 2026-06-20 through Sunday 2026-06-21.]\nShop whiteboard: TRAILHEAD - SUPPLIER BOARD\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n- call Reyes re: ETA\n[Note received Monday 2026-06-15. Dates worked out on arrival: Tuesday 2026-06-16 through Sunday 2026-06-21.]"
+   },
+   "statements": {
+    "B01_DOWNTOWN": [
+     {
+      "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 37% of its recent level.",
+      "type": "level_shift",
+      "variate": "commuter_ebike",
+      "episodes": [
+       [
+        0,
+        2
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [
+       2.8200000000000003
+      ],
+      "floor": null,
+      "ceiling": null
+     },
+     {
+      "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 0.08 of the context range.",
+      "type": "level_shift",
+      "variate": "gravel_road",
+      "episodes": [
+       [
+        0,
+        2
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [],
+      "floor": null,
+      "ceiling": null
+     },
+     {
+      "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 37% of its recent level.",
+      "type": "level_shift",
+      "variate": "service_bay",
+      "episodes": [
+       [
+        0,
+        2
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [
+       1.6750000000000007
+      ],
+      "floor": null,
+      "ceiling": null
+     }
+    ],
+    "B02_TRAILHEAD": [
+     {
+      "sentence": "a temporary positive level shift, occurring at 4 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.13 of the context range.",
+      "type": "level_shift",
+      "variate": "gravel_road",
+      "episodes": [
+       [
+        4,
+        5
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [],
+      "floor": null,
+      "ceiling": null
+     },
+     {
+      "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with values at exactly 0 while it lasts.",
+      "type": "level_shift",
+      "variate": "gravel_road",
+      "episodes": [
+       [
+        0,
+        5
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [
+       0.0
+      ],
+      "floor": null,
+      "ceiling": null
+     }
+    ]
+   },
+   "steering": [
+    {
+     "branch_id": "B01_DOWNTOWN",
+     "category": "commuter_ebike",
+     "baseline_p50_sum_14d": 172.0,
+     "steered_p50_sum_14d": 160.0,
+     "delta_pct": -7.0,
+     "days_changed": [
+      {
+       "date": "2026-06-16",
+       "baseline_p50": 13.0,
+       "steered_p50": 9.0
+      },
+      {
+       "date": "2026-06-17",
+       "baseline_p50": 13.0,
+       "steered_p50": 9.0
+      },
+      {
+       "date": "2026-06-18",
+       "baseline_p50": 13.0,
+       "steered_p50": 9.0
+      },
+      {
+       "date": "2026-06-19",
+       "baseline_p50": 12.0,
+       "steered_p50": 13.0
+      },
+      {
+       "date": "2026-06-22",
+       "baseline_p50": 11.0,
+       "steered_p50": 10.0
+      },
+      {
+       "date": "2026-06-25",
+       "baseline_p50": 14.0,
+       "steered_p50": 13.0
+      },
+      {
+       "date": "2026-06-27",
+       "baseline_p50": 15.0,
+       "steered_p50": 16.0
+      }
+     ]
+    },
+    {
+     "branch_id": "B01_DOWNTOWN",
+     "category": "gravel_road",
+     "baseline_p50_sum_14d": 13.0,
+     "steered_p50_sum_14d": 9.0,
+     "delta_pct": -30.8,
+     "days_changed": [
+      {
+       "date": "2026-06-16",
+       "baseline_p50": 1.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-17",
+       "baseline_p50": 1.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-18",
+       "baseline_p50": 1.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-27",
+       "baseline_p50": 2.0,
+       "steered_p50": 1.0
+      }
+     ]
+    },
+    {
+     "branch_id": "B01_DOWNTOWN",
+     "category": "service_bay",
+     "baseline_p50_sum_14d": 287.0,
+     "steered_p50_sum_14d": 264.0,
+     "delta_pct": -8.0,
+     "days_changed": [
+      {
+       "date": "2026-06-16",
+       "baseline_p50": 23.0,
+       "steered_p50": 16.0
+      },
+      {
+       "date": "2026-06-17",
+       "baseline_p50": 23.0,
+       "steered_p50": 15.0
+      },
+      {
+       "date": "2026-06-18",
+       "baseline_p50": 22.0,
+       "steered_p50": 16.0
+      },
+      {
+       "date": "2026-06-19",
+       "baseline_p50": 21.0,
+       "steered_p50": 20.0
+      },
+      {
+       "date": "2026-06-22",
+       "baseline_p50": 24.0,
+       "steered_p50": 25.0
+      },
+      {
+       "date": "2026-06-23",
+       "baseline_p50": 24.0,
+       "steered_p50": 23.0
+      },
+      {
+       "date": "2026-06-26",
+       "baseline_p50": 21.0,
+       "steered_p50": 20.0
+      },
+      {
+       "date": "2026-06-28",
+       "baseline_p50": 11.0,
+       "steered_p50": 10.0
+      },
+      {
+       "date": "2026-06-29",
+       "baseline_p50": 24.0,
+       "steered_p50": 25.0
+      }
+     ]
+    },
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "category": "commuter_ebike",
+     "baseline_p50_sum_14d": 53.0,
+     "steered_p50_sum_14d": 52.0,
+     "delta_pct": -1.9,
+     "days_changed": [
+      {
+       "date": "2026-06-18",
+       "baseline_p50": 3.0,
+       "steered_p50": 4.0
+      },
+      {
+       "date": "2026-06-20",
+       "baseline_p50": 6.0,
+       "steered_p50": 5.0
+      },
+      {
+       "date": "2026-06-21",
+       "baseline_p50": 5.0,
+       "steered_p50": 4.0
+      },
+      {
+       "date": "2026-06-25",
+       "baseline_p50": 3.0,
+       "steered_p50": 4.0
+      },
+      {
+       "date": "2026-06-27",
+       "baseline_p50": 6.0,
+       "steered_p50": 5.0
+      }
+     ]
+    },
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "category": "gravel_road",
+     "baseline_p50_sum_14d": 37.0,
+     "steered_p50_sum_14d": 19.0,
+     "delta_pct": -48.6,
+     "days_changed": [
+      {
+       "date": "2026-06-16",
+       "baseline_p50": 1.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-17",
+       "baseline_p50": 1.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-18",
+       "baseline_p50": 2.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-19",
+       "baseline_p50": 3.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-20",
+       "baseline_p50": 5.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-21",
+       "baseline_p50": 4.0,
+       "steered_p50": 0.0
+      },
+      {
+       "date": "2026-06-22",
+       "baseline_p50": 1.0,
+       "steered_p50": 2.0
+      },
+      {
+       "date": "2026-06-26",
+       "baseline_p50": 4.0,
+       "steered_p50": 3.0
+      },
+      {
+       "date": "2026-06-27",
+       "baseline_p50": 5.0,
+       "steered_p50": 4.0
+      },
+      {
+       "date": "2026-06-28",
+       "baseline_p50": 5.0,
+       "steered_p50": 4.0
+      }
+     ]
+    },
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "category": "service_bay",
+     "baseline_p50_sum_14d": 183.0,
+     "steered_p50_sum_14d": 188.0,
+     "delta_pct": 2.7,
+     "days_changed": [
+      {
+       "date": "2026-06-16",
+       "baseline_p50": 10.0,
+       "steered_p50": 11.0
+      },
+      {
+       "date": "2026-06-18",
+       "baseline_p50": 12.0,
+       "steered_p50": 13.0
+      },
+      {
+       "date": "2026-06-23",
+       "baseline_p50": 10.0,
+       "steered_p50": 11.0
+      },
+      {
+       "date": "2026-06-24",
+       "baseline_p50": 9.0,
+       "steered_p50": 10.0
+      },
+      {
+       "date": "2026-06-25",
+       "baseline_p50": 12.0,
+       "steered_p50": 13.0
+      }
+     ]
+    }
+   ],
+   "reorder": {
+    "B01_DOWNTOWN": {
+     "commuter_ebike": {
+      "demand_14d_p50": 194.0,
+      "demand_14d_p90": 241.0,
+      "stock_on_hand": 260,
+      "decision": "HOLD"
+     },
+     "gravel_road": {
+      "demand_14d_p50": 16.0,
+      "demand_14d_p90": 27.0,
+      "stock_on_hand": 30,
+      "decision": "HOLD"
+     }
+    },
+    "B02_TRAILHEAD": {
+     "commuter_ebike": {
+      "demand_14d_p50": 60.0,
+      "demand_14d_p90": 83.0,
+      "stock_on_hand": 70,
+      "decision": "REORDER NOW"
+     },
+     "gravel_road": {
+      "demand_14d_p50": 45.0,
+      "demand_14d_p90": 66.0,
+      "stock_on_hand": 38,
+      "decision": "REORDER NOW"
+     }
+    },
+    "B03_SUBURBIA": {
+     "commuter_ebike": {
+      "demand_14d_p50": 109.0,
+      "demand_14d_p90": 145.0,
+      "stock_on_hand": 85,
+      "decision": "REORDER NOW"
+     },
+     "gravel_road": {
+      "demand_14d_p50": 14.0,
+      "demand_14d_p90": 23.0,
+      "stock_on_hand": 28,
+      "decision": "HOLD"
+     }
+    },
+    "B04_COASTAL": {
+     "commuter_ebike": {
+      "demand_14d_p50": 146.0,
+      "demand_14d_p90": 185.0,
+      "stock_on_hand": 150,
+      "decision": "REORDER NOW"
+     },
+     "gravel_road": {
+      "demand_14d_p50": 10.0,
+      "demand_14d_p90": 18.0,
+      "stock_on_hand": 12,
+      "decision": "REORDER NOW"
+     }
+    }
+   },
+   "staffing": {
+    "B01_DOWNTOWN": {
+     "peak_day_work_orders_p50": 28.0,
+     "peak_day_work_orders_p90": 32.0,
+     "mechanic_capacity": 26,
+     "over_capacity": true
+    },
+    "B02_TRAILHEAD": {
+     "peak_day_work_orders_p50": 19.0,
+     "peak_day_work_orders_p90": 22.0,
+     "mechanic_capacity": 18,
+     "over_capacity": true
+    },
+    "B03_SUBURBIA": {
+     "peak_day_work_orders_p50": 19.0,
+     "peak_day_work_orders_p90": 24.0,
+     "mechanic_capacity": 20,
+     "over_capacity": false
+    },
+    "B04_COASTAL": {
+     "peak_day_work_orders_p50": 15.0,
+     "peak_day_work_orders_p90": 19.0,
+     "mechanic_capacity": 16,
+     "over_capacity": false
+    }
+   },
+   "translation_report": {
+    "B01_DOWNTOWN": {
+     "attempts": 1,
+     "retries": 0,
+     "kept_statements": 3,
+     "dropped_statements": 0,
+     "ms": 0,
+     "reasoning_tokens": 1483,
+     "errors": [],
+     "cached": true,
+     "notes": 1,
+     "fell_back_to_unsteered": false
+    },
+    "B02_TRAILHEAD": {
+     "attempts": 2,
+     "retries": 0,
+     "kept_statements": 2,
+     "dropped_statements": 0,
+     "ms": 11060,
+     "reasoning_tokens": 1350,
+     "errors": [],
+     "cached": false,
+     "notes": 2,
+     "fell_back_to_unsteered": false
+    }
+   },
+   "translation_notes": [
+    {
+     "note_id": 1,
+     "branch_id": "B01_DOWNTOWN",
+     "source": "manager_note",
+     "note": "Sun close at Downtown, numbers are in the POS export. Heads up for planning: Street fair closes our main parking lot next Tuesday through Thursday. On past street-fair days we did about half our usual business. Back to normal on Friday.",
+     "attempts": 1,
+     "retries": 0,
+     "kept_statements": 3,
+     "dropped_statements": 0,
+     "reasoning_tokens": 1483,
+     "errors": [],
+     "cached": true,
+     "ms": 0,
+     "carried_forward": {
+      "shift_days": 1,
+      "statements_past_and_dropped": 0,
+      "translated_on": "2026-06-14"
+     },
+     "direction_check": null,
+     "note_direction": "down",
+     "fell_back_to_unsteered": false,
+     "statements": [
+      {
+       "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 37% of its recent level.",
+       "type": "level_shift",
+       "variate": "commuter_ebike",
+       "episodes": [
+        [
+         0,
+         2
+        ]
+       ],
+       "period_steps": null,
+       "lows": [],
+       "value_hints": [
+        2.8200000000000003
+       ],
+       "floor": null,
+       "ceiling": null
+      },
+      {
+       "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 0.08 of the context range.",
+       "type": "level_shift",
+       "variate": "gravel_road",
+       "episodes": [
+        [
+         0,
+         2
+        ]
+       ],
+       "period_steps": null,
+       "lows": [],
+       "value_hints": [],
+       "floor": null,
+       "ceiling": null
+      },
+      {
+       "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 37% of its recent level.",
+       "type": "level_shift",
+       "variate": "service_bay",
+       "episodes": [
+        [
+         0,
+         2
+        ]
+       ],
+       "period_steps": null,
+       "lows": [],
+       "value_hints": [
+        1.6750000000000007
+       ],
+       "floor": null,
+       "ceiling": null
+      }
+     ]
+    },
+    {
+     "note_id": 2,
+     "branch_id": "B02_TRAILHEAD",
+     "source": "manager_note",
+     "note": "Trailhead Sun wrap, numbers in the export. Planning note: Factory gravel demo fleet arrives Saturday morning for our 2-day spring ride event. Last two demo weekends lifted our gravel sales roughly 50-60%.",
+     "attempts": 1,
+     "retries": 0,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "reasoning_tokens": 729,
+     "errors": [],
+     "cached": true,
+     "ms": 0,
+     "carried_forward": {
+      "shift_days": 1,
+      "statements_past_and_dropped": 0,
+      "translated_on": "2026-06-14"
+     },
+     "direction_check": null,
+     "note_direction": "up",
+     "fell_back_to_unsteered": false,
+     "statements": [
+      {
+       "sentence": "a temporary positive level shift, occurring at 4 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.13 of the context range.",
+       "type": "level_shift",
+       "variate": "gravel_road",
+       "episodes": [
+        [
+         4,
+         5
+        ]
+       ],
+       "period_steps": null,
+       "lows": [],
+       "value_hints": [],
+       "floor": null,
+       "ceiling": null
+      }
+     ]
+    },
+    {
+     "note_id": 3,
+     "branch_id": "B02_TRAILHEAD",
+     "source": "whiteboard_photo",
+     "note": "Shop whiteboard: TRAILHEAD - SUPPLIER BOARD\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n- call Reyes re: ETA",
+     "attempts": 1,
+     "retries": 0,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "reasoning_tokens": 621,
+     "errors": [],
+     "cached": false,
+     "ms": 11060,
+     "carried_forward": null,
+     "direction_check": null,
+     "note_direction": "none",
+     "fell_back_to_unsteered": false,
+     "statements": [
+      {
+       "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with values at exactly 0 while it lasts.",
+       "type": "level_shift",
+       "variate": "gravel_road",
+       "episodes": [
+        [
+         0,
+         5
+        ]
+       ],
+       "period_steps": null,
+       "lows": [],
+       "value_hints": [
+        0.0
+       ],
+       "floor": null,
+       "ceiling": null
+      }
+     ]
+    }
+   ],
+   "aggregates_use_text": false,
+   "aggregates_note": "Chronos-3's sum/max aggregation does not accept text (library limit), so the reorder and peak figures come from the numbers-only forecast.",
+   "brief": {
+    "headline": "Monday 2026-06-15: 5 reorder flags across 3 shops; 2 shops over mechanic capacity on the peak day; 3 event notes steering the forecast. Downtown Flagship faces a 3-day street-fair traffic drop starting tomorrow while running 2 mechanic slots over capacity, and Trailhead Outpost's Shimano brake shipment is delayed 5 days just before a demo event that historically lifts gravel sales 50-60%.",
+    "headline_facts": "Monday 2026-06-15: 5 reorder flags across 3 shops; 2 shops over mechanic capacity on the peak day; 3 event notes steering the forecast.",
+    "commentary": "Downtown Flagship faces a 3-day street-fair traffic drop starting tomorrow while running 2 mechanic slots over capacity, and Trailhead Outpost's Shimano brake shipment is delayed 5 days just before a demo event that historically lifts gravel sales 50-60%.",
+    "alerts": [],
+    "alerts_written_by": "python",
+    "actions": [
+     {
+      "text": "Add a mechanic shift at Downtown Flagship: peak-day work orders of 32 against a mechanic capacity of 26, a gap of 6; also add a shift at Trailhead Outpost where peak-day work orders of 22 exceed mechanic capacity of 18.",
+      "branch_id": "B01_DOWNTOWN",
+      "cites": [
+       "staffing.B01_DOWNTOWN",
+       "staffing.B02_TRAILHEAD"
+      ]
+     },
+     {
+      "text": "Reorder commuter e-bikes at Trailhead Outpost (70 on hand vs expected demand of 60 at p50, 83 at p90), Eastside Family (85 on hand vs expected demand of 109 at p50, 145 at p90), and Harbor & Path (150 on hand vs expected demand of 146 at p50, 185 at p90).",
+      "branch_id": "B02_TRAILHEAD",
+      "cites": [
+       "reorder.B02_TRAILHEAD.commuter_ebike",
+       "reorder.B03_SUBURBIA.commuter_ebike",
+       "reorder.B04_COASTAL.commuter_ebike"
+      ]
+     },
+     {
+      "text": "Reorder gravel road stock at Trailhead Outpost (38 on hand vs expected demand of 45 at p50, 66 at p90) and Harbor & Path (12 on hand vs expected demand of 10 at p50, 18 at p90); at Trailhead Outpost the Shimano brake shipment is delayed 5 days with 0 gravel builds available, so call Reyes for ETA before the spring ride demo event arriving Saturday.",
+      "branch_id": "B02_TRAILHEAD",
+      "cites": [
+       "reorder.B02_TRAILHEAD.gravel_road",
+       "reorder.B04_COASTAL.gravel_road"
+      ]
+     },
+     {
+      "text": "Shift a mechanic from Eastside Family (under capacity at 19 peak-day work orders vs 20 mechanic capacity) to cover the gap at Trailhead Outpost, where 22 peak-day work orders exceed 18 mechanic capacity.",
+      "branch_id": "B03_SUBURBIA",
+      "cites": [
+       "staffing.B02_TRAILHEAD",
+       "staffing.B03_SUBURBIA"
+      ]
+     }
+    ]
+   },
+   "unverified_numbers": [],
+   "count_problems": [],
+   "truth": {
+    "units": {
+     "B01_DOWNTOWN|commuter_ebike": 11,
+     "B01_DOWNTOWN|gravel_road": 3,
+     "B01_DOWNTOWN|service_bay": 26,
+     "B02_TRAILHEAD|commuter_ebike": 1,
+     "B02_TRAILHEAD|gravel_road": 2,
+     "B02_TRAILHEAD|service_bay": 14,
+     "B03_SUBURBIA|commuter_ebike": 9,
+     "B03_SUBURBIA|gravel_road": 0,
+     "B03_SUBURBIA|service_bay": 16,
+     "B04_COASTAL|commuter_ebike": 2,
+     "B04_COASTAL|gravel_road": 0,
+     "B04_COASTAL|service_bay": 10
+    },
+    "preset": "whiteboard",
+    "expect": {
+     "B02_TRAILHEAD": {
+      "event": true,
+      "direction": "down",
+      "category": "gravel_road"
+     }
+    },
+    "weather": {
+     "B01_DOWNTOWN": {
+      "rain_mm": 0.0,
+      "temp_c": 17.6
+     },
+     "B02_TRAILHEAD": {
+      "rain_mm": 0.0,
+      "temp_c": 15.6
+     },
+     "B03_SUBURBIA": {
+      "rain_mm": 0.0,
+      "temp_c": 18.1
+     },
+     "B04_COASTAL": {
+      "rain_mm": 0.0,
+      "temp_c": 16.6
+     }
+    }
+   },
+   "bundle": {
+    "date": "2026-06-15",
+    "weekday": "Monday",
+    "day_number": 183,
+    "branch_names": {
+     "B01_DOWNTOWN": "Downtown Flagship",
+     "B02_TRAILHEAD": "Trailhead Outpost",
+     "B03_SUBURBIA": "Eastside Family",
+     "B04_COASTAL": "Harbor & Path"
+    },
+    "today": {
+     "B01_DOWNTOWN.commuter_ebike": {
+      "units": 11.0,
+      "last7_units": 89.0,
+      "wow_pct": -9.2,
+      "mtd_units": 202.0
+     },
+     "B01_DOWNTOWN.gravel_road": {
+      "units": 3.0,
+      "last7_units": 6.0,
+      "wow_pct": -14.3,
+      "mtd_units": 13.0
+     },
+     "B01_DOWNTOWN.service_bay": {
+      "units": 26.0,
+      "last7_units": 131.0,
+      "wow_pct": -12.7,
+      "mtd_units": 307.0
+     },
+     "B02_TRAILHEAD.commuter_ebike": {
+      "units": 1.0,
+      "last7_units": 24.0,
+      "wow_pct": 20.0,
+      "mtd_units": 47.0
+     },
+     "B02_TRAILHEAD.gravel_road": {
+      "units": 2.0,
+      "last7_units": 13.0,
+      "wow_pct": -38.1,
+      "mtd_units": 37.0
+     },
+     "B02_TRAILHEAD.service_bay": {
+      "units": 14.0,
+      "last7_units": 78.0,
+      "wow_pct": -13.3,
+      "mtd_units": 177.0
+     },
+     "B03_SUBURBIA.commuter_ebike": {
+      "units": 9.0,
+      "last7_units": 43.0,
+      "wow_pct": -36.8,
+      "mtd_units": 117.0
+     },
+     "B03_SUBURBIA.gravel_road": {
+      "units": 0.0,
+      "last7_units": 7.0,
+      "wow_pct": 16.7,
+      "mtd_units": 13.0
+     },
+     "B03_SUBURBIA.service_bay": {
+      "units": 16.0,
+      "last7_units": 83.0,
+      "wow_pct": 9.2,
+      "mtd_units": 179.0
+     },
+     "B04_COASTAL.commuter_ebike": {
+      "units": 2.0,
+      "last7_units": 49.0,
+      "wow_pct": -29.0,
+      "mtd_units": 124.0
+     },
+     "B04_COASTAL.gravel_road": {
+      "units": 0.0,
+      "last7_units": 4.0,
+      "wow_pct": -33.3,
+      "mtd_units": 10.0
+     },
+     "B04_COASTAL.service_bay": {
+      "units": 10.0,
+      "last7_units": 57.0,
+      "wow_pct": -5.0,
+      "mtd_units": 123.0
+     }
+    },
+    "summary_counts": {
+     "shops_total": 4,
+     "missing_report_count": 0,
+     "quarantined_entry_count": 0,
+     "out_of_band_alert_count": 0,
+     "reorder_flag_count": 5,
+     "shops_with_a_reorder_flag_count": 3,
+     "over_capacity_shop_count": 2,
+     "under_capacity_shop_count": 2,
+     "active_event_note_count": 3
+    },
+    "alerts": [],
+    "anomalies": [],
+    "announced_events_that_played_out_today": [],
+    "reorder": {
+     "B01_DOWNTOWN": {
+      "commuter_ebike": {
+       "demand_14d_p50": 194.0,
+       "demand_14d_p90": 241.0,
+       "stock_on_hand": 260,
+       "decision": "HOLD"
+      },
+      "gravel_road": {
+       "demand_14d_p50": 16.0,
+       "demand_14d_p90": 27.0,
+       "stock_on_hand": 30,
+       "decision": "HOLD"
+      }
+     },
+     "B02_TRAILHEAD": {
+      "commuter_ebike": {
+       "demand_14d_p50": 60.0,
+       "demand_14d_p90": 83.0,
+       "stock_on_hand": 70,
+       "decision": "REORDER NOW"
+      },
+      "gravel_road": {
+       "demand_14d_p50": 45.0,
+       "demand_14d_p90": 66.0,
+       "stock_on_hand": 38,
+       "decision": "REORDER NOW"
+      }
+     },
+     "B03_SUBURBIA": {
+      "commuter_ebike": {
+       "demand_14d_p50": 109.0,
+       "demand_14d_p90": 145.0,
+       "stock_on_hand": 85,
+       "decision": "REORDER NOW"
+      },
+      "gravel_road": {
+       "demand_14d_p50": 14.0,
+       "demand_14d_p90": 23.0,
+       "stock_on_hand": 28,
+       "decision": "HOLD"
+      }
+     },
+     "B04_COASTAL": {
+      "commuter_ebike": {
+       "demand_14d_p50": 146.0,
+       "demand_14d_p90": 185.0,
+       "stock_on_hand": 150,
+       "decision": "REORDER NOW"
+      },
+      "gravel_road": {
+       "demand_14d_p50": 10.0,
+       "demand_14d_p90": 18.0,
+       "stock_on_hand": 12,
+       "decision": "REORDER NOW"
+      }
+     }
+    },
+    "staffing": {
+     "B01_DOWNTOWN": {
+      "peak_day_work_orders_p50": 28.0,
+      "peak_day_work_orders_p90": 32.0,
+      "mechanic_capacity": 26,
+      "over_capacity": true
+     },
+     "B02_TRAILHEAD": {
+      "peak_day_work_orders_p50": 19.0,
+      "peak_day_work_orders_p90": 22.0,
+      "mechanic_capacity": 18,
+      "over_capacity": true
+     },
+     "B03_SUBURBIA": {
+      "peak_day_work_orders_p50": 19.0,
+      "peak_day_work_orders_p90": 24.0,
+      "mechanic_capacity": 20,
+      "over_capacity": false
+     },
+     "B04_COASTAL": {
+      "peak_day_work_orders_p50": 15.0,
+      "peak_day_work_orders_p90": 19.0,
+      "mechanic_capacity": 16,
+      "over_capacity": false
+     }
+    },
+    "steering": [
+     {
+      "branch_id": "B01_DOWNTOWN",
+      "category": "commuter_ebike",
+      "baseline_p50_sum_14d": 172.0,
+      "steered_p50_sum_14d": 160.0,
+      "delta_pct": -7.0,
+      "days_changed": [
+       {
+        "date": "2026-06-16",
+        "baseline_p50": 13.0,
+        "steered_p50": 9.0
+       },
+       {
+        "date": "2026-06-17",
+        "baseline_p50": 13.0,
+        "steered_p50": 9.0
+       },
+       {
+        "date": "2026-06-18",
+        "baseline_p50": 13.0,
+        "steered_p50": 9.0
+       },
+       {
+        "date": "2026-06-19",
+        "baseline_p50": 12.0,
+        "steered_p50": 13.0
+       },
+       {
+        "date": "2026-06-22",
+        "baseline_p50": 11.0,
+        "steered_p50": 10.0
+       },
+       {
+        "date": "2026-06-25",
+        "baseline_p50": 14.0,
+        "steered_p50": 13.0
+       },
+       {
+        "date": "2026-06-27",
+        "baseline_p50": 15.0,
+        "steered_p50": 16.0
+       }
+      ]
+     },
+     {
+      "branch_id": "B01_DOWNTOWN",
+      "category": "gravel_road",
+      "baseline_p50_sum_14d": 13.0,
+      "steered_p50_sum_14d": 9.0,
+      "delta_pct": -30.8,
+      "days_changed": [
+       {
+        "date": "2026-06-16",
+        "baseline_p50": 1.0,
+        "steered_p50": 0.0
+       },
+       {
+        "date": "2026-06-17",
+        "baseline_p50": 1.0,
+        "steered_p50": 0.0
+       },
+       {
+        "date": "2026-06-18",
+        "baseline_p50": 1.0,
+        "steered_p50": 0.0
+       },
+       {
+        "date": "2026-06-27",
+        "baseline_p50": 2.0,
+        "steered_p50": 1.0
+       }
+      ]
+     },
+     {
+      "branch_id": "B01_DOWNTOWN",
+      "category": "service_bay",
+      "baseline_p50_sum_14d": 287.0,
+      "steered_p50_sum_14d": 264.0,
+      "delta_pct": -8.0,
+      "days_changed": [
+       {
+        "date": "2026-06-16",
+        "baseline_p50": 23.0,
+        "steered_p50": 16.0
+       },
+       {
+        "date": "2026-06-17",
+        "baseline_p50": 23.0,
+        "steered_p50": 15.0
+       },
+       {
+        "date": "2026-06-18",
+        "baseline_p50": 22.0,
+        "steered_p50": 16.0
+       },
+       {
+        "date": "2026-06-19",
+        "baseline_p50": 21.0,
+        "steered_p50": 20.0
+       },
+       {
+        "date": "2026-06-22",
+        "baseline_p50": 24.0,
+        "steered_p50": 25.0
+       },
+       {
+        "date": "2026-06-23",
+        "baseline_p50": 24.0,
+        "steered_p50": 23.0
+       },
+       {
+        "date": "2026-06-26",
+        "baseline_p50": 21.0,
+        "steered_p50": 20.0
+       },
+       {
+        "date": "2026-06-28",
+        "baseline_p50": 11.0,
+        "steered_p50": 10.0
+       },
+       {
+        "date": "2026-06-29",
+        "baseline_p50": 24.0,
+        "steered_p50": 25.0
+       }
+      ]
+     },
+     {
+      "branch_id": "B02_TRAILHEAD",
+      "category": "commuter_ebike",
+      "baseline_p50_sum_14d": 53.0,
+      "steered_p50_sum_14d": 52.0,
+      "delta_pct": -1.9,
+      "days_changed": [
+       {
+        "date": "2026-06-18",
+        "baseline_p50": 3.0,
+        "steered_p50": 4.0
+       },
+       {
+        "date": "2026-06-20",
+        "baseline_p50": 6.0,
+        "steered_p50": 5.0
+       },
+       {
+        "date": "2026-06-21",
+        "baseline_p50": 5.0,
+        "steered_p50": 4.0
+       },
+       {
+        "date": "2026-06-25",
+        "baseline_p50": 3.0,
+        "steered_p50": 4.0
+       },
+       {
+        "date": "2026-06-27",
+        "baseline_p50": 6.0,
+        "steered_p50": 5.0
+       }
+      ]
+     },
+     {
+      "branch_id": "B02_TRAILHEAD",
+      "category": "gravel_road",
+      "baseline_p50_sum_14d": 37.0,
+      "steered_p50_sum_14d": 19.0,
+      "delta_pct": -48.6,
+      "days_changed": [
+       {
+        "date": "2026-06-16",
+        "baseline_p50": 1.0,
+        "steered_p50": 0.0
+       },
+       {
+        "date": "2026-06-17",
+        "baseline_p50": 1.0,
+        "steered_p50": 0.0
+       },
+       {
+        "date": "2026-06-18",
+        "baseline_p50": 2.0,
+        "steered_p50": 0.0
+       },
+       {
+        "date": "2026-06-19",
+        "baseline_p50": 3.0,
+        "steered_p50": 0.0
+       },
+       {
+        "date": "2026-06-20",
+        "baseline_p50": 5.0,
+        "steered_p50": 0.0
+       },
+       {
+        "date": "2026-06-21",
+        "baseline_p50": 4.0,
+        "steered_p50": 0.0
+       },
+       {
+        "date": "2026-06-22",
+        "baseline_p50": 1.0,
+        "steered_p50": 2.0
+       },
+       {
+        "date": "2026-06-26",
+        "baseline_p50": 4.0,
+        "steered_p50": 3.0
+       },
+       {
+        "date": "2026-06-27",
+        "baseline_p50": 5.0,
+        "steered_p50": 4.0
+       },
+       {
+        "date": "2026-06-28",
+        "baseline_p50": 5.0,
+        "steered_p50": 4.0
+       }
+      ]
+     },
+     {
+      "branch_id": "B02_TRAILHEAD",
+      "category": "service_bay",
+      "baseline_p50_sum_14d": 183.0,
+      "steered_p50_sum_14d": 188.0,
+      "delta_pct": 2.7,
+      "days_changed": [
+       {
+        "date": "2026-06-16",
+        "baseline_p50": 10.0,
+        "steered_p50": 11.0
+       },
+       {
+        "date": "2026-06-18",
+        "baseline_p50": 12.0,
+        "steered_p50": 13.0
+       },
+       {
+        "date": "2026-06-23",
+        "baseline_p50": 10.0,
+        "steered_p50": 11.0
+       },
+       {
+        "date": "2026-06-24",
+        "baseline_p50": 9.0,
+        "steered_p50": 10.0
+       },
+       {
+        "date": "2026-06-25",
+        "baseline_p50": 12.0,
+        "steered_p50": 13.0
+       }
+      ]
+     }
+    ],
+    "events": [
+     {
+      "branch_id": "B01_DOWNTOWN",
+      "source": "manager_note",
+      "note": "Sun close at Downtown, numbers are in the POS export. Heads up for planning: Street fair closes our main parking lot next Tuesday through Thursday. On past street-fair days we did about half our usual business. Back to normal on Friday.",
+      "start": "2026-06-16",
+      "end": "2026-06-18"
+     },
+     {
+      "branch_id": "B02_TRAILHEAD",
+      "source": "manager_note",
+      "note": "Trailhead Sun wrap, numbers in the export. Planning note: Factory gravel demo fleet arrives Saturday morning for our 2-day spring ride event. Last two demo weekends lifted our gravel sales roughly 50-60%.",
+      "start": "2026-06-20",
+      "end": "2026-06-21"
+     },
+     {
+      "branch_id": "B02_TRAILHEAD",
+      "source": "whiteboard_photo",
+      "note": "Shop whiteboard: TRAILHEAD - SUPPLIER BOARD\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n- call Reyes re: ETA",
+      "start": "2026-06-16",
+      "end": "2026-06-21"
+     }
+    ]
+   },
+   "local_calls": {
+    "qwen4": 7,
+    "chronos3": 7
+   },
+   "cloud_calls": 0,
+   "qwen_used": true
+  },
+  "calls": {
+   "cloud": 0,
+   "local": 39
+  }
+ },
+ "events": [
+  {
+   "type": "run_start",
+   "run_id": "f3a8bad6a8",
+   "sim_date": "2026-06-15",
+   "day_number": 183,
+   "preset": "whiteboard",
+   "dt_ms": 1
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 4
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "running": true,
+   "dt_ms": 98
+  },
+  {
+   "type": "stage_start",
+   "run_id": "f3a8bad6a8",
+   "stage": "feed",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 4
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "dt_ms": 103
+  },
+  {
+   "type": "stage_done",
+   "run_id": "f3a8bad6a8",
+   "stage": "feed",
+   "ms": 261,
+   "messages": 4,
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 4
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "dt_ms": 458
+  },
+  {
+   "type": "feed",
+   "run_id": "f3a8bad6a8",
+   "sim_date": "2026-06-15",
+   "messages": [
+    {
+     "branch_id": "B01_DOWNTOWN",
+     "pos": {
+      "branch_id": "B01_DOWNTOWN",
+      "business_date": "2026-06-15",
+      "source": "pos_export_v2",
+      "units": {
+       "commuter_ebike": 11,
+       "gravel_road": 3,
+       "service_bay": 26
+      },
+      "revenue_usd": 40020.0
+     },
+     "note": "Mon close at Downtown. Steady walk-in traffic, nothing unusual to flag. Two test rides booked for tomorrow.",
+     "image": null
+    },
+    {
+     "branch_id": "B02_TRAILHEAD",
+     "pos": {
+      "branch_id": "B02_TRAILHEAD",
+      "business_date": "2026-06-15",
+      "source": "pos_export_v2",
+      "units": {
+       "commuter_ebike": 1,
+       "gravel_road": 2,
+       "service_bay": 14
+      },
+      "revenue_usd": 11480.0
+     },
+     "note": "Trailhead Mon wrap, numbers in the export. Supplier update is on the whiteboard, photo attached.",
+     "image": "D:\\chronos3_trial\\pacific_trail_poc\\sample_assets\\whiteboard_delay.jpg"
+    },
+    {
+     "branch_id": "B03_SUBURBIA",
+     "pos": null,
+     "note": "fwd: eastside closeout\n\nHi all, Eastside Mon numbers before I lock up: 9 commuter e-bikes out the door, 0 gravel/road builds, and the service bay closed 16 work orders. Till came to $22,670.00. Swept the showroom and reset the kids' helmet rack. Normal week ahead.\n\n-- \nDana R.\nStore Manager, Eastside Family\nPacific Trail Cycles | \"Every ride starts here\"",
+     "image": null
+    },
+    {
+     "branch_id": "B04_COASTAL",
+     "pos": {
+      "branch_id": "B04_COASTAL",
+      "business_date": "2026-06-15",
+      "source": "pos_export_v2",
+      "units": {
+       "commuter_ebike": 2,
+       "gravel_road": 0,
+       "service_bay": 10
+      },
+      "revenue_usd": 5650.0
+     },
+     "note": "Harbor & Path Mon. Breezy on the path, rentals were steady. Nothing to report.",
+     "image": null
+    }
+   ],
+   "dt_ms": 458
+  },
+  {
+   "type": "stage_start",
+   "run_id": "f3a8bad6a8",
+   "stage": "parse",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "dt_ms": 574
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 4
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "running": true,
+   "dt_ms": 1208
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 4
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 52
+    }
+   ],
+   "running": true,
+   "dt_ms": 2304
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 15
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 69
+    }
+   ],
+   "running": true,
+   "dt_ms": 3408
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 6
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 36
+    }
+   ],
+   "running": true,
+   "dt_ms": 4509
+  },
+  {
+   "type": "parsed",
+   "run_id": "f3a8bad6a8",
+   "branch_id": "B01_DOWNTOWN",
+   "parsed": {
+    "has_sales_figure": true,
+    "reported_units": {
+     "commuter_ebike": 11,
+     "gravel_road": 3,
+     "service_bay": 26
+    },
+    "reported_revenue_usd": 40020.0,
+    "numbers_source": "pos_export",
+    "explains_todays_numbers": "Steady walk-in traffic; nothing unusual flagged.",
+    "event_detected": false,
+    "event_summary": null,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "none",
+    "affected_categories": [],
+    "other_notes": "Two test rides booked for tomorrow (2026-06-16); no sales figures provided in manager message."
+   },
+   "whiteboard": null,
+   "ms": 4641,
+   "reads": 1,
+   "first_read_problems": [],
+   "used": "first",
+   "dt_ms": 5216
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 5
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 87
+    }
+   ],
+   "running": true,
+   "dt_ms": 5602
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 7
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 88
+    }
+   ],
+   "running": true,
+   "dt_ms": 6687
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 6
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 28
+    }
+   ],
+   "running": true,
+   "dt_ms": 7782
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 4
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 52
+    }
+   ],
+   "running": true,
+   "dt_ms": 8896
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 4
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 100
+    }
+   ],
+   "running": true,
+   "dt_ms": 9981
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 86
+    }
+   ],
+   "running": true,
+   "dt_ms": 11078
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 26
+    }
+   ],
+   "running": true,
+   "dt_ms": 12170
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 87
+    }
+   ],
+   "running": true,
+   "dt_ms": 13262
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 16
+    }
+   ],
+   "running": true,
+   "dt_ms": 14370
+  },
+  {
+   "type": "parsed",
+   "run_id": "f3a8bad6a8",
+   "branch_id": "B02_TRAILHEAD",
+   "parsed": {
+    "has_sales_figure": true,
+    "reported_units": {
+     "commuter_ebike": 1,
+     "gravel_road": 2,
+     "service_bay": 14
+    },
+    "reported_revenue_usd": 11480.0,
+    "numbers_source": "pos_export",
+    "explains_todays_numbers": "No explanation given. The manager says 'numbers in the export' and references a supplier update on the whiteboard with a photo attached, but no details of that update are provided in the message text.",
+    "event_detected": false,
+    "event_summary": "No future event mentioned in the manager's message.",
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "none",
+    "affected_categories": [],
+    "other_notes": "Manager references a supplier update (whiteboard photo) but its content is not described in the message text, so nothing can be extracted from it."
+   },
+   "whiteboard": {
+    "transcription": "TRAILHEAD - SUPPLIER BOARD\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n- call Reyes re: ETA",
+    "constraint_detected": true,
+    "constraint_summary": "Delayed Shimano brake shipment (5 days) leaves 0 gravel builds available until Monday.",
+    "affected_categories": [
+     "gravel_road"
+    ],
+    "expected_direction": "none",
+    "duration_days": 5,
+    "ends_on_weekday": "Monday"
+   },
+   "ms": 3892,
+   "reads": 1,
+   "first_read_problems": [],
+   "used": "first",
+   "dt_ms": 14644
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 23
+    }
+   ],
+   "running": true,
+   "dt_ms": 15491
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 37
+    }
+   ],
+   "running": true,
+   "dt_ms": 16583
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 48
+    }
+   ],
+   "running": true,
+   "dt_ms": 17690
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 86
+    }
+   ],
+   "running": true,
+   "dt_ms": 18794
+  },
+  {
+   "type": "parsed",
+   "run_id": "f3a8bad6a8",
+   "branch_id": "B03_SUBURBIA",
+   "parsed": {
+    "has_sales_figure": true,
+    "reported_units": {
+     "commuter_ebike": 9,
+     "gravel_road": 0,
+     "service_bay": 16
+    },
+    "reported_revenue_usd": 22670.0,
+    "numbers_source": "message_text",
+    "explains_todays_numbers": null,
+    "event_detected": false,
+    "event_summary": null,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "none",
+    "affected_categories": [],
+    "other_notes": "The manager message is from a different branch (Eastside Family) than the POS export branch (B03_SUBURBIA). The message was forwarded under the subject line 'fwd: eastside closeout.' The sales figures in the message pertain to Eastside, not necessarily B03_SUBURBIA. No POS export was received for B03_SUBURBIA. No future events were announced; the manager stated 'Normal week ahead.'"
+   },
+   "whiteboard": null,
+   "ms": 4419,
+   "reads": 1,
+   "first_read_problems": [],
+   "used": "first",
+   "dt_ms": 19063
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 62
+    }
+   ],
+   "running": true,
+   "dt_ms": 19892
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 18
+    }
+   ],
+   "running": true,
+   "dt_ms": 20984
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 44
+    }
+   ],
+   "running": true,
+   "dt_ms": 22080
+  },
+  {
+   "type": "parsed",
+   "run_id": "f3a8bad6a8",
+   "branch_id": "B04_COASTAL",
+   "parsed": {
+    "has_sales_figure": true,
+    "reported_units": {
+     "commuter_ebike": 2,
+     "gravel_road": 0,
+     "service_bay": 10
+    },
+    "reported_revenue_usd": 5650.0,
+    "numbers_source": "pos_export",
+    "explains_todays_numbers": "Nothing specific \u2014 manager says breezy on the path, rentals steady, nothing to report.",
+    "event_detected": false,
+    "event_summary": null,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "none",
+    "affected_categories": [],
+    "other_notes": "Manager mentions rentals were steady but no rental figures are included in the POS export or the message."
+   },
+   "whiteboard": null,
+   "ms": 3827,
+   "reads": 1,
+   "first_read_problems": [],
+   "used": "first",
+   "dt_ms": 22890
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 35
+    }
+   ],
+   "running": true,
+   "dt_ms": 23159
+  },
+  {
+   "type": "stage_done",
+   "run_id": "f3a8bad6a8",
+   "stage": "parse",
+   "ms": 22739,
+   "calls": 5,
+   "per_call_ms": [
+    4641,
+    3892,
+    5534,
+    4419,
+    3827
+   ],
+   "output_tokens": 895,
+   "second_reads": [],
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "dt_ms": 23420
+  },
+  {
+   "type": "stage_start",
+   "run_id": "f3a8bad6a8",
+   "stage": "guard",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "dt_ms": 23529
+  },
+  {
+   "type": "validated",
+   "run_id": "f3a8bad6a8",
+   "branch_id": "B01_DOWNTOWN",
+   "status": "ACCEPTED",
+   "detail": [],
+   "numbers_source": "pos_export",
+   "units": {
+    "commuter_ebike": 11,
+    "gravel_road": 3,
+    "service_bay": 26
+   },
+   "dt_ms": 23531
+  },
+  {
+   "type": "validated",
+   "run_id": "f3a8bad6a8",
+   "branch_id": "B02_TRAILHEAD",
+   "status": "EVENT_DETECTED",
+   "detail": [],
+   "numbers_source": "pos_export",
+   "units": {
+    "commuter_ebike": 1,
+    "gravel_road": 2,
+    "service_bay": 14
+   },
+   "dt_ms": 23532
+  },
+  {
+   "type": "validated",
+   "run_id": "f3a8bad6a8",
+   "branch_id": "B03_SUBURBIA",
+   "status": "ACCEPTED",
+   "detail": [],
+   "numbers_source": "message_text",
+   "units": {
+    "commuter_ebike": 9,
+    "gravel_road": 0,
+    "service_bay": 16
+   },
+   "dt_ms": 23532
+  },
+  {
+   "type": "validated",
+   "run_id": "f3a8bad6a8",
+   "branch_id": "B04_COASTAL",
+   "status": "ACCEPTED",
+   "detail": [],
+   "numbers_source": "pos_export",
+   "units": {
+    "commuter_ebike": 2,
+    "gravel_road": 0,
+    "service_bay": 10
+   },
+   "dt_ms": 23532
+  },
+  {
+   "type": "stage_done",
+   "run_id": "f3a8bad6a8",
+   "stage": "guard",
+   "ms": 197,
+   "alerts": 0,
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "dt_ms": 23824
+  },
+  {
+   "type": "stage_start",
+   "run_id": "f3a8bad6a8",
+   "stage": "translate",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "dt_ms": 23901
+  },
+  {
+   "type": "translate_item_start",
+   "run_id": "f3a8bad6a8",
+   "branch_id": "B01_DOWNTOWN",
+   "note_id": 1,
+   "source": "manager_note",
+   "note": "Sun close at Downtown, numbers are in the POS export. Heads up for planning: Street fair closes our main parking lot next Tuesday through Thursday. On past street-fair days we did about half our usual business. Back to normal on Friday.",
+   "cached": true,
+   "carried_forward": {
+    "shift_days": 1,
+    "statements_past_and_dropped": 0,
+    "translated_on": "2026-06-14"
+   },
+   "dt_ms": 23928
+  },
+  {
+   "type": "translate_item_done",
+   "run_id": "f3a8bad6a8",
+   "branch_id": "B01_DOWNTOWN",
+   "note_id": 1,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       0,
+       2
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      2.8200000000000003
+     ],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 0.08 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       2
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       0,
+       2
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      1.6750000000000007
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "report": {
+    "note_id": 1,
+    "branch_id": "B01_DOWNTOWN",
+    "source": "manager_note",
+    "note": "Sun close at Downtown, numbers are in the POS export. Heads up for planning: Street fair closes our main parking lot next Tuesday through Thursday. On past street-fair days we did about half our usual business. Back to normal on Friday.",
+    "attempts": 1,
+    "retries": 0,
+    "kept_statements": 3,
+    "dropped_statements": 0,
+    "reasoning_tokens": 1483,
+    "errors": [],
+    "cached": true,
+    "ms": 0,
+    "carried_forward": {
+     "shift_days": 1,
+     "statements_past_and_dropped": 0,
+     "translated_on": "2026-06-14"
+    },
+    "direction_check": null,
+    "note_direction": "down",
+    "fell_back_to_unsteered": false
+   },
+   "ms": 0,
+   "cached": true,
+   "dt_ms": 23928
+  },
+  {
+   "type": "translate_item_start",
+   "run_id": "f3a8bad6a8",
+   "branch_id": "B02_TRAILHEAD",
+   "note_id": 2,
+   "source": "manager_note",
+   "note": "Trailhead Sun wrap, numbers in the export. Planning note: Factory gravel demo fleet arrives Saturday morning for our 2-day spring ride event. Last two demo weekends lifted our gravel sales roughly 50-60%.",
+   "cached": true,
+   "carried_forward": {
+    "shift_days": 1,
+    "statements_past_and_dropped": 0,
+    "translated_on": "2026-06-14"
+   },
+   "dt_ms": 23928
+  },
+  {
+   "type": "translate_item_done",
+   "run_id": "f3a8bad6a8",
+   "branch_id": "B02_TRAILHEAD",
+   "note_id": 2,
+   "statements": [
+    {
+     "sentence": "a temporary positive level shift, occurring at 4 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.13 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       4,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "report": {
+    "note_id": 2,
+    "branch_id": "B02_TRAILHEAD",
+    "source": "manager_note",
+    "note": "Trailhead Sun wrap, numbers in the export. Planning note: Factory gravel demo fleet arrives Saturday morning for our 2-day spring ride event. Last two demo weekends lifted our gravel sales roughly 50-60%.",
+    "attempts": 1,
+    "retries": 0,
+    "kept_statements": 1,
+    "dropped_statements": 0,
+    "reasoning_tokens": 729,
+    "errors": [],
+    "cached": true,
+    "ms": 0,
+    "carried_forward": {
+     "shift_days": 1,
+     "statements_past_and_dropped": 0,
+     "translated_on": "2026-06-14"
+    },
+    "direction_check": null,
+    "note_direction": "up",
+    "fell_back_to_unsteered": false
+   },
+   "ms": 0,
+   "cached": true,
+   "dt_ms": 23928
+  },
+  {
+   "type": "translate_item_start",
+   "run_id": "f3a8bad6a8",
+   "branch_id": "B02_TRAILHEAD",
+   "note_id": 3,
+   "source": "whiteboard_photo",
+   "note": "Shop whiteboard: TRAILHEAD - SUPPLIER BOARD\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n- call Reyes re: ETA",
+   "cached": false,
+   "carried_forward": null,
+   "dt_ms": 23928
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "running": true,
+   "dt_ms": 24257
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 84
+    }
+   ],
+   "running": true,
+   "dt_ms": 25349
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 89
+    }
+   ],
+   "running": true,
+   "dt_ms": 26454
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 90
+    }
+   ],
+   "running": true,
+   "dt_ms": 27583
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 87
+    }
+   ],
+   "running": true,
+   "dt_ms": 28690
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 86
+    }
+   ],
+   "running": true,
+   "dt_ms": 29788
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 88
+    }
+   ],
+   "running": true,
+   "dt_ms": 30896
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 88
+    }
+   ],
+   "running": true,
+   "dt_ms": 32006
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 88
+    }
+   ],
+   "running": true,
+   "dt_ms": 33097
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 90
+    }
+   ],
+   "running": true,
+   "dt_ms": 34187
+  },
+  {
+   "type": "translate_item_done",
+   "run_id": "f3a8bad6a8",
+   "branch_id": "B02_TRAILHEAD",
+   "note_id": 3,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with values at exactly 0 while it lasts.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      0.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "report": {
+    "note_id": 3,
+    "branch_id": "B02_TRAILHEAD",
+    "source": "whiteboard_photo",
+    "note": "Shop whiteboard: TRAILHEAD - SUPPLIER BOARD\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n- call Reyes re: ETA",
+    "attempts": 1,
+    "retries": 0,
+    "kept_statements": 1,
+    "dropped_statements": 0,
+    "reasoning_tokens": 621,
+    "errors": [],
+    "cached": false,
+    "ms": 11060,
+    "carried_forward": null,
+    "direction_check": null,
+    "note_direction": "none",
+    "fell_back_to_unsteered": false
+   },
+   "ms": 11060,
+   "cached": false,
+   "dt_ms": 35101
+  },
+  {
+   "type": "stage_done",
+   "run_id": "f3a8bad6a8",
+   "stage": "translate",
+   "ms": 11200,
+   "notes": 3,
+   "branches": 2,
+   "llm_calls": 1,
+   "cached": 2,
+   "effort": "low",
+   "thinking_budget_tokens": 2000,
+   "statements": 5,
+   "failures": {},
+   "items": {
+    "B01_DOWNTOWN": {
+     "attempts": 1,
+     "retries": 0,
+     "kept_statements": 3,
+     "dropped_statements": 0,
+     "ms": 0,
+     "reasoning_tokens": 1483,
+     "errors": [],
+     "cached": true,
+     "notes": 1,
+     "fell_back_to_unsteered": false
+    },
+    "B02_TRAILHEAD": {
+     "attempts": 2,
+     "retries": 0,
+     "kept_statements": 2,
+     "dropped_statements": 0,
+     "ms": 11060,
+     "reasoning_tokens": 1350,
+     "errors": [],
+     "cached": false,
+     "notes": 2,
+     "fell_back_to_unsteered": false
+    }
+   },
+   "direction_retries": 0,
+   "direction_rejections": 0,
+   "llm_ms": [
+    0,
+    0,
+    11060
+   ],
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 88
+    }
+   ],
+   "dt_ms": 35183
+  },
+  {
+   "type": "translated",
+   "run_id": "f3a8bad6a8",
+   "notes": {
+    "B01_DOWNTOWN": "Sun close at Downtown, numbers are in the POS export. Heads up for planning: Street fair closes our main parking lot next Tuesday through Thursday. On past street-fair days we did about half our usual business. Back to normal on Friday.\n[Note received Sunday 2026-06-14. Dates worked out on arrival: Tuesday 2026-06-16 through Thursday 2026-06-18.]",
+    "B02_TRAILHEAD": "Trailhead Sun wrap, numbers in the export. Planning note: Factory gravel demo fleet arrives Saturday morning for our 2-day spring ride event. Last two demo weekends lifted our gravel sales roughly 50-60%.\n[Note received Sunday 2026-06-14. Dates worked out on arrival: Saturday 2026-06-20 through Sunday 2026-06-21.]\nShop whiteboard: TRAILHEAD - SUPPLIER BOARD\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n- call Reyes re: ETA\n[Note received Monday 2026-06-15. Dates worked out on arrival: Tuesday 2026-06-16 through Sunday 2026-06-21.]"
+   },
+   "statements": {
+    "B01_DOWNTOWN": [
+     {
+      "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 37% of its recent level.",
+      "type": "level_shift",
+      "variate": "commuter_ebike",
+      "episodes": [
+       [
+        0,
+        2
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [
+       2.8200000000000003
+      ],
+      "floor": null,
+      "ceiling": null
+     },
+     {
+      "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 0.08 of the context range.",
+      "type": "level_shift",
+      "variate": "gravel_road",
+      "episodes": [
+       [
+        0,
+        2
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [],
+      "floor": null,
+      "ceiling": null
+     },
+     {
+      "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 37% of its recent level.",
+      "type": "level_shift",
+      "variate": "service_bay",
+      "episodes": [
+       [
+        0,
+        2
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [
+       1.6750000000000007
+      ],
+      "floor": null,
+      "ceiling": null
+     }
+    ],
+    "B02_TRAILHEAD": [
+     {
+      "sentence": "a temporary positive level shift, occurring at 4 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.13 of the context range.",
+      "type": "level_shift",
+      "variate": "gravel_road",
+      "episodes": [
+       [
+        4,
+        5
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [],
+      "floor": null,
+      "ceiling": null
+     },
+     {
+      "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with values at exactly 0 while it lasts.",
+      "type": "level_shift",
+      "variate": "gravel_road",
+      "episodes": [
+       [
+        0,
+        5
+       ]
+      ],
+      "period_steps": null,
+      "lows": [],
+      "value_hints": [
+       0.0
+      ],
+      "floor": null,
+      "ceiling": null
+     }
+    ]
+   },
+   "failures": {},
+   "dt_ms": 35183
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "running": true,
+   "dt_ms": 35280
+  },
+  {
+   "type": "stage_start",
+   "run_id": "f3a8bad6a8",
+   "stage": "forecast",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "dt_ms": 35282
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 39
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "running": true,
+   "dt_ms": 36369
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 24
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "running": true,
+   "dt_ms": 37479
+  },
+  {
+   "type": "stage_done",
+   "run_id": "f3a8bad6a8",
+   "stage": "forecast",
+   "ms": 2885,
+   "chronos_ms": {
+    "baseline": 669,
+    "steered": 352,
+    "baseline_no_cross_learning": 517,
+    "sum14": 267,
+    "max7": 273,
+    "backtest": 519
+   },
+   "anomalies": 0,
+   "steered": true,
+   "vram": {
+    "allocated_mib": 4073,
+    "reserved_mib": 4288,
+    "peak_mib": 4155,
+    "gpu": "NVIDIA GeForce RTX 3090"
+   },
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 38
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "dt_ms": 38261
+  },
+  {
+   "type": "stage_start",
+   "run_id": "f3a8bad6a8",
+   "stage": "brief",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 38
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "dt_ms": 38333
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 1
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "running": true,
+   "dt_ms": 38603
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 98
+    }
+   ],
+   "running": true,
+   "dt_ms": 39689
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 1
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 85
+    }
+   ],
+   "running": true,
+   "dt_ms": 40795
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 1
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 34
+    }
+   ],
+   "running": true,
+   "dt_ms": 41904
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 87
+    }
+   ],
+   "running": true,
+   "dt_ms": 43016
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 39
+    }
+   ],
+   "running": true,
+   "dt_ms": 44121
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 3
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 87
+    }
+   ],
+   "running": true,
+   "dt_ms": 45227
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 87
+    }
+   ],
+   "running": true,
+   "dt_ms": 46338
+  },
+  {
+   "type": "stage_done",
+   "run_id": "f3a8bad6a8",
+   "stage": "brief",
+   "ms": 8770,
+   "llm_ms": 8749,
+   "unverified_numbers": [],
+   "count_problems": [],
+   "attempts": 1,
+   "output_tokens": 631,
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 88
+    }
+   ],
+   "dt_ms": 47178
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "running": true,
+   "dt_ms": 47441
+  },
+  {
+   "type": "run_done",
+   "run_id": "f3a8bad6a8",
+   "total_ms": 47178,
+   "stages": {
+    "feed": {
+     "ms": 261,
+     "messages": 4
+    },
+    "parse": {
+     "ms": 22739,
+     "calls": 5,
+     "per_call_ms": [
+      4641,
+      3892,
+      5534,
+      4419,
+      3827
+     ],
+     "output_tokens": 895,
+     "second_reads": []
+    },
+    "guard": {
+     "ms": 197,
+     "alerts": 0
+    },
+    "translate": {
+     "ms": 11200,
+     "notes": 3,
+     "branches": 2,
+     "llm_calls": 1,
+     "cached": 2,
+     "effort": "low",
+     "thinking_budget_tokens": 2000,
+     "statements": 5,
+     "failures": {},
+     "items": {
+      "B01_DOWNTOWN": {
+       "attempts": 1,
+       "retries": 0,
+       "kept_statements": 3,
+       "dropped_statements": 0,
+       "ms": 0,
+       "reasoning_tokens": 1483,
+       "errors": [],
+       "cached": true,
+       "notes": 1,
+       "fell_back_to_unsteered": false
+      },
+      "B02_TRAILHEAD": {
+       "attempts": 2,
+       "retries": 0,
+       "kept_statements": 2,
+       "dropped_statements": 0,
+       "ms": 11060,
+       "reasoning_tokens": 1350,
+       "errors": [],
+       "cached": false,
+       "notes": 2,
+       "fell_back_to_unsteered": false
+      }
+     },
+     "direction_retries": 0,
+     "direction_rejections": 0,
+     "llm_ms": [
+      0,
+      0,
+      11060
+     ]
+    },
+    "forecast": {
+     "ms": 2885,
+     "chronos_ms": {
+      "baseline": 669,
+      "steered": 352,
+      "baseline_no_cross_learning": 517,
+      "sum14": 267,
+      "max7": 273,
+      "backtest": 519
+     },
+     "anomalies": 0,
+     "steered": true,
+     "vram": {
+      "allocated_mib": 4073,
+      "reserved_mib": 4288,
+      "peak_mib": 4155,
+      "gpu": "NVIDIA GeForce RTX 3090"
+     }
+    },
+    "brief": {
+     "ms": 8770,
+     "llm_ms": 8749,
+     "unverified_numbers": [],
+     "count_problems": [],
+     "attempts": 1,
+     "output_tokens": 631
+    }
+   },
+   "dt_ms": 47638
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 3
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "running": false,
+   "dt_ms": 48728
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 0
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "running": false,
+   "dt_ms": 49821
+  },
+  {
+   "type": "telemetry",
+   "gpus": [
+    {
+     "gpu": 0,
+     "used_mib": 11401,
+     "total_mib": 24576,
+     "util_pct": 3
+    },
+    {
+     "gpu": 1,
+     "used_mib": 22977,
+     "total_mib": 24576,
+     "util_pct": 0
+    }
+   ],
+   "running": false,
+   "dt_ms": 50917
+  }
+ ],
+ "series": {
+  "B01_DOWNTOWN|commuter_ebike": {
+   "branch": "B01_DOWNTOWN",
+   "category": "commuter_ebike",
+   "sim_date": "2026-06-15",
+   "history": [
+    {
+     "date": "2026-05-17",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 13.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 12.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 22.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 16.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 28.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 16.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-13",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-14",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-15",
+     "units": 11.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [
+    {
+     "date": "2026-06-16",
+     "p05": 7.0,
+     "p10": 8.0,
+     "p50": 13.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 7.0,
+     "p10": 8.0,
+     "p50": 13.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 6.0,
+     "p10": 8.0,
+     "p50": 13.0,
+     "p90": 19.0,
+     "p95": 21.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 12.0,
+     "p90": 18.0,
+     "p95": 20.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 7.0,
+     "p10": 9.0,
+     "p50": 15.0,
+     "p90": 23.0,
+     "p95": 25.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 10.0,
+     "p95": 12.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 5.0,
+     "p10": 7.0,
+     "p50": 11.0,
+     "p90": 17.0,
+     "p95": 19.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 7.0,
+     "p10": 8.0,
+     "p50": 13.0,
+     "p90": 19.0,
+     "p95": 21.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 7.0,
+     "p10": 8.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 7.0,
+     "p10": 8.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 23.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 7.0,
+     "p10": 8.0,
+     "p50": 14.0,
+     "p90": 21.0,
+     "p95": 23.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 7.0,
+     "p10": 9.0,
+     "p50": 15.0,
+     "p90": 23.0,
+     "p95": 26.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 8.0,
+     "p90": 12.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 5.0,
+     "p10": 7.0,
+     "p50": 11.0,
+     "p90": 17.0,
+     "p95": 19.0
+    }
+   ],
+   "steered": [
+    {
+     "date": "2026-06-16",
+     "p05": 2.0,
+     "p10": 4.0,
+     "p50": 9.0,
+     "p90": 15.0,
+     "p95": 18.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 2.0,
+     "p10": 4.0,
+     "p50": 9.0,
+     "p90": 15.0,
+     "p95": 17.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 9.0,
+     "p90": 15.0,
+     "p95": 18.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 13.0,
+     "p90": 19.0,
+     "p95": 21.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 15.0,
+     "p90": 23.0,
+     "p95": 25.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 5.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 16.0,
+     "p95": 18.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 13.0,
+     "p90": 19.0,
+     "p95": 21.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 7.0,
+     "p10": 8.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 6.0,
+     "p10": 8.0,
+     "p50": 13.0,
+     "p90": 19.0,
+     "p95": 21.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 6.0,
+     "p10": 8.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 7.0,
+     "p10": 9.0,
+     "p50": 16.0,
+     "p90": 23.0,
+     "p95": 25.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 8.0,
+     "p90": 13.0,
+     "p95": 15.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 5.0,
+     "p10": 6.0,
+     "p50": 11.0,
+     "p90": 17.0,
+     "p95": 19.0
+    }
+   ],
+   "anomaly": null,
+   "sum14": {
+    "p10": 157.0,
+    "p50": 194.0,
+    "p90": 241.0,
+    "mode": "BASELINE",
+    "stock_on_hand": 260,
+    "decision": "HOLD"
+   },
+   "max7": {
+    "p10": 15.0,
+    "p50": 20.0,
+    "p90": 27.0,
+    "mode": "BASELINE",
+    "mechanic_capacity": 26
+   },
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "commuter_ebike",
+     "episodes": [
+      [
+       0,
+       2
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      2.8200000000000003
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "note": "Sun close at Downtown, numbers are in the POS export. Heads up for planning: Street fair closes our main parking lot next Tuesday through Thursday. On past street-fair days we did about half our usual business. Back to normal on Friday.\n[Note received Sunday 2026-06-14. Dates worked out on arrival: Tuesday 2026-06-16 through Thursday 2026-06-18.]",
+   "steering": {
+    "delta_pct": -7.0,
+    "baseline_p50_sum": 172.0,
+    "steered_p50_sum": 160.0
+   }
+  },
+  "B01_DOWNTOWN|gravel_road": {
+   "branch": "B01_DOWNTOWN",
+   "category": "gravel_road",
+   "sim_date": "2026-06-15",
+   "history": [
+    {
+     "date": "2026-05-17",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-13",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-14",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-15",
+     "units": 3.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [
+    {
+     "date": "2026-06-16",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 4.0,
+     "p95": 5.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 2.0,
+     "p90": 4.0,
+     "p95": 5.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 3.0
+    }
+   ],
+   "steered": [
+    {
+     "date": "2026-06-16",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 2.0
+    }
+   ],
+   "anomaly": null,
+   "sum14": {
+    "p10": 9.0,
+    "p50": 16.0,
+    "p90": 27.0,
+    "mode": "BASELINE",
+    "stock_on_hand": 30,
+    "decision": "HOLD"
+   },
+   "max7": {
+    "p10": 2.0,
+    "p50": 3.0,
+    "p90": 6.0,
+    "mode": "BASELINE",
+    "mechanic_capacity": 26
+   },
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 0.08 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       2
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "note": "Sun close at Downtown, numbers are in the POS export. Heads up for planning: Street fair closes our main parking lot next Tuesday through Thursday. On past street-fair days we did about half our usual business. Back to normal on Friday.\n[Note received Sunday 2026-06-14. Dates worked out on arrival: Tuesday 2026-06-16 through Thursday 2026-06-18.]",
+   "steering": {
+    "delta_pct": -30.8,
+    "baseline_p50_sum": 13.0,
+    "steered_p50_sum": 9.0
+   }
+  },
+  "B01_DOWNTOWN|service_bay": {
+   "branch": "B01_DOWNTOWN",
+   "category": "service_bay",
+   "sim_date": "2026-06-15",
+   "history": [
+    {
+     "date": "2026-05-17",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 22.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 23.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 25.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 24.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 19.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 23.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 24.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 23.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 19.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 13.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 23.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 23.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 16.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 26.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 19.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 22.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-13",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-14",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-15",
+     "units": 26.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [
+    {
+     "date": "2026-06-16",
+     "p05": 17.0,
+     "p10": 18.0,
+     "p50": 23.0,
+     "p90": 27.0,
+     "p95": 29.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 16.0,
+     "p10": 18.0,
+     "p50": 23.0,
+     "p90": 27.0,
+     "p95": 28.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 16.0,
+     "p10": 17.0,
+     "p50": 22.0,
+     "p90": 27.0,
+     "p95": 28.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 15.0,
+     "p10": 16.0,
+     "p50": 21.0,
+     "p90": 26.0,
+     "p95": 27.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 13.0,
+     "p10": 15.0,
+     "p50": 19.0,
+     "p90": 24.0,
+     "p95": 25.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 7.0,
+     "p10": 8.0,
+     "p50": 11.0,
+     "p90": 15.0,
+     "p95": 16.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 17.0,
+     "p10": 19.0,
+     "p50": 24.0,
+     "p90": 28.0,
+     "p95": 29.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 17.0,
+     "p10": 18.0,
+     "p50": 24.0,
+     "p90": 28.0,
+     "p95": 29.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 16.0,
+     "p10": 18.0,
+     "p50": 23.0,
+     "p90": 27.0,
+     "p95": 29.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 16.0,
+     "p10": 17.0,
+     "p50": 22.0,
+     "p90": 27.0,
+     "p95": 28.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 14.0,
+     "p10": 16.0,
+     "p50": 21.0,
+     "p90": 26.0,
+     "p95": 27.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 13.0,
+     "p10": 14.0,
+     "p50": 19.0,
+     "p90": 24.0,
+     "p95": 26.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 7.0,
+     "p10": 8.0,
+     "p50": 11.0,
+     "p90": 15.0,
+     "p95": 16.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 17.0,
+     "p10": 19.0,
+     "p50": 24.0,
+     "p90": 28.0,
+     "p95": 30.0
+    }
+   ],
+   "steered": [
+    {
+     "date": "2026-06-16",
+     "p05": 9.0,
+     "p10": 10.0,
+     "p50": 16.0,
+     "p90": 22.0,
+     "p95": 24.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 15.0,
+     "p90": 22.0,
+     "p95": 24.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 9.0,
+     "p10": 10.0,
+     "p50": 16.0,
+     "p90": 22.0,
+     "p95": 24.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 12.0,
+     "p10": 14.0,
+     "p50": 20.0,
+     "p90": 25.0,
+     "p95": 27.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 13.0,
+     "p10": 14.0,
+     "p50": 19.0,
+     "p90": 25.0,
+     "p95": 26.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 4.0,
+     "p10": 6.0,
+     "p50": 11.0,
+     "p90": 16.0,
+     "p95": 17.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 18.0,
+     "p10": 20.0,
+     "p50": 25.0,
+     "p90": 30.0,
+     "p95": 32.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 16.0,
+     "p10": 18.0,
+     "p50": 23.0,
+     "p90": 28.0,
+     "p95": 30.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 16.0,
+     "p10": 17.0,
+     "p50": 23.0,
+     "p90": 28.0,
+     "p95": 29.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 14.0,
+     "p10": 16.0,
+     "p50": 22.0,
+     "p90": 27.0,
+     "p95": 28.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 13.0,
+     "p10": 15.0,
+     "p50": 20.0,
+     "p90": 26.0,
+     "p95": 27.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 12.0,
+     "p10": 13.0,
+     "p50": 19.0,
+     "p90": 24.0,
+     "p95": 26.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 4.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 15.0,
+     "p95": 17.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 18.0,
+     "p10": 20.0,
+     "p50": 25.0,
+     "p90": 30.0,
+     "p95": 32.0
+    }
+   ],
+   "anomaly": null,
+   "sum14": {
+    "p10": 254.0,
+    "p50": 291.0,
+    "p90": 329.0,
+    "mode": "BASELINE",
+    "stock_on_hand": null,
+    "decision": null
+   },
+   "max7": {
+    "p10": 24.0,
+    "p50": 28.0,
+    "p90": 32.0,
+    "mode": "BASELINE",
+    "mechanic_capacity": 26
+   },
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 3 steps into the forecast window, with a height about 37% of its recent level.",
+     "type": "level_shift",
+     "variate": "service_bay",
+     "episodes": [
+      [
+       0,
+       2
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      1.6750000000000007
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "note": "Sun close at Downtown, numbers are in the POS export. Heads up for planning: Street fair closes our main parking lot next Tuesday through Thursday. On past street-fair days we did about half our usual business. Back to normal on Friday.\n[Note received Sunday 2026-06-14. Dates worked out on arrival: Tuesday 2026-06-16 through Thursday 2026-06-18.]",
+   "steering": {
+    "delta_pct": -8.0,
+    "baseline_p50_sum": 287.0,
+    "steered_p50_sum": 264.0
+   }
+  },
+  "B02_TRAILHEAD|commuter_ebike": {
+   "branch": "B02_TRAILHEAD",
+   "category": "commuter_ebike",
+   "sim_date": "2026-06-15",
+   "history": [
+    {
+     "date": "2026-05-17",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-13",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-14",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-15",
+     "units": 1.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [
+    {
+     "date": "2026-06-16",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 2.0,
+     "p90": 5.0,
+     "p95": 6.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 0.0,
+     "p10": 1.0,
+     "p50": 3.0,
+     "p90": 5.0,
+     "p95": 7.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 1.0,
+     "p10": 1.0,
+     "p50": 3.0,
+     "p90": 7.0,
+     "p95": 8.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 4.0,
+     "p90": 9.0,
+     "p95": 10.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 2.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 10.0,
+     "p95": 12.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 5.0,
+     "p90": 9.0,
+     "p95": 10.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 0.0,
+     "p10": 1.0,
+     "p50": 3.0,
+     "p90": 6.0,
+     "p95": 7.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 2.0,
+     "p90": 5.0,
+     "p95": 6.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 0.0,
+     "p10": 1.0,
+     "p50": 3.0,
+     "p90": 6.0,
+     "p95": 7.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 0.0,
+     "p10": 1.0,
+     "p50": 3.0,
+     "p90": 7.0,
+     "p95": 8.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 5.0,
+     "p90": 9.0,
+     "p95": 10.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 2.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 10.0,
+     "p95": 12.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 5.0,
+     "p90": 9.0,
+     "p95": 11.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 0.0,
+     "p10": 1.0,
+     "p50": 3.0,
+     "p90": 6.0,
+     "p95": 7.0
+    }
+   ],
+   "steered": [
+    {
+     "date": "2026-06-16",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 2.0,
+     "p90": 5.0,
+     "p95": 6.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 0.0,
+     "p10": 1.0,
+     "p50": 3.0,
+     "p90": 6.0,
+     "p95": 7.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 1.0,
+     "p10": 1.0,
+     "p50": 4.0,
+     "p90": 7.0,
+     "p95": 8.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 4.0,
+     "p90": 8.0,
+     "p95": 10.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 5.0,
+     "p90": 10.0,
+     "p95": 11.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 4.0,
+     "p90": 8.0,
+     "p95": 9.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 0.0,
+     "p10": 1.0,
+     "p50": 3.0,
+     "p90": 6.0,
+     "p95": 7.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 0.0,
+     "p10": 1.0,
+     "p50": 2.0,
+     "p90": 5.0,
+     "p95": 6.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 1.0,
+     "p10": 1.0,
+     "p50": 3.0,
+     "p90": 7.0,
+     "p95": 8.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 1.0,
+     "p10": 1.0,
+     "p50": 4.0,
+     "p90": 8.0,
+     "p95": 9.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 5.0,
+     "p90": 9.0,
+     "p95": 10.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 5.0,
+     "p90": 10.0,
+     "p95": 11.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 5.0,
+     "p90": 9.0,
+     "p95": 10.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 0.0,
+     "p10": 1.0,
+     "p50": 3.0,
+     "p90": 6.0,
+     "p95": 7.0
+    }
+   ],
+   "anomaly": null,
+   "sum14": {
+    "p10": 40.0,
+    "p50": 60.0,
+    "p90": 83.0,
+    "mode": "BASELINE",
+    "stock_on_hand": 70,
+    "decision": "REORDER NOW"
+   },
+   "max7": {
+    "p10": 5.0,
+    "p50": 8.0,
+    "p90": 12.0,
+    "mode": "BASELINE",
+    "mechanic_capacity": 18
+   },
+   "statements": [],
+   "note": "Trailhead Sun wrap, numbers in the export. Planning note: Factory gravel demo fleet arrives Saturday morning for our 2-day spring ride event. Last two demo weekends lifted our gravel sales roughly 50-60%.\n[Note received Sunday 2026-06-14. Dates worked out on arrival: Saturday 2026-06-20 through Sunday 2026-06-21.]\nShop whiteboard: TRAILHEAD - SUPPLIER BOARD\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n- call Reyes re: ETA\n[Note received Monday 2026-06-15. Dates worked out on arrival: Tuesday 2026-06-16 through Sunday 2026-06-21.]",
+   "steering": {
+    "delta_pct": -1.9,
+    "baseline_p50_sum": 53.0,
+    "steered_p50_sum": 52.0
+   }
+  },
+  "B02_TRAILHEAD|gravel_road": {
+   "branch": "B02_TRAILHEAD",
+   "category": "gravel_road",
+   "sim_date": "2026-06-15",
+   "history": [
+    {
+     "date": "2026-05-17",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-13",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-14",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-15",
+     "units": 2.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [
+    {
+     "date": "2026-06-16",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 2.0,
+     "p90": 4.0,
+     "p95": 5.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 1.0,
+     "p10": 1.0,
+     "p50": 3.0,
+     "p90": 7.0,
+     "p95": 8.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 5.0,
+     "p90": 9.0,
+     "p95": 10.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 4.0,
+     "p90": 8.0,
+     "p95": 9.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 4.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 2.0,
+     "p90": 4.0,
+     "p95": 6.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 1.0,
+     "p10": 1.0,
+     "p50": 4.0,
+     "p90": 7.0,
+     "p95": 9.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 5.0,
+     "p90": 9.0,
+     "p95": 10.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 5.0,
+     "p90": 8.0,
+     "p95": 10.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 2.0,
+     "p90": 4.0,
+     "p95": 5.0
+    }
+   ],
+   "steered": [
+    {
+     "date": "2026-06-16",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 0.0,
+     "p95": 1.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 1.0,
+     "p95": 1.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 1.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 2.0,
+     "p90": 4.0,
+     "p95": 6.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 4.0,
+     "p95": 5.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 2.0,
+     "p90": 5.0,
+     "p95": 6.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 0.0,
+     "p10": 1.0,
+     "p50": 3.0,
+     "p90": 8.0,
+     "p95": 9.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 4.0,
+     "p90": 10.0,
+     "p95": 11.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 1.0,
+     "p10": 1.0,
+     "p50": 4.0,
+     "p90": 8.0,
+     "p95": 9.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 2.0,
+     "p90": 4.0,
+     "p95": 5.0
+    }
+   ],
+   "anomaly": null,
+   "sum14": {
+    "p10": 29.0,
+    "p50": 45.0,
+    "p90": 66.0,
+    "mode": "BASELINE",
+    "stock_on_hand": 38,
+    "decision": "REORDER NOW"
+   },
+   "max7": {
+    "p10": 4.0,
+    "p50": 7.0,
+    "p90": 12.0,
+    "mode": "BASELINE",
+    "mechanic_capacity": 18
+   },
+   "statements": [
+    {
+     "sentence": "a temporary positive level shift, occurring at 4 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with a height about 0.13 of the context range.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       4,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    },
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 6 steps into the forecast window, with values at exactly 0 while it lasts.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       5
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      0.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "note": "Trailhead Sun wrap, numbers in the export. Planning note: Factory gravel demo fleet arrives Saturday morning for our 2-day spring ride event. Last two demo weekends lifted our gravel sales roughly 50-60%.\n[Note received Sunday 2026-06-14. Dates worked out on arrival: Saturday 2026-06-20 through Sunday 2026-06-21.]\nShop whiteboard: TRAILHEAD - SUPPLIER BOARD\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n- call Reyes re: ETA\n[Note received Monday 2026-06-15. Dates worked out on arrival: Tuesday 2026-06-16 through Sunday 2026-06-21.]",
+   "steering": {
+    "delta_pct": -48.6,
+    "baseline_p50_sum": 37.0,
+    "steered_p50_sum": 19.0
+   }
+  },
+  "B02_TRAILHEAD|service_bay": {
+   "branch": "B02_TRAILHEAD",
+   "category": "service_bay",
+   "sim_date": "2026-06-15",
+   "history": [
+    {
+     "date": "2026-05-17",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 16.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 12.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-13",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-14",
+     "units": 16.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-15",
+     "units": 14.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [
+    {
+     "date": "2026-06-16",
+     "p05": 5.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 15.0,
+     "p95": 16.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 4.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 14.0,
+     "p95": 16.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 12.0,
+     "p90": 17.0,
+     "p95": 18.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 9.0,
+     "p10": 11.0,
+     "p50": 16.0,
+     "p90": 19.0,
+     "p95": 20.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 10.0,
+     "p10": 12.0,
+     "p50": 17.0,
+     "p90": 19.0,
+     "p95": 20.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 10.0,
+     "p10": 12.0,
+     "p50": 17.0,
+     "p90": 19.0,
+     "p95": 20.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 5.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 15.0,
+     "p95": 16.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 5.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 14.0,
+     "p95": 16.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 4.0,
+     "p10": 5.0,
+     "p50": 9.0,
+     "p90": 14.0,
+     "p95": 15.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 12.0,
+     "p90": 17.0,
+     "p95": 18.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 8.0,
+     "p10": 10.0,
+     "p50": 16.0,
+     "p90": 19.0,
+     "p95": 20.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 10.0,
+     "p10": 12.0,
+     "p50": 17.0,
+     "p90": 19.0,
+     "p95": 20.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 10.0,
+     "p10": 11.0,
+     "p50": 17.0,
+     "p90": 20.0,
+     "p95": 20.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 4.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 15.0,
+     "p95": 16.0
+    }
+   ],
+   "steered": [
+    {
+     "date": "2026-06-16",
+     "p05": 5.0,
+     "p10": 6.0,
+     "p50": 11.0,
+     "p90": 15.0,
+     "p95": 17.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 5.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 15.0,
+     "p95": 16.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 6.0,
+     "p10": 8.0,
+     "p50": 13.0,
+     "p90": 17.0,
+     "p95": 18.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 9.0,
+     "p10": 11.0,
+     "p50": 16.0,
+     "p90": 19.0,
+     "p95": 20.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 10.0,
+     "p10": 12.0,
+     "p50": 17.0,
+     "p90": 20.0,
+     "p95": 21.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 10.0,
+     "p10": 12.0,
+     "p50": 17.0,
+     "p90": 20.0,
+     "p95": 21.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 4.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 15.0,
+     "p95": 17.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 4.0,
+     "p10": 6.0,
+     "p50": 11.0,
+     "p90": 15.0,
+     "p95": 17.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 4.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 14.0,
+     "p95": 16.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 6.0,
+     "p10": 8.0,
+     "p50": 13.0,
+     "p90": 18.0,
+     "p95": 19.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 9.0,
+     "p10": 11.0,
+     "p50": 16.0,
+     "p90": 20.0,
+     "p95": 21.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 10.0,
+     "p10": 12.0,
+     "p50": 17.0,
+     "p90": 21.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 10.0,
+     "p10": 11.0,
+     "p50": 17.0,
+     "p90": 21.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 4.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 15.0,
+     "p95": 17.0
+    }
+   ],
+   "anomaly": null,
+   "sum14": {
+    "p10": 152.0,
+    "p50": 184.0,
+    "p90": 213.0,
+    "mode": "BASELINE",
+    "stock_on_hand": null,
+    "decision": null
+   },
+   "max7": {
+    "p10": 17.0,
+    "p50": 19.0,
+    "p90": 22.0,
+    "mode": "BASELINE",
+    "mechanic_capacity": 18
+   },
+   "statements": [],
+   "note": "Trailhead Sun wrap, numbers in the export. Planning note: Factory gravel demo fleet arrives Saturday morning for our 2-day spring ride event. Last two demo weekends lifted our gravel sales roughly 50-60%.\n[Note received Sunday 2026-06-14. Dates worked out on arrival: Saturday 2026-06-20 through Sunday 2026-06-21.]\nShop whiteboard: TRAILHEAD - SUPPLIER BOARD\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n- call Reyes re: ETA\n[Note received Monday 2026-06-15. Dates worked out on arrival: Tuesday 2026-06-16 through Sunday 2026-06-21.]",
+   "steering": {
+    "delta_pct": 2.7,
+    "baseline_p50_sum": 183.0,
+    "steered_p50_sum": 188.0
+   }
+  },
+  "B03_SUBURBIA|commuter_ebike": {
+   "branch": "B03_SUBURBIA",
+   "category": "commuter_ebike",
+   "sim_date": "2026-06-15",
+   "history": [
+    {
+     "date": "2026-05-17",
+     "units": 12.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 13.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-13",
+     "units": null,
+     "status": "QUARANTINED"
+    },
+    {
+     "date": "2026-06-14",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-15",
+     "units": 9.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [
+    {
+     "date": "2026-06-16",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 6.0,
+     "p90": 10.0,
+     "p95": 12.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 12.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 7.0,
+     "p90": 12.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 4.0,
+     "p10": 6.0,
+     "p50": 11.0,
+     "p90": 17.0,
+     "p95": 19.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 7.0,
+     "p90": 12.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 2.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 10.0,
+     "p95": 12.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 2.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 12.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 2.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 6.0,
+     "p90": 12.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 8.0,
+     "p90": 15.0,
+     "p95": 17.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 4.0,
+     "p10": 6.0,
+     "p50": 11.0,
+     "p90": 18.0,
+     "p95": 20.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 9.0,
+     "p90": 15.0,
+     "p95": 17.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 12.0
+    }
+   ],
+   "steered": [
+    {
+     "date": "2026-06-16",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 7.0,
+     "p90": 12.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 4.0,
+     "p10": 5.0,
+     "p50": 10.0,
+     "p90": 16.0,
+     "p95": 18.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 8.0,
+     "p90": 14.0,
+     "p95": 16.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 2.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 2.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 7.0,
+     "p90": 13.0,
+     "p95": 15.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 4.0,
+     "p10": 5.0,
+     "p50": 10.0,
+     "p90": 16.0,
+     "p95": 18.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 8.0,
+     "p90": 15.0,
+     "p95": 17.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 13.0
+    }
+   ],
+   "anomaly": null,
+   "sum14": {
+    "p10": 78.0,
+    "p50": 109.0,
+    "p90": 145.0,
+    "mode": "BASELINE",
+    "stock_on_hand": 85,
+    "decision": "REORDER NOW"
+   },
+   "max7": {
+    "p10": 9.0,
+    "p50": 13.0,
+    "p90": 19.0,
+    "mode": "BASELINE",
+    "mechanic_capacity": 20
+   },
+   "statements": [],
+   "note": null
+  },
+  "B03_SUBURBIA|gravel_road": {
+   "branch": "B03_SUBURBIA",
+   "category": "gravel_road",
+   "sim_date": "2026-06-15",
+   "history": [
+    {
+     "date": "2026-05-17",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-13",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-14",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-15",
+     "units": 0.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [
+    {
+     "date": "2026-06-16",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 1.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 4.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 4.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 1.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 1.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 4.0,
+     "p95": 5.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 4.0,
+     "p95": 5.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 2.0
+    }
+   ],
+   "steered": [
+    {
+     "date": "2026-06-16",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 1.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 1.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 1.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 1.0,
+     "p95": 2.0
+    }
+   ],
+   "anomaly": null,
+   "sum14": {
+    "p10": 7.0,
+    "p50": 14.0,
+    "p90": 23.0,
+    "mode": "BASELINE",
+    "stock_on_hand": 28,
+    "decision": "HOLD"
+   },
+   "max7": {
+    "p10": 1.0,
+    "p50": 2.0,
+    "p90": 5.0,
+    "mode": "BASELINE",
+    "mechanic_capacity": 20
+   },
+   "statements": [],
+   "note": null
+  },
+  "B03_SUBURBIA|service_bay": {
+   "branch": "B03_SUBURBIA",
+   "category": "service_bay",
+   "sim_date": "2026-06-15",
+   "history": [
+    {
+     "date": "2026-05-17",
+     "units": 4.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 12.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 19.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 20.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 14.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-13",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-14",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-15",
+     "units": 16.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [
+    {
+     "date": "2026-06-16",
+     "p05": 8.0,
+     "p10": 10.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 8.0,
+     "p10": 10.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 8.0,
+     "p10": 10.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 14.0,
+     "p90": 19.0,
+     "p95": 21.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 12.0,
+     "p90": 18.0,
+     "p95": 20.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 7.0,
+     "p90": 12.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 7.0,
+     "p10": 9.0,
+     "p50": 14.0,
+     "p90": 21.0,
+     "p95": 23.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 14.0,
+     "p90": 21.0,
+     "p95": 23.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 14.0,
+     "p90": 21.0,
+     "p95": 23.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 15.0,
+     "p90": 21.0,
+     "p95": 23.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 7.0,
+     "p10": 9.0,
+     "p50": 14.0,
+     "p90": 21.0,
+     "p95": 23.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 5.0,
+     "p10": 6.0,
+     "p50": 11.0,
+     "p90": 17.0,
+     "p95": 19.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 7.0,
+     "p90": 12.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 15.0,
+     "p90": 21.0,
+     "p95": 24.0
+    }
+   ],
+   "steered": [
+    {
+     "date": "2026-06-16",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 21.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 7.0,
+     "p10": 9.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 21.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 12.0,
+     "p90": 18.0,
+     "p95": 20.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 7.0,
+     "p90": 12.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 7.0,
+     "p10": 9.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 11.0,
+     "p90": 17.0,
+     "p95": 19.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 7.0,
+     "p90": 12.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 14.0,
+     "p90": 20.0,
+     "p95": 22.0
+    }
+   ],
+   "anomaly": null,
+   "sum14": {
+    "p10": 148.0,
+    "p50": 181.0,
+    "p90": 220.0,
+    "mode": "BASELINE",
+    "stock_on_hand": null,
+    "decision": null
+   },
+   "max7": {
+    "p10": 15.0,
+    "p50": 19.0,
+    "p90": 24.0,
+    "mode": "BASELINE",
+    "mechanic_capacity": 20
+   },
+   "statements": [],
+   "note": null
+  },
+  "B04_COASTAL|commuter_ebike": {
+   "branch": "B04_COASTAL",
+   "category": "commuter_ebike",
+   "sim_date": "2026-06-15",
+   "history": [
+    {
+     "date": "2026-05-17",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 17.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 13.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 20.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 16.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 16.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 15.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-13",
+     "units": null,
+     "status": "MISSING"
+    },
+    {
+     "date": "2026-06-14",
+     "units": 18.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-15",
+     "units": 2.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [
+    {
+     "date": "2026-06-16",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 5.0,
+     "p90": 9.0,
+     "p95": 11.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 6.0,
+     "p90": 10.0,
+     "p95": 12.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 8.0,
+     "p90": 13.0,
+     "p95": 15.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 5.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 16.0,
+     "p95": 18.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 10.0,
+     "p10": 12.0,
+     "p50": 18.0,
+     "p90": 26.0,
+     "p95": 28.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 13.0,
+     "p90": 19.0,
+     "p95": 21.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 5.0,
+     "p90": 10.0,
+     "p95": 12.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 5.0,
+     "p90": 10.0,
+     "p95": 12.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 8.0,
+     "p90": 14.0,
+     "p95": 16.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 5.0,
+     "p10": 7.0,
+     "p50": 13.0,
+     "p90": 20.0,
+     "p95": 23.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 8.0,
+     "p10": 10.0,
+     "p50": 17.0,
+     "p90": 25.0,
+     "p95": 28.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 8.0,
+     "p10": 9.0,
+     "p50": 16.0,
+     "p90": 24.0,
+     "p95": 27.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 2.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 13.0
+    }
+   ],
+   "steered": [
+    {
+     "date": "2026-06-16",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 5.0,
+     "p90": 10.0,
+     "p95": 12.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 9.0,
+     "p90": 14.0,
+     "p95": 16.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 5.0,
+     "p10": 6.0,
+     "p50": 12.0,
+     "p90": 18.0,
+     "p95": 20.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 9.0,
+     "p10": 10.0,
+     "p50": 17.0,
+     "p90": 25.0,
+     "p95": 28.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 6.0,
+     "p10": 8.0,
+     "p50": 14.0,
+     "p90": 21.0,
+     "p95": 23.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 12.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 1.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 11.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 2.0,
+     "p10": 3.0,
+     "p50": 7.0,
+     "p90": 12.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 9.0,
+     "p90": 15.0,
+     "p95": 17.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 5.0,
+     "p10": 7.0,
+     "p50": 12.0,
+     "p90": 20.0,
+     "p95": 22.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 9.0,
+     "p10": 10.0,
+     "p50": 17.0,
+     "p90": 26.0,
+     "p95": 28.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 7.0,
+     "p10": 9.0,
+     "p50": 15.0,
+     "p90": 23.0,
+     "p95": 26.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 2.0,
+     "p10": 2.0,
+     "p50": 6.0,
+     "p90": 12.0,
+     "p95": 15.0
+    }
+   ],
+   "anomaly": null,
+   "sum14": {
+    "p10": 111.0,
+    "p50": 146.0,
+    "p90": 185.0,
+    "mode": "BASELINE",
+    "stock_on_hand": 150,
+    "decision": "REORDER NOW"
+   },
+   "max7": {
+    "p10": 13.0,
+    "p50": 19.0,
+    "p90": 27.0,
+    "mode": "BASELINE",
+    "mechanic_capacity": 16
+   },
+   "statements": [],
+   "note": null
+  },
+  "B04_COASTAL|gravel_road": {
+   "branch": "B04_COASTAL",
+   "category": "gravel_road",
+   "sim_date": "2026-06-15",
+   "history": [
+    {
+     "date": "2026-05-17",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 3.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 0.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 1.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-13",
+     "units": null,
+     "status": "MISSING"
+    },
+    {
+     "date": "2026-06-14",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-15",
+     "units": 0.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [
+    {
+     "date": "2026-06-16",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 4.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 2.0
+    }
+   ],
+   "steered": [
+    {
+     "date": "2026-06-16",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 2.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 3.0,
+     "p95": 3.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 0.0,
+     "p10": 0.0,
+     "p50": 0.0,
+     "p90": 2.0,
+     "p95": 2.0
+    }
+   ],
+   "anomaly": null,
+   "sum14": {
+    "p10": 5.0,
+    "p50": 10.0,
+    "p90": 18.0,
+    "mode": "BASELINE",
+    "stock_on_hand": 12,
+    "decision": "REORDER NOW"
+   },
+   "max7": {
+    "p10": 1.0,
+    "p50": 2.0,
+    "p90": 4.0,
+    "mode": "BASELINE",
+    "mechanic_capacity": 16
+   },
+   "statements": [],
+   "note": null
+  },
+  "B04_COASTAL|service_bay": {
+   "branch": "B04_COASTAL",
+   "category": "service_bay",
+   "sim_date": "2026-06-15",
+   "history": [
+    {
+     "date": "2026-05-17",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-18",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-19",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-20",
+     "units": 12.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-21",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-22",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-23",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-24",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-25",
+     "units": 12.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-26",
+     "units": 5.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-27",
+     "units": 8.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-28",
+     "units": 13.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-29",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-30",
+     "units": 13.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-05-31",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-01",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-02",
+     "units": 9.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-03",
+     "units": 2.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-04",
+     "units": 13.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-05",
+     "units": 11.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-06",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-07",
+     "units": 12.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-08",
+     "units": 7.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-09",
+     "units": 10.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-10",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-11",
+     "units": 6.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-12",
+     "units": 12.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-13",
+     "units": null,
+     "status": "MISSING"
+    },
+    {
+     "date": "2026-06-14",
+     "units": 13.0,
+     "status": "VALID"
+    },
+    {
+     "date": "2026-06-15",
+     "units": 10.0,
+     "status": "VALID"
+    }
+   ],
+   "baseline": [
+    {
+     "date": "2026-06-16",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 7.0,
+     "p90": 12.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 7.0,
+     "p90": 12.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 4.0,
+     "p10": 5.0,
+     "p50": 9.0,
+     "p90": 13.0,
+     "p95": 15.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 5.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 15.0,
+     "p95": 17.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 12.0,
+     "p90": 17.0,
+     "p95": 19.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 11.0,
+     "p90": 17.0,
+     "p95": 18.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 8.0,
+     "p90": 13.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 7.0,
+     "p90": 12.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 7.0,
+     "p90": 12.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 4.0,
+     "p10": 5.0,
+     "p50": 9.0,
+     "p90": 14.0,
+     "p95": 15.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 5.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 16.0,
+     "p95": 17.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 12.0,
+     "p90": 17.0,
+     "p95": 19.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 5.0,
+     "p10": 6.0,
+     "p50": 11.0,
+     "p90": 17.0,
+     "p95": 18.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 8.0,
+     "p90": 13.0,
+     "p95": 15.0
+    }
+   ],
+   "steered": [
+    {
+     "date": "2026-06-16",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 7.0,
+     "p90": 12.0,
+     "p95": 13.0
+    },
+    {
+     "date": "2026-06-17",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 8.0,
+     "p90": 12.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-18",
+     "p05": 4.0,
+     "p10": 5.0,
+     "p50": 9.0,
+     "p90": 14.0,
+     "p95": 16.0
+    },
+    {
+     "date": "2026-06-19",
+     "p05": 5.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 15.0,
+     "p95": 17.0
+    },
+    {
+     "date": "2026-06-20",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 11.0,
+     "p90": 17.0,
+     "p95": 18.0
+    },
+    {
+     "date": "2026-06-21",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 11.0,
+     "p90": 16.0,
+     "p95": 18.0
+    },
+    {
+     "date": "2026-06-22",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 8.0,
+     "p90": 13.0,
+     "p95": 15.0
+    },
+    {
+     "date": "2026-06-23",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 8.0,
+     "p90": 12.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-24",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 8.0,
+     "p90": 13.0,
+     "p95": 14.0
+    },
+    {
+     "date": "2026-06-25",
+     "p05": 4.0,
+     "p10": 5.0,
+     "p50": 9.0,
+     "p90": 14.0,
+     "p95": 16.0
+    },
+    {
+     "date": "2026-06-26",
+     "p05": 5.0,
+     "p10": 6.0,
+     "p50": 10.0,
+     "p90": 16.0,
+     "p95": 17.0
+    },
+    {
+     "date": "2026-06-27",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 11.0,
+     "p90": 17.0,
+     "p95": 19.0
+    },
+    {
+     "date": "2026-06-28",
+     "p05": 6.0,
+     "p10": 7.0,
+     "p50": 11.0,
+     "p90": 17.0,
+     "p95": 18.0
+    },
+    {
+     "date": "2026-06-29",
+     "p05": 3.0,
+     "p10": 4.0,
+     "p50": 8.0,
+     "p90": 13.0,
+     "p95": 15.0
+    }
+   ],
+   "anomaly": null,
+   "sum14": {
+    "p10": 105.0,
+    "p50": 130.0,
+    "p90": 158.0,
+    "mode": "BASELINE",
+    "stock_on_hand": null,
+    "decision": null
+   },
+   "max7": {
+    "p10": 11.0,
+    "p50": 15.0,
+    "p90": 19.0,
+    "mode": "BASELINE",
+    "mechanic_capacity": 16
+   },
+   "statements": [],
+   "note": null
+  }
+ },
+ "ledger": {
+  "days_run": 3,
+  "cloud_calls": 0,
+  "endpoints": {
+   "qwen4": "http://127.0.0.1:8081/v1",
+   "chronos3": "http://127.0.0.1:8082"
+  },
+  "all_endpoints_loopback": true,
+  "hf_hub_offline": true,
+  "aws_credentials_in_env": false,
+  "non_local_connections": {
+   "checked": true,
+   "count": 0,
+   "processes": 3
+  },
+  "processed_locally": {
+   "pos_exports": 8,
+   "pos_rows": 24,
+   "typed_emails": 4,
+   "manager_notes": 8,
+   "whiteboard_photos": 1
+  },
+  "local_calls": {
+   "qwen4": 20,
+   "chronos3": 19
+  },
+  "translations": {
+   "by_qwen4": 3,
+   "step_shifted_from_cache": 2,
+   "prompt_chars_each": 65000,
+   "metered_api_cost_usd": 0.0
+  },
+  "gpu_memory": [
+   {
+    "gpu": 1,
+    "role": "Qwen4",
+    "used_mib": 22977,
+    "total_mib": 24576
+   },
+   {
+    "gpu": 0,
+    "role": "Chronos-3",
+    "used_mib": 11401,
+    "total_mib": 24576
+   }
+  ]
+ }
+}

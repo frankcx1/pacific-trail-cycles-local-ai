@@ -1,0 +1,3108 @@
+{
+ "label": "qwen4_whiteboard_forms",
+ "model": "qwen4-35b-a3b",
+ "url": null,
+ "started": "2026-12-05T10:02:10",
+ "history_through": "2026-06-12",
+ "baseline_ms": 722,
+ "baseline_cross_learning": false,
+ "thinking_budget_tokens": 2000,
+ "runs": [
+  {
+   "case": "whiteboard_raw_transcription",
+   "repeat": 1,
+   "what": "the whiteboard exactly as the pipeline first passed it on: raw multi-line transcription plus the date line",
+   "branch": "B02_TRAILHEAD",
+   "note": "Shop whiteboard: TRAILHEAD - SUPPLIER BOARD\n\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n\n- call Reyes re: ETA\n[Note received Friday 2026-06-12. Dates worked out on arrival: Saturday 2026-06-13 through Sunday 2026-06-14.]",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     0,
+     1
+    ],
+    "targets": [
+     "gravel_road"
+    ],
+    "ratio": [
+     0.0,
+     0.5
+    ]
+   },
+   "translate_wall_ms": 34860,
+   "attempts": 2,
+   "retries": 1,
+   "errors": [
+    "no call to emit_multivariate_translation (finish_reason 'stop')"
+   ],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "The Shimano brake shipment being delayed 5 days is the cause of the zero-gravel-builds note but adds no separately dated or quantified change to any column.",
+    "The phone call to Reyes about the ETA is an administrative side remark with no forecast effect stated."
+   ],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": false,
+   "reasoning_tokens": 2594,
+   "total_completion_tokens": 3080,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 34.9,
+   "llm_ms": [
+    10238,
+    23939
+   ],
+   "completion_tokens": [
+    831,
+    2249
+   ],
+   "prompt_tokens": [
+    20150,
+    20150
+   ],
+   "reasoning_chars": [
+    2026,
+    7936
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       1
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      0.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 10238,
+     "finish_reason": "stop",
+     "usage": {
+      "completion_tokens": 831,
+      "prompt_tokens": 20150,
+      "total_tokens": 20981,
+      "prompt_tokens_details": {
+       "cached_tokens": 18238
+      }
+     },
+     "timings": {
+      "cache_n": 18238,
+      "prompt_n": 1912,
+      "prompt_ms": 951.159,
+      "prompt_per_token_ms": 0.4974680962343096,
+      "prompt_per_second": 2010.179160371715,
+      "predicted_n": 831,
+      "predicted_ms": 8521.503,
+      "predicted_per_token_ms": 10.26687108433735,
+      "predicted_per_second": 97.40065807639802
+     },
+     "error": "no call to emit_multivariate_translation (finish_reason 'stop')",
+     "reader_error": null,
+     "tool_arguments": null,
+     "raw_tool_calls": null,
+     "reasoning": "We need to parse source text. Only one shop, columns: commuter_ebike, gravel_road, service_bay. Manager note: Shimano brake shipment delayed 5 days; 0 gravel builds available until Monday. Note received Friday 2026-06-12; dates: Saturday 2026-06-13 through Sunday 2026-06-14.\n\nSo gravel builds unavailable 0 from Sat 6/13 to Sun 6/14 (steps 0 and 1). \"until Monday\" means back Monday, so last step in force is Sunday 6/14 step 1, M=2.\n\nShimano brake shipment delayed 5 days: affects gravel builds? Brake shipment delayed\u2014probably affects builds (gravel_road). Text says 0 gravel builds available until Monday. Delayed 5 days\u2014could imply builds remain unavailable? Actually the note ties: Shimano brake shipment delayed 5 days, so 0 gravel builds available until Monday. The Monday likely is 2026-06-15 (step 2). So a temporary level shift down for 2 steps: pin at 0 for gravel_road.\n\nOther columns: commuter_ebike and service_bay\u2014no statements from text. Should we leave them omitted entirely? Yes, omit columns with no statements.\n\nClaim list:\n- gravel builds unavailable 0 from 6/13 to 6/14 -> KEEP (temporary level_shift, pin 0, 2 steps).\n- brake shipment delayed 5 days -> affects gravel availability; the text dates effect as 0 builds until Monday. One event: gravel builds unavailable. 5 days delay but note says until Monday (2 days). Use the explicit date.\n\nDirection gravel_road: down because builds unavailable/closure.\nSIZE: pin at 0 (closure), level_shift held 2 steps, pin 0 allowed.\nPOS: start step 0 = 2026-06-13; last step in force = 1 (Sunday 2026-06-14), M=2 (Monday 2026-06-15).\nAnchor: span start_step 0 end_step 1, dates 2026-06-13 to 2026-06-14.\n\nSentence: \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\"\n\nChecklist: pin 0 always allowed. Confidence high, source text.\n\nNo unplaced events. \"call Reyes re: ETA\" not an event.\n\nEmit with only gravel_road entry.",
+     "reasoning_chars": 2026,
+     "content": "{\n  \"per_variate\": [\n    {\n      \"variate\": \"gravel_road\",\n      \"statements\": [\n        {\n          \"sentence\": \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\",\n          \"type\": \"level_shift\",\n          \"direction\": \"down\",\n          \"source\": \"text\",\n          \"confidence\": \"high\",\n          \"anchor\": {\n            \"kind\": \"span\",\n            \"episodes\": [\n              {\n                \"start_step\": 0,\n                \"end_step\": 1,\n                \"start_date\": \"2026-06-13\",\n                \"end_date\": \"2026-06-14\"\n              }\n            ],\n            \"period_steps\": null,\n            \"phase_marks\": null\n          }\n        }\n      ]\n    }\n  ],\n  \"unplaced_events\": []\n}",
+     "think_tags_in_content": false,
+     "raw_statements": null,
+     "kept_statements": null,
+     "dropped_statements": null,
+     "unplaced_events": null,
+     "reasoning_effort": "low",
+     "reasoning_tokens": 594,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    },
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 23939,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 2249,
+      "prompt_tokens": 20150,
+      "total_tokens": 22399,
+      "prompt_tokens_details": {
+       "cached_tokens": 20146
+      }
+     },
+     "timings": {
+      "cache_n": 20146,
+      "prompt_n": 4,
+      "prompt_ms": 115.306,
+      "prompt_per_token_ms": 28.8265,
+      "prompt_per_second": 34.690302325984774,
+      "predicted_n": 2249,
+      "predicted_ms": 23531.261,
+      "predicted_per_token_ms": 10.467642793594305,
+      "predicted_per_second": 95.5324918626333
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 0,
+             "end_step": 1,
+             "start_date": "2026-06-13",
+             "end_date": "2026-06-14"
+            }
+           ],
+           "phase_marks": null
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": [
+       "The Shimano brake shipment being delayed 5 days is the cause of the zero-gravel-builds note but adds no separately dated or quantified change to any column.",
+       "The phone call to Reyes about the ETA is an administrative side remark with no forecast effect stated."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 0, \"end_step\": 1, \"start_date\": \"2026-06-13\", \"end_date\": \"2026-06-14\"}], \"phase_marks\": null}}]}],\"unplaced_events\":[\"The Shimano brake shipment being delayed 5 days is the cause of the zero-gravel-builds note but adds no separately dated or quantified change to any column.\", \"The phone call to Reyes about the ETA is an administrative side remark with no forecast effect stated.\"]}"
+       },
+       "id": "AamoK7ci7XFIQIqKl9Aw8kolNAXjfixV"
+      }
+     ],
+     "reasoning": "We need answer with tool call. Need parse. User gives columns, stats, covariates, source text. Need produce multivariate translation statements. Need follow long instructions carefully.\n\nWe need identify events affecting series. Source text: about series definitions. Manager note: Shop whiteboard supplier board. Shimano brake shipment delayed 5 days. 0 gravel builds available until Monday. Call Reyes re ETA. Note received Friday 2026-06-12. Dates worked out on arrival: Saturday 2026-06-13 through Sunday 2026-06-14.\n\nNeed place events on columns. Likely \"0 gravel builds available until Monday\" affects gravel_road (gravel and road bike builds sold). Delayed Shimano brake shipment 5 days maybe affects gravel builds? Text says 0 gravel builds available until Monday. Since note received Fri 2026-06-12, dates worked out Saturday 2026-06-13 through Sunday 2026-06-14. Monday is 2026-06-15 step 2. \"until Monday\" means available until Monday? Or zero gravel builds available until Monday. If zero until Monday, last step in force is Sunday 2026-06-14 (step 1), old level back at Monday step 2? Need interpret \"until Monday\" maybe Monday is when available again? In examples, \"to B\"/\"until B\" -> B's step is last in force? But for reopens on B, last before B. \"until Monday\" ambiguous: if zero builds available until Monday (inclusive?) Usually until Monday means through Sunday, available Monday. Note dates worked out Saturday 2026-06-13 through Sunday 2026-06-14, so zero period steps 0 and 1, return at step 2 (Monday). A temporary level shift down from step 0 to step 1, old level back at step 2. But pin at 0? \"0 gravel builds available\" means series gravel_road pinned at exactly 0? It is a count of builds sold; if zero available, likely no gravel builds sold? However column includes gravel and road bike builds sold; note specifically \"0 gravel builds available\" not necessarily road builds? The column gravel_road = gravel and road bike builds sold. The shortage affects gravel builds availability; maybe gravel_road as whole? We only know 0 gravel builds available, not all gravel_road sold zero; could be gravel builds subset. But source says columns: gravel_road = gravel and road bike builds sold. Manager note: \"0 gravel builds available until Monday\" likely for gravel builds, a component? We need avoid inventing. It may affect gravel_road series? The text names \"gravel builds\" which is part of gravel_road. But column is gravel and road bike builds sold. If 0 gravel builds available, gravel builds sold zero; road builds may still sold? But no separate column. Since only column includes gravel_road, a shortage of gravel builds likely lowers gravel_road. However pin at 0? If gravel builds unavailable, the total gravel_road could still include road builds; but no info. Need decide.\n\nThe prompt likely designed: supplier board says Shimano brake shipment delayed 5 days, 0 gravel builds available until Monday. We need statement for gravel_road maybe temporary level shift/pin at 0. Maybe also service_bay? Shimano brake shipment delayed could affect service work orders? Not stated. Commuter e-bike? Brake shipment maybe affects e-bikes? Not stated. Only 0 gravel builds available. The delayed shipment is the cause of zero gravel builds, but event is zero available until Monday. We should state gravel_road.\n\nNeed also consider \"Shimano brake shipment delayed 5 days\" itself. It says delayed 5 days; dates worked out on arrival: Saturday 2026-06-13 through Sunday 2026-06-14. Wait delayed 5 days from Friday 2026-06-12 would be Wednesday 2026-06-17? But note says dates worked out Saturday through Sunday. It might indicate shipment unavailable until Monday? Let's parse: \"Shimano brake shipment delayed 5 days / 0 gravel builds available until Monday\". Note received Friday 2026-06-12. Dates worked out on arrival: Saturday 2026-06-13 through Sunday 2026-06-14. Maybe \"until Monday\" means through Sunday, because Monday (2026-06-15) is when shipment arrives? The 5 days delay maybe from previous expected date? But the worked-out dates say Saturday through Sunday. So event period steps 0-1. If delayed 5 days from arrival? Friday +5 days = Wednesday. But they worked out only Sat-Sun, maybe because note received Friday, zero builds available until Monday (next day after Sunday). Need not use delayed 5 days for placement beyond zero builds until Monday. Could \"delayed 5 days\" be an event that affects gravel_road for 5 days? It says Shimano brake shipment delayed 5 days, then 0 gravel builds available until Monday. If shipment delayed 5 days from Friday? 5 days delay could mean not available until Wednesday (step 4?). But \"until Monday\" contradicts? Maybe the note was written on arrival, dates worked out Saturday through Sunday (because Monday is first day available). If shipment delayed 5 days, maybe it had been expected Saturday and now delayed 5 days to Thursday? But no, \"0 gravel builds available until Monday\" is explicit.\n\nNeed determine statements types, sizes, anchors.\n\nSeries stats:\ncommuter_ebike: min 0 max 10 range 10 std 2.294 mean 3.044 last 5 recent 4.5.\ngravel_road: min 0 max 9 range 9 std 1.965 mean 2.028 last 1 recent 2.\nservice_bay: min 1 max 18 range 17 std 4.56 mean 10.483 last 18 recent 15.5. dominant cycle period 7 steps swing 11.08.\n\nKnown-future covariates rain/temp. Source text doesn't mention covariates. Could use covariate effects? The instructions: usual effect of known-future covariate when tied to values and history shows response; but no text. Probably no statements from covariates.\n\nNeed maybe seasonality? There is dominant cycle for service_bay period 7 steps, swing 11.08. But source text doesn't mention cycle; dataset notes? The per-column stats include dominant cycle: period 7 steps, swing 11.08. Does that count as source? The prompt says sources are text and dataset notes, and your own knowledge. Per-column context statistics include dominant cycle; maybe dataset notes? It says \"dominant cycle: period 7 steps, swing 11.08\" under service_bay. This is a statistic, not necessarily text. Can we state cycle from statistics? SEASONALITY says a regular cycle is a seasonality statement when your SOURCES give it and do not say it stops. Sources include dataset notes and own knowledge. The \"dominant cycle\" is in per-column context statistics, not dataset notes? It might be a dataset note? Need see if we should state service_bay weekly cycle. The prompt includes \"dominant cycle: period 7 steps, swing 11.08\" for service_bay. It might be an anchor/statistic. But seasonality statement requires highs/lows from sources. If only period given, can state period alone? SEASONALITY: \"the period alone is a whole statement\". \"A regular cycle ... is a seasonality statement, one per cycle, when your SOURCES give it ... also when they say nothing about its highs and lows: the period alone is a whole statement.\" Is the dominant cycle statistic a source? It is in context statistics, not explicitly source text or dataset notes. The source text [about_this_series] gives column definitions. Manager note no cycle. But per-column stats are provided as dataset context. The instructions mention \"the dataset's own description\" for scenario. It may not count as source for seasonality. We need be conservative. However the stats include dominant cycle likely to allow statements about cycle? But no high/low times. Could state service_bay regular cycle repeating every 7 steps, no highs/lows. But does it affect forecast? The model may already know from history. If context has 180 daily steps, 180/7 = 25.7 > 10, rule says More than about 10: the model sees it, drop it. Ah service_bay dominant cycle period 7 on daily grid: context steps / P = 180/7 \u2248 25.7, >10, drop. So no seasonality.\n\nNeed maybe commuter_ebike, service_bay no statements. gravel_road statement.\n\nLet's construct claim list:\n- Shimano brake shipment delayed 5 days: cause? maybe",
+     "reasoning_chars": 7936,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "The Shimano brake shipment being delayed 5 days is the cause of the zero-gravel-builds note but adds no separately dated or quantified change to any column.",
+      "The phone call to Reyes about the ETA is an administrative side remark with no forecast effect stated."
+     ],
+     "reasoning_effort": "low",
+     "reasoning_tokens": 2000,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 457,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 12.0,
+     "window_steered": 11.0,
+     "window_ratio": 0.917,
+     "outside_ratio": 1.022
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      3.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 0.0,
+     "window_ratio": 0.0,
+     "outside_ratio": 0.926
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.0
+    }
+   },
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "pct": -100.0
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "units": -5.0,
+    "pct": -100.0
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 0.0,
+   "outside_ratio": 0.926,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": true,
+   "verdict": "PASS"
+  },
+  {
+   "case": "whiteboard_one_sentence",
+   "repeat": 1,
+   "what": "the same whiteboard as one plain sentence plus the date line",
+   "branch": "B02_TRAILHEAD",
+   "note": "Shop whiteboard, read from a photo: Shimano brake shipment delayed 5 days. 0 gravel builds available until Monday.\n[Note received Friday 2026-06-12. Dates worked out on arrival: Saturday 2026-06-13 through Sunday 2026-06-14.]",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     0,
+     1
+    ],
+    "targets": [
+     "gravel_road"
+    ],
+    "ratio": [
+     0.0,
+     0.5
+    ]
+   },
+   "translate_wall_ms": 10517,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "Shimano brake shipment delayed 5 days: the note ties it only to the dated zero-stock window (Sat 2026-06-13 to Sun 2026-06-14) for builds, already stated; no separate effect on any other column is asserted."
+   ],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 655,
+   "total_completion_tokens": 909,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 10.5,
+   "llm_ms": [
+    10148
+   ],
+   "completion_tokens": [
+    909
+   ],
+   "prompt_tokens": [
+    20138
+   ],
+   "reasoning_chars": [
+    2396
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       1
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      0.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 10148,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 909,
+      "prompt_tokens": 20138,
+      "total_tokens": 21047,
+      "prompt_tokens_details": {
+       "cached_tokens": 19634
+      }
+     },
+     "timings": {
+      "cache_n": 19634,
+      "prompt_n": 504,
+      "prompt_ms": 301.607,
+      "prompt_per_token_ms": 0.5984265873015874,
+      "prompt_per_second": 1671.0487488685606,
+      "predicted_n": 909,
+      "predicted_ms": 9488.378,
+      "predicted_per_token_ms": 10.44975550660793,
+      "predicted_per_second": 95.69601885590981
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 0,
+             "end_step": 1,
+             "start_date": "2026-06-13",
+             "end_date": "2026-06-14"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": [
+       "Shimano brake shipment delayed 5 days: the note ties it only to the dated zero-stock window (Sat 2026-06-13 to Sun 2026-06-14) for builds, already stated; no separate effect on any other column is asserted."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 0, \"end_step\": 1, \"start_date\": \"2026-06-13\", \"end_date\": \"2026-06-14\"}]}}]}],\"unplaced_events\":[\"Shimano brake shipment delayed 5 days: the note ties it only to the dated zero-stock window (Sat 2026-06-13 to Sun 2026-06-14) for builds, already stated; no separate effect on any other column is asserted.\"]}"
+       },
+       "id": "Drg6Y7186lmUfyggoORlTcOAlkkJK8cI"
+      }
+     ],
+     "reasoning": "We need to parse. Shop: three columns. Note: Shimano brake shipment delayed 5 days. 0 gravel builds available until Monday. Note received Fri 2026-06-12, dates worked out: Sat 2026-06-13 through Sun 2026-06-14 (steps 0-1). \"0 gravel builds available until Monday\" \u2014 gravel_road zero from step 0 to... Monday = 2026-06-15 step 2. \"until Monday\" likely available again Monday, so zero Sat and Sun, steps 0-1, pin at 0 for 2 steps? Delayed 5 days \u2014 but the note dates worked out as Sat through Sun only. The 5-day delay perhaps relates to... only gravel builds affected by brakes? Actually Shimano brakes could affect commuter e-bikes? Text says only \"0 gravel builds available until Monday\". The 5-day shipment delay might be background/unclear effect. The note's own dates: 0 gravel builds until Monday, i.e. Sat 13\u2013Sun 14, back Monday step 2. So gravel_road: temporary level shift down, pin at 0? Closure: \"0 builds available\" = closure of that outlet \u2192 pin at 0 for 2 steps. But pin only for level_shift held 1 to 512 steps, yes 2 steps. Direction down, size pin 0.\n\nActually \"available\" means inventory; builds sold would be 0. Yes closure \u2192 pin at 0.\n\nStart step 0, last step in force 1, M=2. Episode start 0 end 1, dates 2026-06-13 to 2026-06-14.\n\nCommuter e-bikes: nothing stated. The 5-day brake shipment delay \u2014 affects gravel builds per note. No statement for commuter_ebike.\n\nService bay: nothing.\n\nunplaced_events: \"Shimano brake shipment delayed 5 days\" \u2014 no direction/effect on other series; but it's the cause of gravel zero. Could note the 5-day delay extends beyond the note's dated window? The note says dates worked out: Sat through Sun. So delay effect only through Sunday. Fine.\n\nChecklist: sentence template level_shift TEMPORARY: \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\"\n\nSource: text (date and direction given). Confidence high. Anchor kind span, episode start_step 0 end_step 1 dates.\n\n\"0 steps into the forecast window\"? Old level back at step 0 phrasing is for returning before window. Here start at step 0 and return at step 2. Sentence: \"occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window\". Fine.\n\nShould I emit only gravel_road entry? Yes, omit others.",
+     "reasoning_chars": 2396,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "Shimano brake shipment delayed 5 days: the note ties it only to the dated zero-stock window (Sat 2026-06-13 to Sun 2026-06-14) for builds, already stated; no separate effect on any other column is asserted."
+     ],
+     "reasoning_effort": "low",
+     "reasoning_tokens": 655,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 488,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 12.0,
+     "window_steered": 11.0,
+     "window_ratio": 0.917,
+     "outside_ratio": 1.022
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      3.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 0.0,
+     "window_ratio": 0.0,
+     "outside_ratio": 0.926
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.0
+    }
+   },
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "pct": -100.0
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "units": -5.0,
+    "pct": -100.0
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 0.0,
+   "outside_ratio": 0.926,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": true,
+   "verdict": "PASS"
+  },
+  {
+   "case": "whiteboard_raw_transcription",
+   "repeat": 2,
+   "what": "the whiteboard exactly as the pipeline first passed it on: raw multi-line transcription plus the date line",
+   "branch": "B02_TRAILHEAD",
+   "note": "Shop whiteboard: TRAILHEAD - SUPPLIER BOARD\n\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n\n- call Reyes re: ETA\n[Note received Friday 2026-06-12. Dates worked out on arrival: Saturday 2026-06-13 through Sunday 2026-06-14.]",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     0,
+     1
+    ],
+    "targets": [
+     "gravel_road"
+    ],
+    "ratio": [
+     0.0,
+     0.5
+    ]
+   },
+   "translate_wall_ms": 21495,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": [],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 1757,
+   "total_completion_tokens": 1947,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 21.5,
+   "llm_ms": [
+    21118
+   ],
+   "completion_tokens": [
+    1947
+   ],
+   "prompt_tokens": [
+    20150
+   ],
+   "reasoning_chars": [
+    7271
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       1
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      0.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 21118,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 1947,
+      "prompt_tokens": 20150,
+      "total_tokens": 22097,
+      "prompt_tokens_details": {
+       "cached_tokens": 19634
+      }
+     },
+     "timings": {
+      "cache_n": 19634,
+      "prompt_n": 516,
+      "prompt_ms": 281.32,
+      "prompt_per_token_ms": 0.5451937984496124,
+      "prompt_per_second": 1834.2101521399118,
+      "predicted_n": 1947,
+      "predicted_ms": 20462.749,
+      "predicted_per_token_ms": 10.515287255909557,
+      "predicted_per_second": 95.09963690606772
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 0,
+             "end_step": 1,
+             "start_date": "2026-06-13",
+             "end_date": "2026-06-14"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": []
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 0, \"end_step\": 1, \"start_date\": \"2026-06-13\", \"end_date\": \"2026-06-14\"}]}}]}],\"unplaced_events\":[]}"
+       },
+       "id": "AVYXGISdFBP3mKYxQlcbIXOCx92vdKlP"
+      }
+     ],
+     "reasoning": "We need answer to user. Need emit tool. Need think through. User gives columns commuter_ebike, gravel_road, service_bay. Text manager note: Shimano brake shipment delayed 5 days; 0 gravel builds available until Monday. Note received Friday 2026-06-12. Dates worked out on arrival: Saturday 2026-06-13 through Sunday 2026-06-14. Forecast starts step0 Sat 2026-06-13. \"0 gravel builds available until Monday\" likely affects gravel_road (gravel and road bike builds sold) only? Shimano brake shipment delayed, no gravel builds available until Monday. Commuter e-bikes? service bay? Maybe not. Need statement for gravel_road. Text says zero gravel builds available until Monday. This is closure/availability 0 for Saturday and Sunday (steps 0 and 1) on daily grid. \"until Monday\" means last step in force Sunday 2026-06-14 (step1), old level back at Monday 2026-06-15 (step2) M=2. Since 1-3 steps jump? Could use level_shift TEMPORARY or jump. It is pin at 0? Pin only level_shift held 1 to 512 steps, zero closure always pin. Text says 0 available. We can state level_shift temporary with pin at exactly 0 while lasts, occurring at 0 steps into forecast window, returning to previous baseline 2 steps into forecast window. Anchor episode start 0 end1 (last in force), dates 2026-06-13 to 2026-06-14. Direction down because no gravel builds available (outlet/source closes? gravel builds unavailable). Source text. Confidence high. Size pin 0. Need maybe unplaced? \"Shimano brake shipment delayed 5 days\" perhaps affects gravel builds? The note's dates specify 0 gravel builds until Monday. Maybe shipment delayed 5 days from Friday = Wednesday? But \"until Monday\" explicit. We state gravel. Could \"delayed 5 days\" also service_bay? No. Maybe service bay work orders could be affected by brake shipment? Text only says 0 gravel builds available; service work orders not necessarily. Shimano brake shipment delay could affect service? But no direction/availability for service. DROP background/no claim. Commuter e-bikes? No.\n\nNeed consider seasonality? Dataset notes: dominant cycle service_bay period 7. No text says weekly? We can use dataset notes as sources? For service_bay dominant cycle period 7, swing 11.08. But SEASONALITY says regular cycle when sources give it and do not say it stops. Dataset notes count as text. For service_bay, dominant cycle period 7 steps. Context 180/7 ~25.7 periods >10 drop. So no seasonality. Commuter/gravel no cycle.\n\nNeed emit one per_variate entry for gravel_road only. Statements maybe one. Need anchor kind span? level_shift temporary episode start_step 0 end_step1. Is end_step last step in force. Yes. Sentence template: \"a temporary positive level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\" Wait direction down? For temporary level shift, head word positive/negative corresponds direction? Example closure down: \"a temporary negative level shift ... with values at exactly 0\". So sentence should be negative level shift. Direction down. The template says [positive|negative]. Use negative.\n\nQuantity: pin at exactly 0 while it lasts. \"with values at exactly 0 while it lasts.\" The template says quantity pin: \"with values at exactly V while it lasts\". Yes.\n\nBut is level_shift held 1 to 512 steps? It lasts 2 steps, pin at 0 allowed. It is a closure? \"0 gravel builds available\" means sold? If no builds available, sales of gravel builds zero? It says builds sold; available 0 maybe sales could still be zero. Pin at 0 is source. Good.\n\nNeed ensure no name/domain in sentence: no \"gravel\"? The sentence can't name series. It says no names. Our sentence has no names. Variate field real name. Good.\n\nNeed maybe statement type level_shift, direction down, source text, confidence high, anchor kind span, episodes start_date 2026-06-13 end_date 2026-06-14. start_step 0 end_step 1. phase_marks none. period_steps null? Schema for anchor episodes only start/end; phase_marks optional. For non-cycle, omit phase_marks? The tool schema includes phase_marks optional. In examples include only kind, episodes. We can omit phase_marks. Need exact JSON.\n\nNeed check \"until Monday\" in note received Friday. Dates worked out: Saturday through Sunday. Step0 Sat, step1 Sun. M=2 Monday. End step1. Good.\n\nCould there be an event \"Shimano brake shipment delayed 5 days\" starting Friday? It may mean shipment unavailable for 5 days from Friday: Friday June 12 through Wednesday June 17? But note says dates worked out on arrival Saturday through Sunday specifically. The event \"0 gravel builds available until Monday\" is the relevant. The \"delayed 5 days\" could be unplaced? It is tied to brake shipment, but no direct series effect except maybe gravel builds availability. We can ignore or unplaced? If cannot express? It might be an event named with date? Received Friday, delayed 5 days -> Wednesday? But text's own worked out dates limit. We should not invent. Maybe \"delayed 5 days\" could imply no brake shipment for five days, affecting service_bay? But no. Could be unplaced_events: \"Shimano brake shipment delayed 5 days (no explicit effect on any column beyond the stated zero gravel-build availability)\". But unplaced_events should list events in text that could not be placed on any column. Is this necessary? If we place gravel event, maybe the delay itself not separately. Could include? Might be okay empty. But if text says \"Shimano brake shipment delayed 5 days\" and \"0 gravel builds available until Monday\", the first is cause, not separate. No unplaced.\n\nNeed maybe for service_bay? If Shimano brake shipment delayed, service work orders for brakes may drop? But text doesn't say. Could world knowledge? A supplier delay of brakes could affect service if they need brakes. But not asserted. DROP.\n\nNeed call tool only. Ensure per_variate exact column name \"gravel_road\". Sentence exact template. Let's craft.\n\nCheck checklist: level_shift starts step0 with change dated Saturday? Text note received Friday and dates worked out Saturday through Sunday. Step0. OK. Only statement for event. Size from pin exactly 0. Direction down. Dates match. Template word for word? \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\" The template: \"a temporary [positive|negative] level shift, occurring at <position><rise>, returning to the previous baseline <position><return>, <quantity>.\" position for before? \"0 steps into the forecast window\" (old level? Actually return at step2). <position> maybe \"2 steps into the forecast window\". Good. For occurring at step0: \"0 steps into the forecast window\". Good.\n\nAnchor kind span because one episode. start_date/end_date. Need end_date of last step in force = 2026-06-14. Good.\n\nCould use jump one-off negative shock at step0 decaying? But pin requires level_shift. Pin at 0 only level_shift. Good.\n\nNeed maybe if \"0 gravel builds available\" means inventory zero, not sales zero. But the series is builds sold. If no builds available, likely sales zero. Text says available; direction maybe down to 0. Good.\n\nLet's final tool.",
+     "reasoning_chars": 7271,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [],
+     "reasoning_effort": "low",
+     "reasoning_tokens": 1757,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 562,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 12.0,
+     "window_steered": 11.0,
+     "window_ratio": 0.917,
+     "outside_ratio": 1.022
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      3.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 0.0,
+     "window_ratio": 0.0,
+     "outside_ratio": 0.926
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.0
+    }
+   },
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "pct": -100.0
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "units": -5.0,
+    "pct": -100.0
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 0.0,
+   "outside_ratio": 0.926,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": true,
+   "verdict": "PASS"
+  },
+  {
+   "case": "whiteboard_one_sentence",
+   "repeat": 2,
+   "what": "the same whiteboard as one plain sentence plus the date line",
+   "branch": "B02_TRAILHEAD",
+   "note": "Shop whiteboard, read from a photo: Shimano brake shipment delayed 5 days. 0 gravel builds available until Monday.\n[Note received Friday 2026-06-12. Dates worked out on arrival: Saturday 2026-06-13 through Sunday 2026-06-14.]",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     0,
+     1
+    ],
+    "targets": [
+     "gravel_road"
+    ],
+    "ratio": [
+     0.0,
+     0.5
+    ]
+   },
+   "translate_wall_ms": 12152,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "Shimano brake shipment delayed 5 days: the note gives no stated effect of the delay itself on the other columns beyond the gravel builds being unavailable, so it is not placed on commuter_ebike or service_bay."
+   ],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 835,
+   "total_completion_tokens": 1070,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 12.2,
+   "llm_ms": [
+    11809
+   ],
+   "completion_tokens": [
+    1070
+   ],
+   "prompt_tokens": [
+    20138
+   ],
+   "reasoning_chars": [
+    3263
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       1
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      0.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 11809,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 1070,
+      "prompt_tokens": 20138,
+      "total_tokens": 21208,
+      "prompt_tokens_details": {
+       "cached_tokens": 19634
+      }
+     },
+     "timings": {
+      "cache_n": 19634,
+      "prompt_n": 504,
+      "prompt_ms": 270.42,
+      "prompt_per_token_ms": 0.536547619047619,
+      "prompt_per_second": 1863.7674728200575,
+      "predicted_n": 1070,
+      "predicted_ms": 11165.507,
+      "predicted_per_token_ms": 10.44481478016838,
+      "predicted_per_second": 95.741286087591
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 0,
+             "end_step": 1,
+             "start_date": "2026-06-13",
+             "end_date": "2026-06-14"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": [
+       "Shimano brake shipment delayed 5 days: the note gives no stated effect of the delay itself on the other columns beyond the gravel builds being unavailable, so it is not placed on commuter_ebike or service_bay."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 0, \"end_step\": 1, \"start_date\": \"2026-06-13\", \"end_date\": \"2026-06-14\"}]}}]}],\"unplaced_events\":[\"Shimano brake shipment delayed 5 days: the note gives no stated effect of the delay itself on the other columns beyond the gravel builds being unavailable, so it is not placed on commuter_ebike or service_bay.\"]}"
+       },
+       "id": "75T1uefzwhpW2Vav9ICgWkxEWTVbB3Xt"
+      }
+     ],
+     "reasoning": "We need to parse. Shop: Trailhead Outpost branch, bicycle retailer. Columns: commuter_ebike (commuter e-bikes sold), gravel_road (gravel and road bike builds sold), service_bay (service work orders closed). Manager note: Shimano brake shipment delayed 5 days. 0 gravel builds available until Monday. Note received Friday 2026-06-12; dates worked out: Saturday 2026-06-13 through Sunday 2026-06-14.\n\nSo gravel builds available = 0 for Sat 6/13 and Sun 6/14 \u2192 steps 0 and 1. Until Monday 6/15 (step 2), so last step in force is 1 (Sun), M = 2. Pin at 0 for 2 steps \u2192 temporary level_shift with pin at 0? Pin only when held 1-512 steps; pin at 0 allowed. Yes: \"with values at exactly 0 while it lasts.\"\n\nWait \u2014 is a pin right? \"0 gravel builds available until Monday\" \u2192 the shop cannot sell gravel builds \u2192 sales pinned at 0. Pin at 0 always allowed. Direction down. Source: text (gives event, date, direction).\n\nDoes the brake shipment delay affect commuter_ebike or service_bay? Shimano brakes are components; brake shipment delayed 5 days \u2014 could affect builds (gravel_road builds use brakes?) but the note only says gravel builds available 0. The delay is the cause of unavailability. Only state what's asserted: gravel_road zero. Service bay? Service work orders might be delayed by brake shortage... not stated. Drop.\n\nHmm, \"Shimano brake shipment delayed 5 days\" \u2014 5 days from 6/12? That's just the cause. The only asserted effect: 0 gravel builds until Monday.\n\nSo one statement: gravel_road, temporary negative level shift, at step 0, returning to previous baseline 2 steps into the forecast window, pin at 0.\n\nAnchor: span, start_step 0, end_step 1, dates 2026-06-13, 2026-06-14.\n\nTemplate: \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\"\n\nWait, rise clause optional. Fine.\n\nShould we also consider a jump (1-3 steps)? Table says level steps away for 1-3 steps and comes back \u2192 jump (decaying) or level_shift temporary. Pin is only for level_shift. Pin at 0 fits closure better. Use level_shift temporary with pin.\n\nAlso check seasonality for service_bay: dominant cycle period 7 steps in statistics \u2014 but that's read off statistics, and the text doesn't state a cycle. Sources: dataset notes/statistics? The rule: DROP \"a trend or noise change your sources describe without a date outside a scenario field, or that you would only read off this series' own statistics\". A cycle from statistics \u2014 the dominant cycle listed. Hmm, seasonality requires sources give it. The statistics listing \"dominant cycle\" is not text. I'd drop it. Actually the model already sees it presumably. Drop.\n\nunplaced_events: maybe nothing, or note the brake delay affecting other columns? I'll list empty... Let's mention nothing unplaced? Could add \"Shimano brake shipment delayed 5 days \u2014 no stated effect on commuter_ebike or service_bay beyond the gravel builds\". But unplaced_events is for events that could not be placed. The brake delay caused the gravel zero, placed. I'll leave empty list.\n\nActually maybe I should note that a 5-day brake delay could affect other sales but text gives no direction/effect \u2014 leave out.\n\nEmit.",
+     "reasoning_chars": 3263,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "Shimano brake shipment delayed 5 days: the note gives no stated effect of the delay itself on the other columns beyond the gravel builds being unavailable, so it is not placed on commuter_ebike or service_bay."
+     ],
+     "reasoning_effort": "low",
+     "reasoning_tokens": 835,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 500,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 12.0,
+     "window_steered": 11.0,
+     "window_ratio": 0.917,
+     "outside_ratio": 1.022
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      3.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 0.0,
+     "window_ratio": 0.0,
+     "outside_ratio": 0.926
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.0
+    }
+   },
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "pct": -100.0
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "units": -5.0,
+    "pct": -100.0
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 0.0,
+   "outside_ratio": 0.926,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": true,
+   "verdict": "PASS"
+  },
+  {
+   "case": "whiteboard_raw_transcription",
+   "repeat": 3,
+   "what": "the whiteboard exactly as the pipeline first passed it on: raw multi-line transcription plus the date line",
+   "branch": "B02_TRAILHEAD",
+   "note": "Shop whiteboard: TRAILHEAD - SUPPLIER BOARD\n\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n\n- call Reyes re: ETA\n[Note received Friday 2026-06-12. Dates worked out on arrival: Saturday 2026-06-13 through Sunday 2026-06-14.]",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     0,
+     1
+    ],
+    "targets": [
+     "gravel_road"
+    ],
+    "ratio": [
+     0.0,
+     0.5
+    ]
+   },
+   "translate_wall_ms": 9229,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "Shimano brake shipment delayed 5 days: no dated effect on any column given beyond the availability window the note works out (Saturday 2026-06-13 through Sunday 2026-06-14); the 5-day delay itself carries no placed date or size."
+   ],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 525,
+   "total_completion_tokens": 780,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 9.2,
+   "llm_ms": [
+    8862
+   ],
+   "completion_tokens": [
+    780
+   ],
+   "prompt_tokens": [
+    20150
+   ],
+   "reasoning_chars": [
+    1867
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       1
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      0.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 8862,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 780,
+      "prompt_tokens": 20150,
+      "total_tokens": 20930,
+      "prompt_tokens_details": {
+       "cached_tokens": 19634
+      }
+     },
+     "timings": {
+      "cache_n": 19634,
+      "prompt_n": 516,
+      "prompt_ms": 264.918,
+      "prompt_per_token_ms": 0.513406976744186,
+      "prompt_per_second": 1947.772518288678,
+      "predicted_n": 780,
+      "predicted_ms": 8280.921,
+      "predicted_per_token_ms": 10.630193838254172,
+      "predicted_per_second": 94.07166183568228
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 0,
+             "end_step": 1,
+             "start_date": "2026-06-13",
+             "end_date": "2026-06-14"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": [
+       "Shimano brake shipment delayed 5 days: no dated effect on any column given beyond the availability window the note works out (Saturday 2026-06-13 through Sunday 2026-06-14); the 5-day delay itself carries no placed date or size."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 0, \"end_step\": 1, \"start_date\": \"2026-06-13\", \"end_date\": \"2026-06-14\"}]}}]}],\"unplaced_events\":[\"Shimano brake shipment delayed 5 days: no dated effect on any column given beyond the availability window the note works out (Saturday 2026-06-13 through Sunday 2026-06-14); the 5-day delay itself carries no placed date or size.\"]}"
+       },
+       "id": "PWL2BUHVzqqLkwAA2wMRC8qvr6sFF297"
+      }
+     ],
+     "reasoning": "We need to parse. Columns: commuter_ebike, gravel_road, service_bay. Text: supplier shipment delayed 5 days, 0 gravel builds available until Monday. Note received Friday 2026-06-12; dates Saturday 2026-06-13 through Sunday 2026-06-14. Wait, that's weird: 0 gravel builds available until Monday \u2014 Monday is 2026-06-15 (step 2). Dates worked out: Saturday 6/13 through Sunday 6/14 \u2192 steps 0 and 1. So temporary shift negative for gravel_road, pin at 0? \"0 gravel builds available\" \u2192 closure pin at 0, held 2 steps. Level shift temporary down, pin 0? Pin at 0 always allowed. 2 steps \u2192 jump or temporary level_shift. Pin with values at exactly 0 while lasts.\n\nCommuter ebike: not mentioned \u2192 no statement. Service bay: no.\n\nUnplaced: \"Shimano brake shipment delayed 5 days\" \u2014 affects gravel only? Actually delayed 5 days but availability 0 until Monday (2 days). The note's dates override. The \"delayed 5 days\" could imply through step 6? But worked-out dates say Sat through Sun. Use text.\n\nClaim list: gravel builds unavailable from 2026-06-13 (step 0) through 2026-06-14 (step 1), returns step 2. KEEP. Temporary level shift down, pin at 0, episodes step 0-1, end_step 1, M=2.\n\nSentence: \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\" Hmm, position \"0 steps into the forecast window\"? Templates say old level back at step 0 is \"0 steps before...\" Here start at step 0 \u2192 \"0 steps into the forecast window\"? The template slot <position> for occurrence: \"N steps into the forecast window\". With N=0... examples use \"0 steps into the forecast window\"? Example 3 uses \"0 steps before the forecast window\" for return. I'll use \"0 steps into the forecast window\".\n\nDirection: down. Source: text. Confidence high.\n\nSIZE: pin = 0.",
+     "reasoning_chars": 1867,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "Shimano brake shipment delayed 5 days: no dated effect on any column given beyond the availability window the note works out (Saturday 2026-06-13 through Sunday 2026-06-14); the 5-day delay itself carries no placed date or size."
+     ],
+     "reasoning_effort": "low",
+     "reasoning_tokens": 525,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 475,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 12.0,
+     "window_steered": 11.0,
+     "window_ratio": 0.917,
+     "outside_ratio": 1.022
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      3.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 0.0,
+     "window_ratio": 0.0,
+     "outside_ratio": 0.926
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.0
+    }
+   },
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "pct": -100.0
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "units": -5.0,
+    "pct": -100.0
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 0.0,
+   "outside_ratio": 0.926,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": true,
+   "verdict": "PASS"
+  },
+  {
+   "case": "whiteboard_one_sentence",
+   "repeat": 3,
+   "what": "the same whiteboard as one plain sentence plus the date line",
+   "branch": "B02_TRAILHEAD",
+   "note": "Shop whiteboard, read from a photo: Shimano brake shipment delayed 5 days. 0 gravel builds available until Monday.\n[Note received Friday 2026-06-12. Dates worked out on arrival: Saturday 2026-06-13 through Sunday 2026-06-14.]",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     0,
+     1
+    ],
+    "targets": [
+     "gravel_road"
+    ],
+    "ratio": [
+     0.0,
+     0.5
+    ]
+   },
+   "translate_wall_ms": 11970,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "Shimano brake shipment delayed 5 days (note received 2026-06-12): no date for the delayed arrival is given and the text states no separate effect beyond the zero gravel-build availability, which is stated for gravel_road."
+   ],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 797,
+   "total_completion_tokens": 1041,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 12.0,
+   "llm_ms": [
+    11638
+   ],
+   "completion_tokens": [
+    1041
+   ],
+   "prompt_tokens": [
+    20138
+   ],
+   "reasoning_chars": [
+    2889
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       1
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      0.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 11638,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 1041,
+      "prompt_tokens": 20138,
+      "total_tokens": 21179,
+      "prompt_tokens_details": {
+       "cached_tokens": 19634
+      }
+     },
+     "timings": {
+      "cache_n": 19634,
+      "prompt_n": 504,
+      "prompt_ms": 344.476,
+      "prompt_per_token_ms": 0.683484126984127,
+      "prompt_per_second": 1463.091768367027,
+      "predicted_n": 1041,
+      "predicted_ms": 10959.16,
+      "predicted_per_token_ms": 10.537653846153846,
+      "predicted_per_second": 94.89778413674041
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 0,
+             "end_step": 1,
+             "start_date": "2026-06-13",
+             "end_date": "2026-06-14"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": [
+       "Shimano brake shipment delayed 5 days (note received 2026-06-12): no date for the delayed arrival is given and the text states no separate effect beyond the zero gravel-build availability, which is stated for gravel_road."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 0, \"end_step\": 1, \"start_date\": \"2026-06-13\", \"end_date\": \"2026-06-14\"}]}}]}],\"unplaced_events\":[\"Shimano brake shipment delayed 5 days (note received 2026-06-12): no date for the delayed arrival is given and the text states no separate effect beyond the zero gravel-build availability, which is stated for gravel_road.\"]}"
+       },
+       "id": "kgVs2M2bC5AwEs6g9ZmlIU7kBJEcIzYy"
+      }
+     ],
+     "reasoning": "We need to parse. Text: note received Friday 2026-06-12. \"0 gravel builds available until Monday.\" Note dates worked out: Saturday 2026-06-13 through Sunday 2026-06-14. Hmm, \"until Monday\" \u2014 Monday is 2026-06-15 (step 2). The note says dates worked out: Saturday 06-13 through Sunday 06-14. So zero gravel builds available steps 0 and 1, last step in force 1, M=2.\n\nShimano brake shipment delayed 5 days \u2014 affects? Shimano brakes for gravel/road builds? Delayed 5 days, no explicit effect stated other than zero gravel builds. Hmm, the note says \"0 gravel builds available until Monday\" \u2014 likely due to brake shipment delay. gravel_road is builds sold, so zero available \u2192 pin at 0? \"0 gravel builds available\" is a supply statement; series is builds sold. Available = 0 means can't sell. Closure-ish: pin at 0 for 2 steps (steps 0,1). Actually \"available\" could mean inventory available for builds. Direction down, pin 0.\n\nShimano brake delay 5 days from 2026-06-12 \u2192 5 days later = 2026-06-17 (step 4)? Shipment delayed 5 days, meaning arrives 5 days later than planned. No explicit date of original. Could be unplaced: \"Shimano brake shipment delayed 5 days\" \u2014 no stated effect beyond gravel builds. Actually the connection: brakes delayed \u2192 gravel builds unavailable. But the text already gives the gravel constraint. Treat as one event: gravel builds zero until Monday.\n\ncommuter_ebike: no statement. service_bay: none.\n\nCycle: gravel_road daily? No mention. service_bay dominant cycle 7 steps is from statistics, not text \u2014 but \"dominant cycle: period 7\" is a dataset note? It's in statistics. The rules say sources: text, dataset notes, and own knowledge. Statistics listing dominant cycle isn't a source statement; cycles must come from sources. Drop.\n\nSo one statement: gravel_road temporary level shift, pin at 0, steps 0-1, M=2.\n\nSIZE: pin at 0 always allowed. \"with values at exactly 0 while it lasts.\"\n\nWait \u2014 pin only when series is held at exact value; \"0 builds available\" \u2014 closure: pin at 0. Good.\n\nAlso should we state anything about the brake delay separately? It's the cause; no separate statement.\n\nDates: step 0 = 2026-06-13, step 1 = 2026-06-14, M step 2 = 2026-06-15.\n\nSentence: \"a temporary positive level shift...\" direction down. \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\"\n\nHmm, but is this a level shift from current level to zero, or pin? Pin allowed 1-512 steps. Good.\n\nSource: text. Confidence high.\n\nUnplaced: Shimano brake shipment delayed 5 days \u2014 the effect is captured by gravel builds zero; could list as unplaced? I'd say it's placed (it's the reason gravel is zero). Maybe list nothing.\n\nActually could also consider: commuter_ebike \u2014 Shimano brakes also for commuter e-bikes? Not stated. No.\n\nEmit.",
+     "reasoning_chars": 2889,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "Shimano brake shipment delayed 5 days (note received 2026-06-12): no date for the delayed arrival is given and the text states no separate effect beyond the zero gravel-build availability, which is stated for gravel_road."
+     ],
+     "reasoning_effort": "low",
+     "reasoning_tokens": 797,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 590,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 12.0,
+     "window_steered": 11.0,
+     "window_ratio": 0.917,
+     "outside_ratio": 1.022
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      3.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 0.0,
+     "window_ratio": 0.0,
+     "outside_ratio": 0.926
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.0
+    }
+   },
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "pct": -100.0
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "units": -5.0,
+    "pct": -100.0
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 0.0,
+   "outside_ratio": 0.926,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": true,
+   "verdict": "PASS"
+  },
+  {
+   "case": "whiteboard_raw_transcription",
+   "repeat": 4,
+   "what": "the whiteboard exactly as the pipeline first passed it on: raw multi-line transcription plus the date line",
+   "branch": "B02_TRAILHEAD",
+   "note": "Shop whiteboard: TRAILHEAD - SUPPLIER BOARD\n\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n\n- call Reyes re: ETA\n[Note received Friday 2026-06-12. Dates worked out on arrival: Saturday 2026-06-13 through Sunday 2026-06-14.]",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     0,
+     1
+    ],
+    "targets": [
+     "gravel_road"
+    ],
+    "ratio": [
+     0.0,
+     0.5
+    ]
+   },
+   "translate_wall_ms": 4957,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": null,
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 193,
+   "total_completion_tokens": 369,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 5.0,
+   "llm_ms": [
+    4562
+   ],
+   "completion_tokens": [
+    369
+   ],
+   "prompt_tokens": [
+    20150
+   ],
+   "reasoning_chars": [
+    593
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       1
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      0.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 4562,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 369,
+      "prompt_tokens": 20150,
+      "total_tokens": 20519,
+      "prompt_tokens_details": {
+       "cached_tokens": 19634
+      }
+     },
+     "timings": {
+      "cache_n": 19634,
+      "prompt_n": 516,
+      "prompt_ms": 276.429,
+      "prompt_per_token_ms": 0.5357151162790698,
+      "prompt_per_second": 1866.6637726143063,
+      "predicted_n": 369,
+      "predicted_ms": 3941.919,
+      "predicted_per_token_ms": 10.711736413043479,
+      "predicted_per_second": 93.355545864844
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 0,
+             "end_step": 1,
+             "start_date": "2026-06-13",
+             "end_date": "2026-06-14"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 0, \"end_step\": 1, \"start_date\": \"2026-06-13\", \"end_date\": \"2026-06-14\"}]}}]}]}"
+       },
+       "id": "Q4QNN29m2PihtecJszcDaLneOwVFRVCn"
+      }
+     ],
+     "reasoning": "This is a supplier delay affecting gravel builds only: 0 gravel builds available until Monday. Note received Friday 2026-06-12; \"Saturday 2026-06-13 through Sunday 2026-06-14\" \u2014 hmm, \"until Monday\" = step 2 (2026-06-15) is Monday; so zero from step 0 through Sunday step 1, last step in force = 1, M = 2. Actually \"0 gravel builds available until Monday\" \u2014 pin at 0 for 2 steps (daily grid), jump-like (1-3 steps) \u2192 level_shift TEMPORARY or jump. 2 steps \u2192 jump decaying or TEMPORARY. Use level_shift temporary with pin 0, start_step 0, end_step 1.\n\nOnly gravel_road. Other columns: no claims.",
+     "reasoning_chars": 593,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": null,
+     "reasoning_effort": "low",
+     "reasoning_tokens": 193,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 510,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 12.0,
+     "window_steered": 11.0,
+     "window_ratio": 0.917,
+     "outside_ratio": 1.022
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      3.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 0.0,
+     "window_ratio": 0.0,
+     "outside_ratio": 0.926
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.0
+    }
+   },
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "pct": -100.0
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "units": -5.0,
+    "pct": -100.0
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 0.0,
+   "outside_ratio": 0.926,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": true,
+   "verdict": "PASS"
+  },
+  {
+   "case": "whiteboard_one_sentence",
+   "repeat": 4,
+   "what": "the same whiteboard as one plain sentence plus the date line",
+   "branch": "B02_TRAILHEAD",
+   "note": "Shop whiteboard, read from a photo: Shimano brake shipment delayed 5 days. 0 gravel builds available until Monday.\n[Note received Friday 2026-06-12. Dates worked out on arrival: Saturday 2026-06-13 through Sunday 2026-06-14.]",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     0,
+     1
+    ],
+    "targets": [
+     "gravel_road"
+    ],
+    "ratio": [
+     0.0,
+     0.5
+    ]
+   },
+   "translate_wall_ms": 17545,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "A Shimano brake shipment is delayed 5 days, but the text gives no column, direction or dated effect for that delay; only the separate zero-availability statement for gravel builds is placed."
+   ],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 1346,
+   "total_completion_tokens": 1575,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 17.5,
+   "llm_ms": [
+    17235
+   ],
+   "completion_tokens": [
+    1575
+   ],
+   "prompt_tokens": [
+    20138
+   ],
+   "reasoning_chars": [
+    5559
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       1
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      0.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 17235,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 1575,
+      "prompt_tokens": 20138,
+      "total_tokens": 21713,
+      "prompt_tokens_details": {
+       "cached_tokens": 19634
+      }
+     },
+     "timings": {
+      "cache_n": 19634,
+      "prompt_n": 504,
+      "prompt_ms": 332.088,
+      "prompt_per_token_ms": 0.658904761904762,
+      "prompt_per_second": 1517.6700151767,
+      "predicted_n": 1575,
+      "predicted_ms": 16555.904,
+      "predicted_per_token_ms": 10.518363405336721,
+      "predicted_per_second": 95.07182452857906
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 0,
+             "end_step": 1,
+             "start_date": "2026-06-13",
+             "end_date": "2026-06-14"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": [
+       "A Shimano brake shipment is delayed 5 days, but the text gives no column, direction or dated effect for that delay; only the separate zero-availability statement for gravel builds is placed."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 0, \"end_step\": 1, \"start_date\": \"2026-06-13\", \"end_date\": \"2026-06-14\"}]}}]}],\"unplaced_events\":[\"A Shimano brake shipment is delayed 5 days, but the text gives no column, direction or dated effect for that delay; only the separate zero-availability statement for gravel builds is placed.\"]}"
+       },
+       "id": "31BugKG5OO0emSskCPDoCpaplbRkHxff"
+      }
+     ],
+     "reasoning": "We need translate. Need inspect claims. Columns:\ncommuter_ebike no claims? Note only Shimano brake shipment delayed 5 days; 0 gravel builds available until Monday. Brake shipment may affect? gravel builds explicitly unavailable. Brake delay perhaps component for both? But text says gravel builds available 0, not commuter. Service maybe no change? Shimano brake shipment delayed 5 days could affect brake-related service, but source does not name direction/effect, and no explicit service. likely no statement commuter/service.\n\ngravel_road: Note received Fri 2026-06-12, dates worked out Saturday 2026-06-13 through Sunday 2026-06-14. \"0 gravel builds available until Monday.\" Forecast starts Sat Jun13. Monday is Jun15? Text note says Saturday through Sunday, likely no gravel builds available Sat/Sun; until Monday means available again Monday. On daily grid, 0 for steps 0 and 1, old level back at step 2. It is temporary positive? gravel builds sold go down to 0 due unavailable. Direction down. Source text gives event/date/direction. Quantity: \"0 available\" maybe pin at 0? Series is gravel builds sold. Closure? Availability 0, not necessarily sales zero; but \"0 gravel builds available\" means supply zero, sold likely zero. Pin at 0 only if closure; source explicitly says 0 available, not sold. Could level shift to 0? For temporary level shift quantity size per 5a says every temporary level_shift uses size, not level; but closure recipe: THIS series' own outlet/source closes/stops: pin at 0. Is inventory availability source closes? Maybe gravel builds unavailable, so can't sell; treat pin at 0 while lasts. Held 2 steps. Sentence temporary negative level shift at 0 steps, returning at 2 steps, with values exactly 0 while it lasts. Is that okay though \"available\" not \"sold\". It likely directly zero sales. Need date anchor start step0 2026-06-13 end step1 2026-06-14. Sentence says \"occurring at 0 steps before the forecast window\" or \"0 steps into forecast window\". For start step0: 0 steps into. Return at step2: 2 steps into.\n\nCould also interpret \"0 gravel builds available until Monday\" means available Monday step2, last in force step1 yes.\n\nUnplaced events? Shimano brake shipment delayed 5 days. Could potentially affect service_bay or commuter e-bike? The note received says only explicit 0 gravel builds. Shimano brake shipment delay 5 days maybe service work? No stated effect. No unplaced? It's a development with no placed column/direction. Could put unplaced event: Shimano brake shipment delayed 5 days (no stated effect on any column). The instruction unplaced_events events text couldn't place on any column. Yes include. Maybe date? Delayed 5 days, note says dates Sat through Sunday (2 days), not 5? \"Shimano brake shipment delayed 5 days. 0 gravel builds available until Monday.\" Perhaps the 5-day shipment delay and 0 gravel builds due no brakes? It says 0 gravel builds available until Monday. Delay 5 days from Fri maybe Wed Jun17. But no explicit which column. We can unplaced.\n\nNeed maybe cycle stats? Source only about series, no cycles asserted. Dominant cycle service_bay period 7 from stats; not source, never statement from stats alone? Seasonality requires sources give cycle. Dataset notes only stats maybe no explicit. No.\n\nNeed emit one entry gravel_road only. Statement direction down source text confidence high. Anchor kind point? span start 0 end1. type level_shift, direction down. Sentence exact template. Quantity pin clause: \"with values at exactly 0 while it lasts.\" Template: a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\n\nCheck pin: level_shift held 1 to 512 steps yes 2. Pin at 0 always. But source says available 0 not sold; maybe estimate? Let's deeply reason. The series is \"gravel_road = gravel and road bike builds sold\". Shop whiteboard says 0 gravel builds available until Monday. If zero builds available, cannot sell builds; sales should be 0. It's asserted supply 0. Could be pin at zero, high. It is temporary, 2 days. OK.\n\nShould the date be \"until Monday\" relative: Note received Friday 2026-06-12. Dates worked out Saturday 2026-06-13 through Sunday 2026-06-14. Monday is June15 step2. Good.\n\nUnplaced events: Shimano brake shipment delayed 5 days: maybe affects service_bay? If brake shipment delayed, service orders closed could drop? But text doesn't say, and only note about this shop. No direction. unplaced. Also \"0 gravel builds available until Monday\" is placed.\n\nNeed maybe no statements for commuter/service, omit entries. The tool requires per_variate list; only gravel_road.\n\nNeed final call. Ensure no real column names in sentence. Sentence does not. Variate field exact.\n\nPotential issue source for \"until Monday\": Text gives date and direction. source text. confidence high.\n\nAnchor episodes dates: start_date 2026-06-13 end_date 2026-06-14. start_step 0 end_step1. period_steps null maybe not include? Schema period_steps optional? It says anchor object has kind, episodes, maybe phase_marks, period_steps optional. We can omit. All required kind episodes. OK.\n\nCould type be jump instead of temporary level_shift? Two-day closure: table says level steps away for 1 to3 steps and comes back: jump decaying over those steps, or level_shift temporary. Pin only for level_shift. Since source gives pin zero, level_shift. Good.\n\nDo we need \"returning to previous baseline 2 steps into\" and end_step 1. yes.\n\nLet's produce.",
+     "reasoning_chars": 5559,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "A Shimano brake shipment is delayed 5 days, but the text gives no column, direction or dated effect for that delay; only the separate zero-availability statement for gravel builds is placed."
+     ],
+     "reasoning_effort": "low",
+     "reasoning_tokens": 1346,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 500,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 12.0,
+     "window_steered": 11.0,
+     "window_ratio": 0.917,
+     "outside_ratio": 1.022
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      3.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 0.0,
+     "window_ratio": 0.0,
+     "outside_ratio": 0.926
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.0
+    }
+   },
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "pct": -100.0
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "units": -5.0,
+    "pct": -100.0
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 0.0,
+   "outside_ratio": 0.926,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": true,
+   "verdict": "PASS"
+  },
+  {
+   "case": "whiteboard_raw_transcription",
+   "repeat": 5,
+   "what": "the whiteboard exactly as the pipeline first passed it on: raw multi-line transcription plus the date line",
+   "branch": "B02_TRAILHEAD",
+   "note": "Shop whiteboard: TRAILHEAD - SUPPLIER BOARD\n\nShimano brake shipment\ndelayed 5 days\n0 gravel builds available\nuntil Monday\n\n- call Reyes re: ETA\n[Note received Friday 2026-06-12. Dates worked out on arrival: Saturday 2026-06-13 through Sunday 2026-06-14.]",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     0,
+     1
+    ],
+    "targets": [
+     "gravel_road"
+    ],
+    "ratio": [
+     0.0,
+     0.5
+    ]
+   },
+   "translate_wall_ms": 7522,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": null,
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 440,
+   "total_completion_tokens": 616,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 7.5,
+   "llm_ms": [
+    7117
+   ],
+   "completion_tokens": [
+    616
+   ],
+   "prompt_tokens": [
+    20150
+   ],
+   "reasoning_chars": [
+    1509
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       1
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      0.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 7117,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 616,
+      "prompt_tokens": 20150,
+      "total_tokens": 20766,
+      "prompt_tokens_details": {
+       "cached_tokens": 19634
+      }
+     },
+     "timings": {
+      "cache_n": 19634,
+      "prompt_n": 516,
+      "prompt_ms": 286.415,
+      "prompt_per_token_ms": 0.5550678294573643,
+      "prompt_per_second": 1801.581621074315,
+      "predicted_n": 616,
+      "predicted_ms": 6472.402,
+      "predicted_per_token_ms": 10.524230894308943,
+      "predicted_per_second": 95.01881990642731
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 0,
+             "end_step": 1,
+             "start_date": "2026-06-13",
+             "end_date": "2026-06-14"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 0, \"end_step\": 1, \"start_date\": \"2026-06-13\", \"end_date\": \"2026-06-14\"}]}}]}]}"
+       },
+       "id": "KFjiorsu7rozR6CLzHMPQDRb9hD6AYUH"
+      }
+     ],
+     "reasoning": "This is a manager note saying Shimano brake shipment delayed 5 days, 0 gravel builds available until Monday. Note received Friday 2026-06-12, dates worked out: Saturday 2026-06-13 through Sunday 2026-06-14. Hmm, \"until Monday\" \u2014 Monday is 2026-06-15, step 2. But the note says dates worked out Saturday through Sunday, so the zero-stock episode covers steps 0-1? Wait, \"delayed 5 days... until Monday\". Monday = step 2. The parenthetical says \"Dates worked out on arrival: Saturday 2026-06-13 through Sunday 2026-06-14\" \u2014 so the episode is steps 0-1, and builds available from Monday.\n\nActually, \"0 gravel builds available until Monday\" \u2192 last step in force is Sunday (step 1), old level back at step 2. 2 steps \u2192 jump? Level shift temporary of 2 steps... Per rules: 1-3 steps \u2192 jump (decaying) or level_shift temporary. Pin at 0: closure of this series' own source (0 available). gravel_road is sales of builds; if 0 builds available, likely 0 sold \u2014 pin at 0 for 2 steps.\n\nActually a pin at 0 is always allowed. 2 steps held \u2192 level_shift temporary with pin. Or jump. I'll use level_shift temporary with pin at 0, start step 0, end step 1 (last step in force), M = 2.\n\nSIZE: pin at 0.\n\nDirection: down.\n\nAny other claims? Shimano brake shipment delayed 5 days \u2014 that's the same event, the cause. Only gravel_road affected. Nothing for commuter_ebike or service_bay.\n\nShould I add anything? Seasonality: dominant cycle for service_bay period 7 \u2014 but that's from statistics, not sources. Drop.\n\nOne statement.",
+     "reasoning_chars": 1509,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": null,
+     "reasoning_effort": "low",
+     "reasoning_tokens": 440,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 481,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 12.0,
+     "window_steered": 11.0,
+     "window_ratio": 0.917,
+     "outside_ratio": 1.022
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      3.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 0.0,
+     "window_ratio": 0.0,
+     "outside_ratio": 0.926
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.0
+    }
+   },
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "pct": -100.0
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "units": -5.0,
+    "pct": -100.0
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 0.0,
+   "outside_ratio": 0.926,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": true,
+   "verdict": "PASS"
+  },
+  {
+   "case": "whiteboard_one_sentence",
+   "repeat": 5,
+   "what": "the same whiteboard as one plain sentence plus the date line",
+   "branch": "B02_TRAILHEAD",
+   "note": "Shop whiteboard, read from a photo: Shimano brake shipment delayed 5 days. 0 gravel builds available until Monday.\n[Note received Friday 2026-06-12. Dates worked out on arrival: Saturday 2026-06-13 through Sunday 2026-06-14.]",
+   "effort": "low",
+   "expect": {
+    "statements": "some",
+    "direction": "down",
+    "window": [
+     0,
+     1
+    ],
+    "targets": [
+     "gravel_road"
+    ],
+    "ratio": [
+     0.0,
+     0.5
+    ]
+   },
+   "translate_wall_ms": 9669,
+   "attempts": 1,
+   "retries": 0,
+   "errors": [],
+   "raw_statements": 1,
+   "kept_statements": 1,
+   "dropped_statements": 0,
+   "unplaced_events": [
+    "Shimano brake shipment delayed 5 days (note received Friday 2026-06-12): a stated delay with no series, date, or direction tied to any column beyond the gravel-build availability already stated; no statement placeable."
+   ],
+   "fell_back_to_unsteered": false,
+   "first_pass_valid": true,
+   "reasoning_tokens": 565,
+   "total_completion_tokens": 813,
+   "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0
+   },
+   "translate_s": 9.7,
+   "llm_ms": [
+    9269
+   ],
+   "completion_tokens": [
+    813
+   ],
+   "prompt_tokens": [
+    20138
+   ],
+   "reasoning_chars": [
+    2181
+   ],
+   "think_tags_in_content": false,
+   "statements": [
+    {
+     "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+     "type": "level_shift",
+     "variate": "gravel_road",
+     "episodes": [
+      [
+       0,
+       1
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [
+      0.0
+     ],
+     "floor": null,
+     "ceiling": null
+    }
+   ],
+   "raw_calls": [
+    {
+     "item_id": "B02_TRAILHEAD",
+     "ms": 9269,
+     "finish_reason": "tool_calls",
+     "usage": {
+      "completion_tokens": 813,
+      "prompt_tokens": 20138,
+      "total_tokens": 20951,
+      "prompt_tokens_details": {
+       "cached_tokens": 19634
+      }
+     },
+     "timings": {
+      "cache_n": 19634,
+      "prompt_n": 504,
+      "prompt_ms": 285.882,
+      "prompt_per_token_ms": 0.5672261904761905,
+      "prompt_per_second": 1762.965139463135,
+      "predicted_n": 813,
+      "predicted_ms": 8565.461,
+      "predicted_per_token_ms": 10.548597290640393,
+      "predicted_per_second": 94.79933420979911
+     },
+     "error": null,
+     "reader_error": null,
+     "tool_arguments": {
+      "per_variate": [
+       {
+        "variate": "gravel_road",
+        "statements": [
+         {
+          "sentence": "a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.",
+          "type": "level_shift",
+          "direction": "down",
+          "source": "text",
+          "confidence": "high",
+          "anchor": {
+           "kind": "span",
+           "episodes": [
+            {
+             "start_step": 0,
+             "end_step": 1,
+             "start_date": "2026-06-13",
+             "end_date": "2026-06-14"
+            }
+           ],
+           "phase_marks": null
+          }
+         }
+        ]
+       }
+      ],
+      "unplaced_events": [
+       "Shimano brake shipment delayed 5 days (note received Friday 2026-06-12): a stated delay with no series, date, or direction tied to any column beyond the gravel-build availability already stated; no statement placeable."
+      ]
+     },
+     "raw_tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "emit_multivariate_translation",
+        "arguments": "{\"per_variate\":[{\"variate\": \"gravel_road\", \"statements\": [{\"sentence\": \"a temporary negative level shift, occurring at 0 steps into the forecast window, returning to the previous baseline 2 steps into the forecast window, with values at exactly 0 while it lasts.\", \"type\": \"level_shift\", \"direction\": \"down\", \"source\": \"text\", \"confidence\": \"high\", \"anchor\": {\"kind\": \"span\", \"episodes\": [{\"start_step\": 0, \"end_step\": 1, \"start_date\": \"2026-06-13\", \"end_date\": \"2026-06-14\"}], \"phase_marks\": null}}]}],\"unplaced_events\":[\"Shimano brake shipment delayed 5 days (note received Friday 2026-06-12): a stated delay with no series, date, or direction tied to any column beyond the gravel-build availability already stated; no statement placeable.\"]}"
+       },
+       "id": "B83iXU0QbsPfnu7NxntH4JD4SMHBlOmL"
+      }
+     ],
+     "reasoning": "We need to translate text. Series: commuter_ebike, gravel_road, service_bay. Text: manager note: Shimano brake shipment delayed 5 days. 0 gravel builds available until Monday. Note received Friday 2026-06-12, dates worked out Saturday 2026-06-13 through Sunday 2026-06-14. So gravel builds zero until Monday? \"0 gravel builds available until Monday\" \u2014 dates worked out Saturday through Sunday. So gravel_road zero (pin at 0) from step 0 to step 1, then Monday step 2 resumes. Delay of Shimano brake shipment 5 days \u2014 affects? Probably affects gravel builds availability? Note says gravel builds unavailable until Monday. Only 2 steps: jump? level_shift temporary held 1-3 steps \u2192 jump decaying or level_shift temporary. A closure pin at 0? \"0 gravel builds available\" is a stock zero, not sales necessarily. But source text says no gravel builds available \u2192 sales zero likely. Use level_shift temporary pin 0 for 2 steps (steps 0-1), returning step 2.\n\nShimano brake shipment delayed 5 days \u2014 could affect service? Ambiguous. Brake shipment likely affects builds (gravel/road) and maybe commuter ebikes? But text ties to gravel availability note. Delayed 5 days from note date Friday 6/12 \u2192 through Wednesday 6/17? No direct statement about effect on series beyond gravel builds. Probably unplaced.\n\nClaim list:\n- 0 gravel builds available Saturday 6/13 through Sunday 6/14 (steps 0-1) \u2192 KEEP. Temporary level shift with pin 0, down. Direction gravel_road down. Size: pin at 0 (closure? availability zero \u2192 pin). Pin at 0 always allowed. Sentence: temporary negative level shift, occurring at 0 steps into forecast window, returning to previous baseline 2 steps into forecast window, with values at exactly 0 while it lasts. Anchor span steps 0-1, dates 2026-06-13 to 2026-06-14.\n- Shimano brake shipment delayed 5 days: date given but effect on which series unclear? It's the cause of gravel unavailability. Could also affect service_bay? No stated. Put unplaced.\n\nCommuter ebike: no claim. Service bay: no claim.\n\nAlso maybe cycle? no source text seasonality. Stats dominant cycle service_bay but that's read off series statistics, not sources; drop per rules.\n\nEmit one variate.",
+     "reasoning_chars": 2181,
+     "content": "",
+     "think_tags_in_content": false,
+     "raw_statements": 1,
+     "kept_statements": 1,
+     "dropped_statements": 0,
+     "unplaced_events": [
+      "Shimano brake shipment delayed 5 days (note received Friday 2026-06-12): a stated delay with no series, date, or direction tied to any column beyond the gravel-build availability already stated; no statement placeable."
+     ],
+     "reasoning_effort": "low",
+     "reasoning_tokens": 565,
+     "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0
+     }
+    }
+   ],
+   "steered_ms": 460,
+   "effect": {
+    "commuter_ebike": {
+     "baseline_p50": [
+      7.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      4.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "steered_p50": [
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      5.0,
+      3.0,
+      3.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     "window_baseline": 12.0,
+     "window_steered": 11.0,
+     "window_ratio": 0.917,
+     "outside_ratio": 1.022
+    },
+    "gravel_road": {
+     "baseline_p50": [
+      5.0,
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      4.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "steered_p50": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      3.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      4.0
+     ],
+     "window_baseline": 9.0,
+     "window_steered": 0.0,
+     "window_ratio": 0.0,
+     "outside_ratio": 0.926
+    },
+    "service_bay": {
+     "baseline_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      17.0
+     ],
+     "steered_p50": [
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      12.0,
+      16.0,
+      17.0,
+      17.0,
+      10.0,
+      10.0,
+      9.0,
+      13.0,
+      16.0
+     ],
+     "window_baseline": 34.0,
+     "window_steered": 34.0,
+     "window_ratio": 1.0,
+     "outside_ratio": 1.0
+    }
+   },
+   "max_curve_delta_any_category": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "pct": -100.0
+   },
+   "max_curve_delta": {
+    "target": "gravel_road",
+    "date": "2026-06-13",
+    "weekday": "Sat",
+    "unsteered": 5.0,
+    "steered": 0.0,
+    "units": -5.0,
+    "pct": -100.0
+   },
+   "main_target": "gravel_road",
+   "window_ratio": 0.0,
+   "outside_ratio": 0.926,
+   "direction_ok": true,
+   "localised_ok": true,
+   "size_ok": true,
+   "verdict": "PASS"
+  }
+ ]
+}

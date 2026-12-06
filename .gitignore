@@ -1,0 +1,53 @@
+# Pacific Trail Cycles showcase: what stays out of git
+
+# model weights and caches (they live outside this folder anyway)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.onnx
+models/
+hf_cache/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+frontend/dist/
+frontend/public/fixtures/
+
+# run logs
+logs/
+*.log
+
+# scratch databases: every run recreates them. The frozen day-180 snapshot is kept.
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+!data/pristine.db
+
+# uploads made through the UI, editor and OS noise
+data/uploads/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# video working folder (clips, voiceover, final cut): large binaries, kept out of git
+media_pack/
+
+# earlier and rejected fixture takes, kept on disk for the record
+fixtures_prev2/
+fixtures_partial_old_wording/
+fixtures_takes/
+fixtures/_beats_check.json
+frontend/screenshots/livep_earlier_passes/
+frontend/screenshots/livep_first_pass_old_wording/
+
+# photos uploaded through the UI during live passes
+sample_assets/uploads/

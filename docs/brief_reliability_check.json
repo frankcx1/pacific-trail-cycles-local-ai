@@ -1,0 +1,151 @@
+[
+ {
+  "effort": "off",
+  "day": "day181_chaos",
+  "ms": 4642,
+  "problems": [
+   "the commentary spells out a count (\"two other shops\"); write counts as digits"
+  ],
+  "unverified_numbers": [],
+  "headline": "Saturday 2026-06-13: 5 reorder flags across 3 shops; 1 shop over mechanic capacity on the peak day; 1 report missing; 1 entry quarantined; 2 out-of-band alerts. A canyon access-road closure at Trailhead Outpost crushed both commuter e-bike and service-bay sales well below forecast, but two other shops are critically thin on commuter e-bike stock and should be topped up before the next weekend."
+ },
+ {
+  "effort": "off",
+  "day": "day181_chaos",
+  "ms": 4254,
+  "problems": [
+   "the commentary says \"two reorder flags\" but reorder_flag_count is 5",
+   "the commentary spells out a count (\"two reorder flags\"); write counts as digits"
+  ],
+  "unverified_numbers": [],
+  "headline": "Saturday 2026-06-13: 5 reorder flags across 3 shops; 1 shop over mechanic capacity on the peak day; 1 report missing; 1 entry quarantined; 2 out-of-band alerts. Harbor & Path has not yet reported any sales figures and carries two reorder flags \u2014 commuter e-bike with 150 on hand against expected demand of 143, and gravel road with 12 on hand against expected demand of 10 \u2014 so tonight's numbers are needed before the weekend."
+ },
+ {
+  "effort": "off",
+  "day": "day181_chaos",
+  "ms": 5185,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Saturday 2026-06-13: 5 reorder flags across 3 shops; 1 shop over mechanic capacity on the peak day; 1 report missing; 1 entry quarantined; 2 out-of-band alerts. A county road closure is suppressing Trailhead Outpost sales, but Eastside Family and Harbor & Path both have commuter e-bike stock that will not cover the next 14 days of demand even under normal conditions."
+ },
+ {
+  "effort": "off",
+  "day": "day182_steering",
+  "ms": 6605,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Sunday 2026-06-14: 5 reorder flags across 3 shops; 2 shops over mechanic capacity on the peak day; 2 event notes steering the forecast. Trailhead Outpost is the tightest shop today \u2014 both commuter e-bike and gravel road need immediate reorders while the upcoming spring ride event on 2026-06-20 through 2026-06-21 could lift gravel demand 50-60%."
+ },
+ {
+  "effort": "off",
+  "day": "day182_steering",
+  "ms": 6244,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Sunday 2026-06-14: 5 reorder flags across 3 shops; 2 shops over mechanic capacity on the peak day; 2 event notes steering the forecast. Trailhead Outpost faces a double squeeze: its commuter e-bike and gravel road stock are both flagged for reorder while a factory gravel demo event next weekend is expected to lift gravel sales roughly 50-60%, and its service bay is already over mechanic capacity on the peak day."
+ },
+ {
+  "effort": "off",
+  "day": "day182_steering",
+  "ms": 4982,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Sunday 2026-06-14: 5 reorder flags across 3 shops; 2 shops over mechanic capacity on the peak day; 2 event notes steering the forecast. The spring ride event at Trailhead Outpost is likely to push gravel road demand well above the current 38 on hand against an expected demand of 41, making the reorder there the most time-sensitive action today."
+ },
+ {
+  "effort": "off",
+  "day": "day183_whiteboard",
+  "ms": 7343,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Monday 2026-06-15: 5 reorder flags across 3 shops; 2 shops over mechanic capacity on the peak day; 3 event notes steering the forecast. The Shimano brake shipment delay at Trailhead Outpost is compounding an already-tight commuter e-bike position ahead of the spring ride demo event, while both Downtown Flagship and Trailhead Outpost are over mechanic capacity on the peak day."
+ },
+ {
+  "effort": "off",
+  "day": "day183_whiteboard",
+  "ms": 5815,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Monday 2026-06-15: 5 reorder flags across 3 shops; 2 shops over mechanic capacity on the peak day; 3 event notes steering the forecast. Trailhead Outpost gravel demand is being steered down sharply through the week, but the manager's note says last two demo weekends lifted gravel sales roughly 50-60%, so placing the reorder before the forecast fully discounts the upcoming spring ride event is the safest call."
+ },
+ {
+  "effort": "off",
+  "day": "day183_whiteboard",
+  "ms": 5032,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Monday 2026-06-15: 5 reorder flags across 3 shops; 2 shops over mechanic capacity on the peak day; 3 event notes steering the forecast. The gravel demand drop steered into Trailhead Outpost's forecast this week masks the spring ride event and demo-fleet weekend on 2026-20 and 2026-21, when prior demos lifted gravel sales roughly 50-60%."
+ },
+ {
+  "effort": "off",
+  "day": "day184_promo",
+  "ms": 6205,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Tuesday 2026-06-16: 5 reorder flags across 3 shops; 1 shop over mechanic capacity on the peak day; 4 event notes steering the forecast. The Shimano brake shipment at Trailhead Outpost is delayed until Monday with 0 gravel builds available, which threatens the gravel demo fleet arriving Saturday for the spring ride event."
+ },
+ {
+  "effort": "off",
+  "day": "day184_promo",
+  "ms": 5796,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Tuesday 2026-06-16: 5 reorder flags across 3 shops; 1 shop over mechanic capacity on the peak day; 4 event notes steering the forecast. The Shimano brake shipment delay at Trailhead Outpost means 0 gravel builds are available until Monday, compounding the gravel reorder need just as the spring ride demo event approaches."
+ },
+ {
+  "effort": "off",
+  "day": "day184_promo",
+  "ms": 5277,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Tuesday 2026-06-16: 5 reorder flags across 3 shops; 1 shop over mechanic capacity on the peak day; 4 event notes steering the forecast. Trailhead Outpost's Shimano brake shipment is delayed 5 days with 0 gravel builds available until Monday, and the spring commuter promo at Downtown Flagship this weekend is expected to lift e-bike sales roughly 40%, making the commuter e-bike reorder at Trailhead Outpost (70 on hand against a 14-day expected demand of 56) the most time-critical order to place today."
+ },
+ {
+  "effort": "off",
+  "day": "day185_normal",
+  "ms": 6197,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Wednesday 2026-06-17: 5 reorder flags across 3 shops; 0 shops over mechanic capacity on the peak day; 1 out-of-band alert; 4 event notes steering the forecast. Downtown Flagship service bay recorded 6 against an expected p05 of 11 with no manager explanation logged, while the spring commuter promo this weekend could lift e-bike sales roughly 40% at the same location."
+ },
+ {
+  "effort": "off",
+  "day": "day185_normal",
+  "ms": 4748,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Wednesday 2026-06-17: 5 reorder flags across 3 shops; 0 shops over mechanic capacity on the peak day; 1 out-of-band alert; 4 event notes steering the forecast. Downtown Flagship service bay came in at 6 against a forecast floor of 11 with no manager explanation logged, and that gap needs an answer before it masks a real problem."
+ },
+ {
+  "effort": "off",
+  "day": "day185_normal",
+  "ms": 5857,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Wednesday 2026-06-17: 5 reorder flags across 3 shops; 0 shops over mechanic capacity on the peak day; 1 out-of-band alert; 4 event notes steering the forecast. Downtown Flagship service bay logged 6 against a steered forecast low of 11 with no manager explanation on file, and the spring commuter promo arriving this weekend will push commuter e-bike demand sharply higher across the chain."
+ },
+ {
+  "effort": "off",
+  "day": "day186_normal",
+  "ms": 7339,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Thursday 2026-06-18: 5 reorder flags across 3 shops; 1 shop over mechanic capacity on the peak day; 3 event notes steering the forecast. Trailhead Outpost faces a spring ride event and a delayed Shimano brake shipment with 0 gravel builds available until Monday, while commuter e-bike stock is already tight at 70 on hand against a 14-day demand forecast of 47 at the median and 73 at the 90th percentile."
+ },
+ {
+  "effort": "off",
+  "day": "day186_normal",
+  "ms": 6200,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Thursday 2026-06-18: 5 reorder flags across 3 shops; 1 shop over mechanic capacity on the peak day; 3 event notes steering the forecast. Trailhead Outpost faces a supply-chain squeeze: a delayed Shimano brake shipment means 0 gravel builds until Monday while a spring ride event and demo fleet arrive Saturday, and the service bay is already forecast above its mechanic capacity of 18."
+ },
+ {
+  "effort": "off",
+  "day": "day186_normal",
+  "ms": 5941,
+  "problems": [],
+  "unverified_numbers": [],
+  "headline": "Thursday 2026-06-18: 5 reorder flags across 3 shops; 1 shop over mechanic capacity on the peak day; 3 event notes steering the forecast. Trailhead Outpost is carrying three simultaneous pressures \u2014 a Shimano brake shipment delayed 5 days, a spring ride event starting Saturday, and mechanic capacity of 18 against a peak-day forecast of 22 work orders."
+ }
+]

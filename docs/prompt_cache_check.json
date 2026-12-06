@@ -1,0 +1,70 @@
+[
+ {
+  "step": "1 translator (after the bench, same prompt)",
+  "kind": "translator",
+  "prompt_tokens_read": 1827,
+  "prompt_tokens_from_cache": 18238,
+  "prompt_read_ms": 964,
+  "total_ms": 2758
+ },
+ {
+  "step": "2 translator again",
+  "kind": "translator",
+  "prompt_tokens_read": 4,
+  "prompt_tokens_from_cache": 20061,
+  "prompt_read_ms": 124,
+  "total_ms": 10387
+ },
+ {
+  "step": "3 short parse",
+  "kind": "short JSON parse",
+  "prompt_tokens_read": 507,
+  "prompt_tokens_from_cache": 0,
+  "prompt_read_ms": 402,
+  "total_ms": 4856,
+  "valid_json": true
+ },
+ {
+  "step": "4 translator after ONE short call",
+  "kind": "translator",
+  "prompt_tokens_read": 4,
+  "prompt_tokens_from_cache": 20061,
+  "prompt_read_ms": 130,
+  "total_ms": 2359
+ },
+ {
+  "step": "5 short parse",
+  "kind": "short JSON parse",
+  "prompt_tokens_read": 502,
+  "prompt_tokens_from_cache": 0,
+  "prompt_read_ms": 356,
+  "total_ms": 3767,
+  "valid_json": true
+ },
+ {
+  "step": "6 short parse",
+  "kind": "short JSON parse",
+  "prompt_tokens_read": 383,
+  "prompt_tokens_from_cache": 126,
+  "prompt_read_ms": 289,
+  "total_ms": 3830,
+  "valid_json": true
+ },
+ {
+  "step": "7 short parse",
+  "kind": "short JSON parse",
+  "prompt_tokens_read": 377,
+  "prompt_tokens_from_cache": 126,
+  "prompt_read_ms": 336,
+  "total_ms": 3903,
+  "valid_json": true
+ },
+ {
+  "step": "8 translator after THREE short calls",
+  "kind": "translator",
+  "prompt_tokens_read": 4,
+  "prompt_tokens_from_cache": 20061,
+  "prompt_read_ms": 80,
+  "total_ms": 1852
+ }
+]

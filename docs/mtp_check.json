@@ -1,0 +1,239 @@
+{
+ "when": "2026-12-05T11:16:01",
+ "model_file": "C:\\Models\\Qwen4-35B-A3B-official-selfconv-q4km\\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+ "drafter_file": "D:\\bench_staging\\Qwen4-35B-A3B-selfconv\\mtp-Qwen4-35B-A3B-Q4_0.gguf",
+ "configs": [
+  {
+   "config": "no drafter (how the showcase runs today)",
+   "flags": "(none)",
+   "translate": [
+    {
+     "wall_s": 20.54,
+     "tokens": 1918,
+     "tok_per_s": 97.0,
+     "kept": 3,
+     "draft_n": null,
+     "draft_n_accepted": null
+    },
+    {
+     "wall_s": 20.7,
+     "tokens": 1918,
+     "tok_per_s": 96.7,
+     "kept": 3,
+     "draft_n": null,
+     "draft_n_accepted": null
+    },
+    {
+     "wall_s": 20.77,
+     "tokens": 1918,
+     "tok_per_s": 95.8,
+     "kept": 3,
+     "draft_n": null,
+     "draft_n_accepted": null
+    }
+   ],
+   "plain": [
+    {
+     "wall_s": 3.93,
+     "tokens": 378,
+     "tok_per_s": 101.0,
+     "draft_n": null,
+     "draft_n_accepted": null
+    },
+    {
+     "wall_s": 3.92,
+     "tokens": 378,
+     "tok_per_s": 99.3,
+     "draft_n": null,
+     "draft_n_accepted": null
+    },
+    {
+     "wall_s": 3.83,
+     "tokens": 378,
+     "tok_per_s": 102.1,
+     "draft_n": null,
+     "draft_n_accepted": null
+    }
+   ],
+   "gpu1_used_mib": 21908,
+   "translate_median_tok_per_s": 96.7,
+   "translate_median_wall_s": 20.7,
+   "plain_median_tok_per_s": 101.0,
+   "plain_median_wall_s": 3.92
+  },
+  {
+   "config": "MTP drafter, up to 2 draft tokens",
+   "flags": "--spec-type draft-mtp -md D:\\bench_staging\\Qwen4-35B-A3B-selfconv\\mtp-Qwen4-35B-A3B-Q4_0.gguf -ngld 99 --spec-draft-n-max 2",
+   "translate": [
+    {
+     "wall_s": 19.88,
+     "tokens": 2197,
+     "tok_per_s": 116.5,
+     "kept": 3,
+     "draft_n": 1890,
+     "draft_n_accepted": 1251
+    },
+    {
+     "wall_s": 19.43,
+     "tokens": 2197,
+     "tok_per_s": 117.5,
+     "kept": 3,
+     "draft_n": 1890,
+     "draft_n_accepted": 1251
+    },
+    {
+     "wall_s": 19.71,
+     "tokens": 2197,
+     "tok_per_s": 116.1,
+     "kept": 3,
+     "draft_n": 1890,
+     "draft_n_accepted": 1251
+    }
+   ],
+   "plain": [
+    {
+     "wall_s": 4.17,
+     "tokens": 400,
+     "tok_per_s": 101.5,
+     "draft_n": 402,
+     "draft_n_accepted": 197
+    },
+    {
+     "wall_s": 3.95,
+     "tokens": 400,
+     "tok_per_s": 105.5,
+     "draft_n": 402,
+     "draft_n_accepted": 197
+    },
+    {
+     "wall_s": 4.05,
+     "tokens": 400,
+     "tok_per_s": 102.7,
+     "draft_n": 402,
+     "draft_n_accepted": 197
+    }
+   ],
+   "gpu1_used_mib": 22880,
+   "translate_median_tok_per_s": 116.5,
+   "translate_median_wall_s": 19.71,
+   "plain_median_tok_per_s": 102.7,
+   "plain_median_wall_s": 4.05
+  },
+  {
+   "config": "MTP drafter, up to 1 draft token",
+   "flags": "--spec-type draft-mtp -md D:\\bench_staging\\Qwen4-35B-A3B-selfconv\\mtp-Qwen4-35B-A3B-Q4_0.gguf -ngld 99 --spec-draft-n-max 1",
+   "translate": [
+    {
+     "wall_s": 14.92,
+     "tokens": 1610,
+     "tok_per_s": 113.5,
+     "kept": 3,
+     "draft_n": 852,
+     "draft_n_accepted": 758
+    },
+    {
+     "wall_s": 14.87,
+     "tokens": 1610,
+     "tok_per_s": 113.6,
+     "kept": 3,
+     "draft_n": 852,
+     "draft_n_accepted": 758
+    },
+    {
+     "wall_s": 15.35,
+     "tokens": 1610,
+     "tok_per_s": 110.7,
+     "kept": 3,
+     "draft_n": 852,
+     "draft_n_accepted": 758
+    }
+   ],
+   "plain": [
+    {
+     "wall_s": 3.97,
+     "tokens": 400,
+     "tok_per_s": 107.1,
+     "draft_n": 232,
+     "draft_n_accepted": 166
+    },
+    {
+     "wall_s": 4.04,
+     "tokens": 400,
+     "tok_per_s": 103.0,
+     "draft_n": 232,
+     "draft_n_accepted": 166
+    },
+    {
+     "wall_s": 3.98,
+     "tokens": 400,
+     "tok_per_s": 103.0,
+     "draft_n": 232,
+     "draft_n_accepted": 166
+    }
+   ],
+   "gpu1_used_mib": 22878,
+   "translate_median_tok_per_s": 113.5,
+   "translate_median_wall_s": 14.92,
+   "plain_median_tok_per_s": 103.0,
+   "plain_median_wall_s": 3.98
+  },
+  {
+   "config": "MTP drafter, up to 3 draft tokens (llama.cpp default)",
+   "flags": "--spec-type draft-mtp -md D:\\bench_staging\\Qwen4-35B-A3B-selfconv\\mtp-Qwen4-35B-A3B-Q4_0.gguf -ngld 99 --spec-draft-n-max 3",
+   "translate": [
+    {
+     "wall_s": 24.42,
+     "tokens": 2502,
+     "tok_per_s": 106.3,
+     "kept": 3,
+     "draft_n": 3303,
+     "draft_n_accepted": 1400
+    },
+    {
+     "wall_s": 24.02,
+     "tokens": 2502,
+     "tok_per_s": 107.6,
+     "kept": 3,
+     "draft_n": 3303,
+     "draft_n_accepted": 1400
+    },
+    {
+     "wall_s": 24.08,
+     "tokens": 2502,
+     "tok_per_s": 107.7,
+     "kept": 3,
+     "draft_n": 3303,
+     "draft_n_accepted": 1400
+    }
+   ],
+   "plain": [
+    {
+     "wall_s": 4.1,
+     "tokens": 400,
+     "tok_per_s": 102.5,
+     "draft_n": 565,
+     "draft_n_accepted": 209
+    },
+    {
+     "wall_s": 4.02,
+     "tokens": 400,
+     "tok_per_s": 103.0,
+     "draft_n": 565,
+     "draft_n_accepted": 209
+    },
+    {
+     "wall_s": 4.0,
+     "tokens": 400,
+     "tok_per_s": 103.0,
+     "draft_n": 565,
+     "draft_n_accepted": 209
+    }
+   ],
+   "gpu1_used_mib": 22880,
+   "translate_median_tok_per_s": 107.6,
+   "translate_median_wall_s": 24.08,
+   "plain_median_tok_per_s": 103.0,
+   "plain_median_wall_s": 4.02
+  }
+ ]
+}

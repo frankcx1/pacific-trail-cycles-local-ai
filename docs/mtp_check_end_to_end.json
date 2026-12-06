@@ -1,0 +1,170 @@
+{
+ "No drafter": {
+  "checks": "23 of 23",
+  "gpu1_used_mib_at_end": 23086,
+  "totals": {
+   "parse_s": 75.5,
+   "translate_s": 41.0,
+   "brief_s": 38.7,
+   "chronos_s": 12.0,
+   "total_s": 173.3,
+   "parse_tok": 3415,
+   "brief_tok": 2884,
+   "llm_translations": 3
+  },
+  "days": {
+   "chaos": {
+    "parse_s": 22.8,
+    "translate_s": 0.0,
+    "brief_s": 9.4,
+    "chronos_s": 2.6,
+    "total_s": 36.3,
+    "parse_tok": 906,
+    "brief_tok": 773,
+    "llm_translations": 0
+   },
+   "steering": {
+    "parse_s": 16.4,
+    "translate_s": 32.9,
+    "brief_s": 8.8,
+    "chronos_s": 2.9,
+    "total_s": 62.5,
+    "parse_tok": 992,
+    "brief_tok": 641,
+    "llm_translations": 2
+   },
+   "whiteboard": {
+    "parse_s": 20.1,
+    "translate_s": 8.0,
+    "brief_s": 8.7,
+    "chronos_s": 3.4,
+    "total_s": 41.7,
+    "parse_tok": 738,
+    "brief_tok": 618,
+    "llm_translations": 1
+   },
+   "day_after": {
+    "parse_s": 16.3,
+    "translate_s": 0.1,
+    "brief_s": 11.8,
+    "chronos_s": 3.0,
+    "total_s": 32.7,
+    "parse_tok": 779,
+    "brief_tok": 852,
+    "llm_translations": 0
+   }
+  }
+ },
+ "MTP, up to 2 draft tokens": {
+  "checks": "23 of 23",
+  "gpu1_used_mib_at_end": 23869,
+  "totals": {
+   "parse_s": 92.5,
+   "translate_s": 55.5,
+   "brief_s": 47.6,
+   "chronos_s": 12.8,
+   "total_s": 219.7,
+   "parse_tok": 3341,
+   "brief_tok": 3217,
+   "llm_translations": 3
+  },
+  "days": {
+   "chaos": {
+    "parse_s": 24.1,
+    "translate_s": 0.0,
+    "brief_s": 13.4,
+    "chronos_s": 2.1,
+    "total_s": 41.2,
+    "parse_tok": 868,
+    "brief_tok": 715,
+    "llm_translations": 0
+   },
+   "steering": {
+    "parse_s": 22.8,
+    "translate_s": 41.3,
+    "brief_s": 11.9,
+    "chronos_s": 3.2,
+    "total_s": 85.8,
+    "parse_tok": 882,
+    "brief_tok": 1040,
+    "llm_translations": 2
+   },
+   "whiteboard": {
+    "parse_s": 23.2,
+    "translate_s": 14.1,
+    "brief_s": 14.9,
+    "chronos_s": 3.9,
+    "total_s": 57.6,
+    "parse_tok": 763,
+    "brief_tok": 881,
+    "llm_translations": 1
+   },
+   "day_after": {
+    "parse_s": 22.5,
+    "translate_s": 0.1,
+    "brief_s": 7.4,
+    "chronos_s": 3.6,
+    "total_s": 35.0,
+    "parse_tok": 828,
+    "brief_tok": 581,
+    "llm_translations": 0
+   }
+  }
+ },
+ "MTP, up to 1 draft token": {
+  "checks": "23 of 23",
+  "gpu1_used_mib_at_end": 23861,
+  "totals": {
+   "parse_s": 93.6,
+   "translate_s": 55.3,
+   "brief_s": 46.5,
+   "chronos_s": 13.8,
+   "total_s": 215.4,
+   "parse_tok": 3433,
+   "brief_tok": 2748,
+   "llm_translations": 3
+  },
+  "days": {
+   "chaos": {
+    "parse_s": 26.8,
+    "translate_s": 0.0,
+    "brief_s": 13.5,
+    "chronos_s": 2.8,
+    "total_s": 44.8,
+    "parse_tok": 814,
+    "brief_tok": 712,
+    "llm_translations": 0
+   },
+   "steering": {
+    "parse_s": 21.4,
+    "translate_s": 31.1,
+    "brief_s": 7.5,
+    "chronos_s": 4.0,
+    "total_s": 65.5,
+    "parse_tok": 935,
+    "brief_tok": 582,
+    "llm_translations": 2
+   },
+   "whiteboard": {
+    "parse_s": 22.5,
+    "translate_s": 24.1,
+    "brief_s": 9.0,
+    "chronos_s": 3.8,
+    "total_s": 61.0,
+    "parse_tok": 827,
+    "brief_tok": 740,
+    "llm_translations": 1
+   },
+   "day_after": {
+    "parse_s": 22.9,
+    "translate_s": 0.1,
+    "brief_s": 16.5,
+    "chronos_s": 3.2,
+    "total_s": 44.1,
+    "parse_tok": 857,
+    "brief_tok": 714,
+    "llm_translations": 0
+   }
+  }
+ }
+}

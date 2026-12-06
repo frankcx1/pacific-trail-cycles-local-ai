@@ -1,0 +1,188 @@
+{
+ "cases": {
+  "A first translation flipped": {
+   "downtown_translate_calls": 2,
+   "of_which_flipped_by_this_test": 1,
+   "direction_retries": 1,
+   "direction_rejections": 0,
+   "note_direction": [
+    "down"
+   ],
+   "direction_check": [
+    {
+     "note_says": "down",
+     "first_translation": "up",
+     "second_translation": "down",
+     "action": "first translation rejected, second accepted"
+    }
+   ],
+   "accepted_downtown_statements": 3,
+   "accepted_direction": "down",
+   "errors_recorded": [
+    "direction check: note says down, first translation said up; first translation rejected, second accepted"
+   ],
+   "downtown_14day_change_pct": {
+    "commuter_ebike": -12.0,
+    "gravel_road": -46.2,
+    "service_bay": -11.9
+   },
+   "downtown_steered": true,
+   "llm_calls": 3,
+   "notes": 2,
+   "brief_clean": true,
+   "total_s": 80.3
+  },
+  "B every translation flipped": {
+   "downtown_translate_calls": 2,
+   "of_which_flipped_by_this_test": 2,
+   "direction_retries": 1,
+   "direction_rejections": 1,
+   "note_direction": [
+    "down"
+   ],
+   "direction_check": [
+    {
+     "note_says": "down",
+     "first_translation": "up",
+     "second_translation": "up",
+     "action": "both translations contradicted the note; this note steers nothing today"
+    }
+   ],
+   "accepted_downtown_statements": 0,
+   "accepted_direction": null,
+   "errors_recorded": [
+    "direction check: note says down, first translation said up; both translations contradicted the note; this note steers nothing today"
+   ],
+   "downtown_14day_change_pct": {},
+   "downtown_steered": false,
+   "llm_calls": 3,
+   "notes": 2,
+   "brief_clean": true,
+   "total_s": 99.5
+  },
+  "C control, nothing flipped": {
+   "downtown_translate_calls": 1,
+   "of_which_flipped_by_this_test": 0,
+   "direction_retries": 0,
+   "direction_rejections": 0,
+   "note_direction": [
+    "down"
+   ],
+   "direction_check": [
+    null
+   ],
+   "accepted_downtown_statements": 3,
+   "accepted_direction": "down",
+   "errors_recorded": [],
+   "downtown_14day_change_pct": {
+    "commuter_ebike": -12.6,
+    "gravel_road": -46.2,
+    "service_bay": -11.9
+   },
+   "downtown_steered": true,
+   "llm_calls": 2,
+   "notes": 2,
+   "brief_clean": true,
+   "total_s": 57.1
+  }
+ },
+ "sentence_forms": {
+  "count": 21,
+  "misread": [],
+  "forms": [
+   {
+    "form": "a one-off negative shock, at N steps before the forecast window, a one-step impulse, with a peak height around N of the context range.",
+    "read_as": "down"
+   },
+   {
+    "form": "a one-off positive shock, at N steps into the forecast window, decaying linearly over N steps, with a peak height around N of its recent level.",
+    "read_as": "up"
+   },
+   {
+    "form": "a regular cycle, repeating every N steps, lowest between N and N steps into the forecast window.",
+    "read_as": null
+   },
+   {
+    "form": "a temporary negative level shift, occurring at N step before the forecast window, returning to the previous baseline N steps into the forecast window, with a height about N of its recent level.",
+    "read_as": "down"
+   },
+   {
+    "form": "a temporary negative level shift, occurring at N step before the forecast window, returning to the previous baseline N steps into the forecast window, with a height about N of the context range.",
+    "read_as": "down"
+   },
+   {
+    "form": "a temporary negative level shift, occurring at N step before the forecast window, returning to the previous baseline N steps into the forecast window, with values at exactly N while it lasts.",
+    "read_as": "down"
+   },
+   {
+    "form": "a temporary negative level shift, occurring at N step into the forecast window, returning to the previous baseline N steps into the forecast window, with a height about N of its recent level.",
+    "read_as": "down"
+   },
+   {
+    "form": "a temporary negative level shift, occurring at N step into the forecast window, returning to the previous baseline N steps into the forecast window, with a height about N of the context range.",
+    "read_as": "down"
+   },
+   {
+    "form": "a temporary negative level shift, occurring at N steps before the forecast window, returning to the previous baseline N step into the forecast window, with a height about N of its recent level.",
+    "read_as": "down"
+   },
+   {
+    "form": "a temporary negative level shift, occurring at N steps before the forecast window, returning to the previous baseline N step into the forecast window, with a height about N of the context range.",
+    "read_as": "down"
+   },
+   {
+    "form": "a temporary negative level shift, occurring at N steps before the forecast window, returning to the previous baseline N steps into the forecast window, with a height about N of the context range.",
+    "read_as": "down"
+   },
+   {
+    "form": "a temporary negative level shift, occurring at N steps before the forecast window, returning to the previous baseline N steps into the forecast window, with values at exactly N while it lasts.",
+    "read_as": "down"
+   },
+   {
+    "form": "a temporary negative level shift, occurring at N steps into the forecast window, returning to the previous baseline N steps into the forecast window, with a height about N of its recent level.",
+    "read_as": "down"
+   },
+   {
+    "form": "a temporary negative level shift, occurring at N steps into the forecast window, returning to the previous baseline N steps into the forecast window, with a height about N of the context range.",
+    "read_as": "down"
+   },
+   {
+    "form": "a temporary negative level shift, occurring at N steps into the forecast window, returning to the previous baseline N steps into the forecast window, with values at exactly N while it lasts.",
+    "read_as": "down"
+   },
+   {
+    "form": "a temporary positive level shift, occurring at N step before the forecast window, returning to the previous baseline N step into the forecast window, with a height about N of its recent level.",
+    "read_as": "up"
+   },
+   {
+    "form": "a temporary positive level shift, occurring at N step before the forecast window, returning to the previous baseline N step into the forecast window, with a height about N of the context range.",
+    "read_as": "up"
+   },
+   {
+    "form": "a temporary positive level shift, occurring at N step into the forecast window, returning to the previous baseline N steps into the forecast window, with a height about N of its recent level.",
+    "read_as": "up"
+   },
+   {
+    "form": "a temporary positive level shift, occurring at N step into the forecast window, returning to the previous baseline N steps into the forecast window, with a height about N of the context range.",
+    "read_as": "up"
+   },
+   {
+    "form": "a temporary positive level shift, occurring at N steps into the forecast window, returning to the previous baseline N steps into the forecast window, with a height about N of its recent level.",
+    "read_as": "up"
+   },
+   {
+    "form": "a temporary positive level shift, occurring at N steps into the forecast window, returning to the previous baseline N steps into the forecast window, with a height about N of the context range.",
+    "read_as": "up"
+   }
+  ]
+ },
+ "verdict": {
+  "table": true,
+  "A": true,
+  "B": true,
+  "C": true
+ },
+ "passed": true,
+ "when": "2026-12-05T19:55:54",
+ "wall_s": 273.5
+}

@@ -1,0 +1,323 @@
+[
+ {
+  "effort": "off",
+  "temperature": "vendor",
+  "message": "typed_closeout_with_typo",
+  "correct_of_5": 5,
+  "median_s": 4.0,
+  "wrong": []
+ },
+ {
+  "effort": "off",
+  "temperature": "vendor",
+  "message": "demo_fleet_event",
+  "correct_of_5": 4,
+  "median_s": 3.6,
+  "wrong": [
+   {
+    "has_sales_figure": true,
+    "reported_units": {
+     "commuter_ebike": 3,
+     "gravel_road": 7,
+     "service_bay": 16
+    },
+    "event_detected": false,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "up"
+   }
+  ]
+ },
+ {
+  "effort": "off",
+  "temperature": "vendor",
+  "message": "street_fair_event",
+  "correct_of_5": 5,
+  "median_s": 3.9,
+  "wrong": []
+ },
+ {
+  "effort": "off",
+  "temperature": "vendor",
+  "message": "washout_not_an_event",
+  "correct_of_5": 5,
+  "median_s": 4.3,
+  "wrong": []
+ },
+ {
+  "effort": "off",
+  "temperature": "vendor",
+  "message": "routine_not_an_event",
+  "correct_of_5": 5,
+  "median_s": 4.1,
+  "wrong": []
+ },
+ {
+  "effort": "off",
+  "temperature": 0.0,
+  "message": "typed_closeout_with_typo",
+  "correct_of_5": 5,
+  "median_s": 3.6,
+  "wrong": []
+ },
+ {
+  "effort": "off",
+  "temperature": 0.0,
+  "message": "demo_fleet_event",
+  "correct_of_5": 0,
+  "median_s": 4.0,
+  "wrong": [
+   {
+    "has_sales_figure": true,
+    "reported_units": {
+     "commuter_ebike": 3,
+     "gravel_road": 7,
+     "service_bay": 16
+    },
+    "event_detected": false,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "up"
+   },
+   {
+    "has_sales_figure": true,
+    "reported_units": {
+     "commuter_ebike": 3,
+     "gravel_road": 7,
+     "service_bay": 16
+    },
+    "event_detected": false,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "up"
+   },
+   {
+    "has_sales_figure": true,
+    "reported_units": {
+     "commuter_ebike": 3,
+     "gravel_road": 7,
+     "service_bay": 16
+    },
+    "event_detected": false,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "up"
+   },
+   {
+    "has_sales_figure": true,
+    "reported_units": {
+     "commuter_ebike": 3,
+     "gravel_road": 7,
+     "service_bay": 16
+    },
+    "event_detected": false,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "up"
+   },
+   {
+    "has_sales_figure": true,
+    "reported_units": {
+     "commuter_ebike": 3,
+     "gravel_road": 7,
+     "service_bay": 16
+    },
+    "event_detected": false,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "up"
+   }
+  ]
+ },
+ {
+  "effort": "off",
+  "temperature": 0.0,
+  "message": "street_fair_event",
+  "correct_of_5": 5,
+  "median_s": 4.1,
+  "wrong": []
+ },
+ {
+  "effort": "off",
+  "temperature": 0.0,
+  "message": "washout_not_an_event",
+  "correct_of_5": 5,
+  "median_s": 4.0,
+  "wrong": []
+ },
+ {
+  "effort": "off",
+  "temperature": 0.0,
+  "message": "routine_not_an_event",
+  "correct_of_5": 5,
+  "median_s": 4.2,
+  "wrong": []
+ },
+ {
+  "effort": "low",
+  "temperature": "vendor",
+  "message": "typed_closeout_with_typo",
+  "correct_of_5": 4,
+  "median_s": 8.8,
+  "wrong": [
+   {
+    "has_sales_figure": false,
+    "reported_units": {
+     "commuter_ebike": null,
+     "gravel_road": null,
+     "service_bay": null
+    },
+    "event_detected": false,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "none"
+   }
+  ]
+ },
+ {
+  "effort": "low",
+  "temperature": "vendor",
+  "message": "demo_fleet_event",
+  "correct_of_5": 5,
+  "median_s": 6.8,
+  "wrong": []
+ },
+ {
+  "effort": "low",
+  "temperature": "vendor",
+  "message": "street_fair_event",
+  "correct_of_5": 5,
+  "median_s": 6.5,
+  "wrong": []
+ },
+ {
+  "effort": "low",
+  "temperature": "vendor",
+  "message": "washout_not_an_event",
+  "correct_of_5": 5,
+  "median_s": 5.1,
+  "wrong": []
+ },
+ {
+  "effort": "low",
+  "temperature": "vendor",
+  "message": "routine_not_an_event",
+  "correct_of_5": 4,
+  "median_s": 6.3,
+  "wrong": [
+   {
+    "has_sales_figure": false,
+    "reported_units": {
+     "commuter_ebike": null,
+     "gravel_road": null,
+     "service_bay": null
+    },
+    "event_detected": false,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "none"
+   }
+  ]
+ },
+ {
+  "effort": "low",
+  "temperature": 0.0,
+  "message": "typed_closeout_with_typo",
+  "correct_of_5": 5,
+  "median_s": 10.0,
+  "wrong": []
+ },
+ {
+  "effort": "low",
+  "temperature": 0.0,
+  "message": "demo_fleet_event",
+  "correct_of_5": 5,
+  "median_s": 5.3,
+  "wrong": []
+ },
+ {
+  "effort": "low",
+  "temperature": 0.0,
+  "message": "street_fair_event",
+  "correct_of_5": 5,
+  "median_s": 6.1,
+  "wrong": []
+ },
+ {
+  "effort": "low",
+  "temperature": 0.0,
+  "message": "washout_not_an_event",
+  "correct_of_5": 5,
+  "median_s": 4.4,
+  "wrong": []
+ },
+ {
+  "effort": "low",
+  "temperature": 0.0,
+  "message": "routine_not_an_event",
+  "correct_of_5": 0,
+  "median_s": 13.2,
+  "wrong": [
+   {
+    "has_sales_figure": false,
+    "reported_units": {
+     "commuter_ebike": null,
+     "gravel_road": null,
+     "service_bay": null
+    },
+    "event_detected": false,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "none"
+   },
+   {
+    "has_sales_figure": false,
+    "reported_units": {
+     "commuter_ebike": null,
+     "gravel_road": null,
+     "service_bay": null
+    },
+    "event_detected": false,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "none"
+   },
+   {
+    "has_sales_figure": false,
+    "reported_units": {
+     "commuter_ebike": null,
+     "gravel_road": null,
+     "service_bay": null
+    },
+    "event_detected": false,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "none"
+   },
+   {
+    "has_sales_figure": false,
+    "reported_units": {
+     "commuter_ebike": null,
+     "gravel_road": null,
+     "service_bay": null
+    },
+    "event_detected": false,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "none"
+   },
+   {
+    "has_sales_figure": false,
+    "reported_units": {
+     "commuter_ebike": null,
+     "gravel_road": null,
+     "service_bay": null
+    },
+    "event_detected": false,
+    "event_start_date": null,
+    "event_end_date": null,
+    "expected_direction": "none"
+   }
+  ]
+ }
+]
