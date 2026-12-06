@@ -272,6 +272,18 @@ Custom Note bar, all three passes:
 
 Lesson from pass 1: restart the API after changing backend code. The live server does not reload.
 
-## 6. Still to add
+## 6. Screenshots, video, commit, public repository
 
-(final screenshots, media pack and final cut, second commit, public repository)
+- **Screenshots.** `npm run polish` (with `SWEEP=1`): 59 of 59 states pass the layout checks at 1920x1080, 1536x864,
+  1280x720 and 1425x823, on the final fixtures. Files: `frontend/screenshots/polish_*.png`.
+- **Clip pack.** `npm run media`: six silent 1920x1080 clips, a rough cut and a shot sheet in `media_pack/`. Every app
+  shot is a replay of a recorded real run and carries an on-screen "Recorded live run" pill with the replay speed.
+- **Final cut.** `npm run final`: `media_pack/pacific_trail_linkedin_final.mp4`, 2:02.2, synced to the second
+  voiceover recording, with captions, thumbnail, manifest and contact sheet. Cue times come from a local Whisper
+  model run offline. No visual is more than 0.3 s off its spoken cue, and the manifest's word-versus-screen check
+  finds no disagreement with the second recording. (The first recording said "30 coding tasks", "typos" and "three
+  seconds"; the script was corrected and re-recorded.) Not checked by me or the scripts: how it sounds, and how it
+  looks in motion.
+- **Public repository.** https://github.com/frankcx1/pacific-trail-cycles-local-ai : one clean commit of the final
+  state, MIT licence, README. Left out: internal status notes, a start script tied to this machine, personal paths,
+  run logs, rejected takes and the video working folder.
