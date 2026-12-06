@@ -284,6 +284,6 @@ Lesson from pass 1: restart the API after changing backend code. The live server
   finds no disagreement with the second recording. (The first recording said "30 coding tasks", "typos" and "three
   seconds"; the script was corrected and re-recorded.) Not checked by me or the scripts: how it sounds, and how it
   looks in motion.
-- **Public repository.** https://github.com/frankcx1/pacific-trail-cycles-local-ai : one clean commit of the final
-  state, MIT licence, README. Left out: internal status notes, a start script tied to this machine, personal paths,
+- **Public repository.** https://github.com/frankcx1/pacific-trail-cycles-local-ai : a clean history of the final
+  state (no earlier working commits), MIT licence, README. Left out: internal status notes, a start script tied to this machine, personal paths,
   run logs, rejected takes and the video working folder.
